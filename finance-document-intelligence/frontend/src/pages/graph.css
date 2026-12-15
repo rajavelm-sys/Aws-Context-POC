@@ -1,0 +1,292 @@
+.graph-page {
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------- Legend */
+.graph-legend {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px;
+}
+
+.legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--type-color, currentColor);
+  border-radius: 50%;
+}
+
+.graph-legend p {
+  margin: 0;
+}
+
+.legend-count {
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #eef2f8;
+  border-radius: 999px;
+}
+
+/* ----------------------------------------------------- Canvas and panel */
+.graph-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.graph-canvas {
+  height: clamp(540px, calc(100vh - 250px), 900px);
+  overflow: hidden;
+}
+
+.graph-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: clamp(540px, calc(100vh - 250px), 900px);
+  overflow: hidden;
+}
+
+.graph-panel .panel-body {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  overflow-y: auto;
+}
+
+@media (max-width: 1099px) {
+  .graph-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .graph-canvas {
+    height: clamp(380px, 62vh, 620px);
+  }
+
+  .graph-panel {
+    max-height: none;
+  }
+}
+
+.panel-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--type-color) 72%, #000);
+}
+
+.panel-title {
+  font-size: 1.12rem;
+  overflow-wrap: anywhere;
+}
+
+.panel-body h3 {
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.connection-list,
+.entity-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connection-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.connection-arrow {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  color: var(--text-muted);
+}
+
+.connection-arrow.is-in {
+  transform: scaleX(-1);
+}
+
+.connection-label,
+button.connection-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue-700);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.entity-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.entity-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.entity-list-item:hover {
+  background: var(--blue-50);
+  border-color: var(--border);
+}
+
+.entity-list-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* One property per block: its name above its value. */
+.props {
+  margin: 0;
+}
+
+.prop {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.prop:last-child {
+  border-bottom: 0;
+}
+
+.prop dt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.prop dd {
+  margin: 0;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.prop pre {
+  max-height: 160px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f1f5f9;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------ Entities */
+.entity-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 5px 10px 5px 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--type-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.entity-node.is-selected {
+  border-color: var(--type-color);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--type-color) 28%, transparent),
+    var(--shadow-sm);
+}
+
+.entity-type {
+  flex: none;
+  font-size: 10.5px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--type-color) 72%, #000);
+}
+
+.entity-name {
+  display: -webkit-box;
+  flex: none;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  /* File names have no spaces: fill each line instead of breaking only after a hyphen. */
+  word-break: break-all;
+  color: var(--navy-900);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.entity-name.is-derived {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.react-flow__node:focus-visible .entity-node {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+
+/* Entities that are not connected to the selection fade, so the connected group stands out. */
+.react-flow__node.is-dim {
+  opacity: 0.35;
+}
+.react-flow__edge {
+  cursor: pointer;
+}

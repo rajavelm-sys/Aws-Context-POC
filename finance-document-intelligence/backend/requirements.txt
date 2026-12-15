@@ -1,0 +1,25 @@
+# Finance Document Intelligence - backend dependencies (Python 3.11)
+#
+# Versions are pinned to the set that was resolved and verified on 2026-12-11.
+# Install with:  python -m pip install -r requirements.txt
+
+# --- Web framework ---
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+
+# --- PDF structure check for uploads (pure Python, no dependencies). Run only in a separate process with a time limit. ---
+pypdf==7.3.1
+# --- AWS SDK ---
+# botocore 1.44.23 ships the "context" service model (AWS Context) and the
+# bedrock-agent / bedrock-agent-runtime models used by this project.
+boto3==1.44.23
+botocore==1.44.23
+
+# --- Testing ---
+pytest==9.2.0
+# Starlette 1.x deprecates httpx for TestClient and asks for httpx2
+# (listed in the official starlette[full] and fastapi[standard] extras).
+httpx2==2.18.1
+

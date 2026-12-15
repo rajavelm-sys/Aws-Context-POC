@@ -1,0 +1,31 @@
+# Secrets and local configuration (never commit credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+.aws/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / frontend build output
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Logs and temp files
+*.log
+npm-debug.log*
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,61 @@
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+}
+
+@media (max-width: 1099px) {
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chart {
+  min-width: 0;
+}
+
+.quick-links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.quick-link:hover {
+  background: var(--blue-50);
+  border-color: #a9c3f7;
+}
+
+.quick-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border-radius: 9px;
+}
+
+.quick-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Tables sit flush against the card edges. */
+.table-card {
+  padding: 8px 0 0;
+}

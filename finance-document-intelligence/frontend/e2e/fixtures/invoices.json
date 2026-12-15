@@ -1,0 +1,133 @@
+{
+    "invoices":  [
+                     {
+                         "invoice_number":  "INV-001",
+                         "supplier":  "ABC Technologies Pvt. Ltd.",
+                         "supplier_id":  "SUP-001",
+                         "invoice_date":  "10 Nov 2026",
+                         "due_date":  "10 Dec 2026",
+                         "purchase_order_number":  "PO-1001",
+                         "payment_terms":  "Net 30 days",
+                         "amount":  15000.0,
+                         "currency":  "USD",
+                         "amount_paid":  0.0,
+                         "payment_status":  "Pending approval for payment",
+                         "outstanding_amount":  15000.0,
+                         "sources":  [
+                                         {
+                                             "document_id":  "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvaW52b2ljZXMvSU5WLTAwMV9zdXBwbGllcl9pbnZvaWNlLnBkZg",
+                                             "document_name":  "INV-001_supplier_invoice.pdf",
+                                             "s3_key":  "finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
+                                             "s3_uri":  "s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
+                                             "page_number":  null,
+                                             "excerpt":  null,
+                                             "score":  null
+                                         }
+                                     ],
+                         "missing_fields":  [
+
+                                            ],
+                         "warnings":  [
+
+                                      ]
+                     },
+                     {
+                         "invoice_number":  "INV-002",
+                         "supplier":  "BluePeak Office Supplies Pvt. Ltd.",
+                         "supplier_id":  "SUP-002",
+                         "invoice_date":  "20 Nov 2026",
+                         "due_date":  "05 Dec 2026",
+                         "purchase_order_number":  "PO-1002",
+                         "payment_terms":  "Net 15 days",
+                         "amount":  4200.0,
+                         "currency":  "USD",
+                         "amount_paid":  2000.0,
+                         "payment_status":  "Partially paid; balance overdue",
+                         "outstanding_amount":  2200.0,
+                         "sources":  [
+                                         {
+                                             "document_id":  "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvaW52b2ljZXMvSU5WLTAwMl9zdXBwbGllcl9pbnZvaWNlLnBkZg",
+                                             "document_name":  "INV-002_supplier_invoice.pdf",
+                                             "s3_key":  "finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
+                                             "s3_uri":  "s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
+                                             "page_number":  null,
+                                             "excerpt":  null,
+                                             "score":  null
+                                         }
+                                     ],
+                         "missing_fields":  [
+
+                                            ],
+                         "warnings":  [
+
+                                      ]
+                     },
+                     {
+                         "invoice_number":  "INV-003",
+                         "supplier":  "Nova Industrial Components Pvt. Ltd.",
+                         "supplier_id":  "SUP-003",
+                         "invoice_date":  "25 Oct 2026",
+                         "due_date":  "09 Dec 2026",
+                         "purchase_order_number":  "PO-1003",
+                         "payment_terms":  "Net 45 days",
+                         "amount":  9800.0,
+                         "currency":  "USD",
+                         "amount_paid":  9800.0,
+                         "payment_status":  "Paid in full",
+                         "outstanding_amount":  0.0,
+                         "sources":  [
+                                         {
+                                             "document_id":  "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvaW52b2ljZXMvSU5WLTAwM19zdXBwbGllcl9pbnZvaWNlLnBkZg",
+                                             "document_name":  "INV-003_supplier_invoice.pdf",
+                                             "s3_key":  "finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
+                                             "s3_uri":  "s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
+                                             "page_number":  null,
+                                             "excerpt":  null,
+                                             "score":  null
+                                         }
+                                     ],
+                         "missing_fields":  [
+
+                                            ],
+                         "warnings":  [
+
+                                      ]
+                     },
+                     {
+                         "invoice_number":  "INV-TEST-2026-004",
+                         "supplier":  "POC Demo Supplies Pvt. Ltd.",
+                         "supplier_id":  "SUP-TEST-004",
+                         "invoice_date":  "13 Dec 2026",
+                         "due_date":  "12 Jan 2027",
+                         "purchase_order_number":  "PO-TEST-004",
+                         "payment_terms":  "Net 30 days",
+                         "amount":  2450.0,
+                         "currency":  "USD",
+                         "amount_paid":  0.0,
+                         "payment_status":  null,
+                         "outstanding_amount":  2450.0,
+                         "sources":  [
+                                         {
+                                             "document_id":  "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvaW52b2ljZXMvSU5WLVRFU1QtMjAyNi0wMDRfc3VwcGxpZXJfaW52b2ljZV9jbGVhbi5wZGY",
+                                             "document_name":  "INV-TEST-2026-004_supplier_invoice_clean.pdf",
+                                             "s3_key":  "finance-document-agent-poc/invoices/INV-TEST-2026-004_supplier_invoice_clean.pdf",
+                                             "s3_uri":  "s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-TEST-2026-004_supplier_invoice_clean.pdf",
+                                             "page_number":  null,
+                                             "excerpt":  null,
+                                             "score":  null
+                                         }
+                                     ],
+                         "missing_fields":  [
+                                                "payment_status"
+                                            ],
+                         "warnings":  [
+
+                                      ]
+                     }
+                 ],
+    "total":  4,
+    "retrieval_status":  "partial",
+    "notes":  [
+                  "INV-TEST-2026-004: could not extract payment_status."
+              ]
+}

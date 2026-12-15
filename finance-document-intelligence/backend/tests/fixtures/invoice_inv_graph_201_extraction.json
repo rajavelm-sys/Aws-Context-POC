@@ -1,0 +1,123 @@
+{
+ "schemaVersionId": "v1",
+ "outputFormat": "JSON",
+ "plainTextDocumentContent": null,
+ "nonPlainTextDocumentContent": [
+  {
+   "text": "SUPPLIER INVOICE FICTIONAL TEST DOCUMENT Supplier: BluePeak Office Supplies Pvt. Ltd. Supplier ID: SUP-GRAPH-201 Invoice Number: INV-GRAPH-201 Purchase Order: PO-GRAPH-201 Contract Reference: BP-CONTRACT-2026-01 Invoice Date: 14 December 2026 Due Date: 13 January 2027 Payment Terms: Net 30 Payment Status: Partially Paid Approval Requirement: Finance Manager approval is required for invoices above USD 500.00. Remittance Reference: REM-GRAPH-201 ",
+   "elementType": "TEXT",
+   "horizontalHeaderIndex": null,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": null,
+   "sectionBody": null,
+   "tableCaption": null,
+   "tableFooter": null,
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [],
+   "tableRows": [],
+   "tableRowsCount": null,
+   "tableColumnsCount": null,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  },
+  {
+   "text": "",
+   "elementType": "TABLE",
+   "horizontalHeaderIndex": 0,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": "SUPPLIER INVOICE",
+   "sectionBody": "SUPPLIER INVOICE\nFICTIONAL TEST DOCUMENT\nSupplier: BluePeak Office Supplies Pvt. Ltd. Supplier ID: SUP-GRAPH-201 Invoice Number: INV-GRAPH-201 Purchase Order: PO-GRAPH-201 Contract Reference: BP-CONTRACT-2026-01\nInvoice Date: 14 December 2026 Due Date: 13 January 2027 Payment Terms: Net 30\nPayment Status: Partially Paid Approval Requirement: Finance Manager approval is required for invoices above USD 500.00. Remittance Reference: REM-GRAPH-201",
+   "tableCaption": "",
+   "tableFooter": "",
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [
+    [
+     "Description",
+     "Amount (USD)"
+    ]
+   ],
+   "tableRows": [
+    [
+     "Description",
+     "Amount (USD)"
+    ],
+    [
+     "Office supplies package",
+     "750.00"
+    ],
+    [
+     "Subtotal",
+     "750.00"
+    ],
+    [
+     "Tax",
+     "75.00"
+    ],
+    [
+     "Total Invoice Amount",
+     "825.00"
+    ],
+    [
+     "Amount Paid",
+     "200.00"
+    ],
+    [
+     "Outstanding Amount",
+     "625.00"
+    ]
+   ],
+   "tableRowsCount": 6,
+   "tableColumnsCount": 2,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  },
+  {
+   "text": " TEST ONLY - NOT VALID FOR PAYMENT OR LEGAL USE. ",
+   "elementType": "TEXT",
+   "horizontalHeaderIndex": null,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": null,
+   "sectionBody": null,
+   "tableCaption": null,
+   "tableFooter": null,
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [],
+   "tableRows": [],
+   "tableRowsCount": null,
+   "tableColumnsCount": null,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  }
+ ],
+ "documentType": "PDF"
+}

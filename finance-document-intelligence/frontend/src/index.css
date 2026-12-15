@@ -1,0 +1,588 @@
+/* ------------------------------------------------------------------ *
+ * Design tokens: light enterprise theme with a dark navy sidebar.
+ * Screen-specific styles live next to the screens (pages/*.css,
+ * components/**.css). This file holds tokens, the base reset and the
+ * building blocks that every screen shares.
+ * ------------------------------------------------------------------ */
+:root {
+  --navy-950: #08142a;
+  --navy-900: #0b1b33;
+  --navy-800: #11264a;
+  --navy-700: #1b3560;
+  --navy-200: #c7d2e3;
+
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #e3e8f0;
+  --border-strong: #cdd6e4;
+  --text: #1f2a3d;
+  --text-muted: #5b6b82;
+
+  --success: #15803d;
+  --success-bg: #ecfdf3;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warning: #b54708;
+  --warning-bg: #fffaeb;
+  --info: #1d4ed8;
+  --info-bg: #eff6ff;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.1);
+
+  --font: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy-900);
+}
+
+h1 {
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+h3 {
+  font-size: 0.98rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--blue-700);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #eef2f8;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 12px;
+  z-index: 100;
+  padding: 8px 14px;
+  color: #fff;
+  background: var(--navy-900);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 0;
+}
+
+.card-body {
+  padding: 16px 20px 20px;
+}
+
+/* -------------------------------------------------------------- Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--blue-700);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--blue-50);
+  border-color: #a9c3f7;
+}
+
+.btn:disabled {
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+}
+
+.btn-primary:disabled {
+  color: #fff;
+  background: #9db9f2;
+  border-color: #9db9f2;
+}
+
+.btn-ghost {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  background: #eef2f8;
+  border-color: transparent;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.88rem;
+}
+
+.btn-icon {
+  padding: 7px;
+}
+
+.link-button {
+  padding: 0;
+  font-weight: 600;
+  color: var(--navy-900);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.link-button:hover {
+  color: var(--blue-700);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------- Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.badge-success {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.badge-danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.badge-warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.badge-info {
+  color: var(--info);
+  background: var(--info-bg);
+}
+
+.badge-muted {
+  color: var(--text-muted);
+  background: #eef2f8;
+}
+
+/* --------------------------------------------------------------- Banners */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: var(--radius);
+}
+
+.banner > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.banner-title {
+  font-weight: 600;
+}
+
+/* An action button sits at the top right of the banner; it must not stretch to the banner's height. */
+/* On a narrow screen the action drops below the message (and sits at the right) instead of squeezing the text. */
+.banner > .btn {
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+}
+
+.banner-body {
+  flex: 1 1 220px;
+}
+
+.banner-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.banner-body ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.banner-info {
+  color: #1e3a8a;
+  background: var(--info-bg);
+  border-color: #bcd2fb;
+}
+
+.banner-warning {
+  color: #7a2e0e;
+  background: var(--warning-bg);
+  border-color: #f7d98b;
+}
+
+.banner-danger {
+  color: #7a271a;
+  background: var(--danger-bg);
+  border-color: #f9c9c4;
+}
+
+/* --------------------------------------------------------------- Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.table th {
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 11px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+.table tr.is-selected {
+  background: var(--blue-50);
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* On phones a table row becomes a card: the name on top, one "label: value" line per column. */
+@media (max-width: 700px) {
+  .table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .table-stack,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-stack tr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table-stack td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 3px 0;
+    text-align: right;
+    border: 0;
+  }
+
+  .table-stack td::before {
+    flex: none;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: left;
+    content: attr(data-label);
+  }
+
+  .table-stack td.cell-name {
+    display: block;
+    padding-bottom: 6px;
+    text-align: left;
+  }
+
+  .table-stack td.cell-name::before,
+  .table-stack td.cell-action::before {
+    content: none;
+  }
+
+  .table-stack td.cell-action {
+    justify-content: flex-end;
+    padding-top: 8px;
+  }
+}
+
+/* ---------------------------------------------------------------- Forms */
+.field {
+  min-height: 38px;
+  padding: 7px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+}
+
+.field:focus-visible {
+  outline-offset: 0;
+  border-color: var(--blue-600);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon > svg {
+  position: absolute;
+  left: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-with-icon .field {
+  width: 100%;
+  padding-left: 36px;
+}
+
+/* ----------------------------------------------------- Key / value lists */
+.kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.kv dt {
+  color: var(--text-muted);
+}
+
+.kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------- Loading and states */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton {
+  display: block;
+  background: #e8edf5;
+  border-radius: 6px;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .skeleton {
+    animation: none;
+  }
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.state > svg {
+  color: var(--text-muted);
+}
+
+.state-error > svg {
+  color: var(--danger);
+}
+
+.state h2,
+.state h3 {
+  margin-top: 2px;
+}
+
+.state p {
+  max-width: 54ch;
+  color: var(--text-muted);
+}
+
+.state .detail {
+  font-size: 0.85rem;
+}
+
+.state-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 36px 20px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-11T12:26:20.349464Z",
+  "total_documents": {
+    "status": "available",
+    "value": 12,
+    "unit": "documents",
+    "reason": null
+  },
+  "categories": [
+    {
+      "category": "contracts",
+      "count": 3
+    },
+    {
+      "category": "invoices",
+      "count": 3
+    },
+    {
+      "category": "payment_policies",
+      "count": 3
+    },
+    {
+      "category": "payment_reports",
+      "count": 3
+    }
+  ],
+  "invoice_count": {
+    "status": "available",
+    "value": 3,
+    "unit": "invoices",
+    "reason": null
+  },
+  "supplier_count": {
+    "status": "available",
+    "value": 3,
+    "unit": "suppliers",
+    "reason": null
+  },
+  "outstanding_amount": {
+    "status": "available",
+    "value": 17200.0,
+    "unit": "USD",
+    "reason": null
+  },
+  "recent_documents": [
+    {
+      "document_id": "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvcGF5bWVudF9yZXBvcnRzL1BBWS0wMDNfcGF5bWVudF9yZXBvcnQucGRm",
+      "name": "PAY-003_payment_report.pdf",
+      "s3_key": "finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
+      "category": "payment_reports",
+      "file_type": "pdf",
+      "size_bytes": 2767,
+      "last_modified": "2026-12-09T06:56:02Z"
+    },
+    {
+      "document_id": "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvcGF5bWVudF9yZXBvcnRzL1BBWS0wMDJfcGF5bWVudF9yZXBvcnQucGRm",
+      "name": "PAY-002_payment_report.pdf",
+      "s3_key": "finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
+      "category": "payment_reports",
+      "file_type": "pdf",
+      "size_bytes": 2793,
+      "last_modified": "2026-12-09T06:56:01Z"
+    },
+    {
+      "document_id": "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvcGF5bWVudF9yZXBvcnRzL1BBWS0wMDFfcGF5bWVudF9yZXBvcnQucGRm",
+      "name": "PAY-001_payment_report.pdf",
+      "s3_key": "finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
+      "category": "payment_reports",
+      "file_type": "pdf",
+      "size_bytes": 2763,
+      "last_modified": "2026-12-09T06:56:00Z"
+    },
+    {
+      "document_id": "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvcGF5bWVudF9wb2xpY2llcy9QT0wtMDAzX3BhcnRpYWxfcGF5bWVudF9hbmRfcmVjb25jaWxpYXRpb25fcG9saWN5LnBkZg",
+      "name": "POL-003_partial_payment_and_reconciliation_policy.pdf",
+      "s3_key": "finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
+      "category": "payment_policies",
+      "file_type": "pdf",
+      "size_bytes": 2727,
+      "last_modified": "2026-12-09T06:55:30Z"
+    },
+    {
+      "document_id": "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvcGF5bWVudF9wb2xpY2llcy9QT0wtMDAyX3BheW1lbnRfZHVlX2RhdGVzX2FuZF9vdmVyZHVlX2VzY2FsYXRpb25fcG9saWN5LnBkZg",
+      "name": "POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+      "s3_key": "finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+      "category": "payment_policies",
+      "file_type": "pdf",
+      "size_bytes": 2822,
+      "last_modified": "2026-12-09T06:55:29Z"
+    }
+  ],
+  "notes": [
+    "Invoice figures come from the knowledge base's last ingestion of each PDF; re-sync the data source after changing a document."
+  ]
+}

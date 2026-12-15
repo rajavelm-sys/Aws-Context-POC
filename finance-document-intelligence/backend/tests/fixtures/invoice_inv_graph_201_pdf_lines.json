@@ -1,0 +1,23 @@
+[
+ "SUPPLIER INVOICE",
+ "FICTIONAL TEST DOCUMENT",
+ "Supplier: BluePeak Office Supplies Pvt. Ltd.",
+ "Supplier ID: SUP-GRAPH-201",
+ "Invoice Number: INV-GRAPH-201",
+ "Purchase Order: PO-GRAPH-201",
+ "Contract Reference: BP-CONTRACT-2026-01",
+ "Invoice Date: 14 December 2026",
+ "Due Date: 13 January 2027",
+ "Payment Terms: Net 30",
+ "Payment Status: Partially Paid",
+ "Approval Requirement: Finance Manager approval is required for invoices above USD 500.00.",
+ "Remittance Reference: REM-GRAPH-201",
+ "Description Amount (USD)",
+ "Office supplies package 750.00",
+ "Subtotal 750.00",
+ "Tax 75.00",
+ "Total Invoice Amount 825.00",
+ "Amount Paid 200.00",
+ "Outstanding Amount 625.00",
+ "TEST ONLY — NOT VALID FOR PAYMENT OR LEGAL USE."
+]

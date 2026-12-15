@@ -1,0 +1,169 @@
+{
+ "schemaVersionId": "v1",
+ "outputFormat": "JSON",
+ "plainTextDocumentContent": null,
+ "nonPlainTextDocumentContent": [
+  {
+   "text": "SAMPLE INVOICE FICTIONAL TEST DOCUMENT - NOT VALID FOR PAYMENT Supplier: BluePeak Office Supplies Pvt. Ltd. Supplier ID: SUP-DEMO-105 Address: 24 Lake View Road, Chennai, Tamil Nadu 600042, India Email: billing@example.invalid Bill To: Example Finance Department Invoice Number: INV-DEMO-2026-105 Purchase Order: PO-DEMO-105 Invoice Date: 14 December 2026 Due Date: 13 January 2027 Payment Terms: Net 30 ",
+   "elementType": "TEXT",
+   "horizontalHeaderIndex": null,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": null,
+   "sectionBody": null,
+   "tableCaption": null,
+   "tableFooter": null,
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [],
+   "tableRows": [],
+   "tableRowsCount": null,
+   "tableColumnsCount": null,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  },
+  {
+   "text": "",
+   "elementType": "TABLE",
+   "horizontalHeaderIndex": 0,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": "SAMPLE INVOICE",
+   "sectionBody": "SAMPLE INVOICE\nFICTIONAL TEST DOCUMENT - NOT VALID FOR PAYMENT\nSupplier: BluePeak Office Supplies Pvt. Ltd. Supplier ID: SUP-DEMO-105 Address: 24 Lake View Road, Chennai, Tamil Nadu 600042, India Email: billing@example.invalid\nBill To: Example Finance Department Invoice Number: INV-DEMO-2026-105 Purchase Order: PO-DEMO-105 Invoice Date: 14 December 2026 Due Date: 13 January 2027 Payment Terms: Net 30",
+   "tableCaption": "",
+   "tableFooter": "",
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [
+    [
+     "Description",
+     "Quantity",
+     "Unit Price (USD)",
+     "Line Total (USD)"
+    ]
+   ],
+   "tableRows": [
+    [
+     "Description",
+     "Quantity",
+     "Unit Price (USD)",
+     "Line Total (USD)"
+    ],
+    [
+     "Office paper cartons",
+     "10",
+     "25.00",
+     "250.00"
+    ],
+    [
+     "Printer toner cartridges",
+     "4",
+     "85.00",
+     "340.00"
+    ],
+    [
+     "Desk accessories bundle",
+     "5",
+     "32.00",
+     "160.00"
+    ]
+   ],
+   "tableRowsCount": 3,
+   "tableColumnsCount": 4,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  },
+  {
+   "text": "",
+   "elementType": "TABLE",
+   "horizontalHeaderIndex": null,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": "SAMPLE INVOICE",
+   "sectionBody": "SAMPLE INVOICE\nFICTIONAL TEST DOCUMENT - NOT VALID FOR PAYMENT\nSupplier: BluePeak Office Supplies Pvt. Ltd. Supplier ID: SUP-DEMO-105 Address: 24 Lake View Road, Chennai, Tamil Nadu 600042, India Email: billing@example.invalid\nBill To: Example Finance Department Invoice Number: INV-DEMO-2026-105 Purchase Order: PO-DEMO-105 Invoice Date: 14 December 2026 Due Date: 13 January 2027 Payment Terms: Net 30",
+   "tableCaption": "",
+   "tableFooter": "",
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [],
+   "tableRows": [
+    [
+     "Subtotal",
+     "USD 750.00"
+    ],
+    [
+     "Tax (10%)",
+     "USD 75.00"
+    ],
+    [
+     "Total Invoice Amount",
+     "USD 825.00"
+    ],
+    [
+     "Amount Paid",
+     "USD 200.00"
+    ],
+    [
+     "Outstanding Amount",
+     "USD 625.00"
+    ]
+   ],
+   "tableRowsCount": 5,
+   "tableColumnsCount": 2,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  },
+  {
+   "text": " Payment Status: Partially Paid Bank Reference: DEMO-REF-105 (fictional) Notes: This document is generated solely for software testing. All supplier, invoice, purchase order and payment details are fictional. NO REAL SUPPLIER TEST ONLY NO PAYMENT SHOULD BE MADE ",
+   "elementType": "TEXT",
+   "horizontalHeaderIndex": null,
+   "verticalHeaderIndex": null,
+   "htmlDocumentTitle": null,
+   "sectionTitle": null,
+   "sectionBody": null,
+   "tableCaption": null,
+   "tableFooter": null,
+   "tableRowHeaders": [],
+   "tableColumnHeaders": [],
+   "tableRows": [],
+   "tableRowsCount": null,
+   "tableColumnsCount": null,
+   "tableId": null,
+   "tokens": null,
+   "tableType": null,
+   "tableSummary": null,
+   "columnInfoList": null,
+   "overallSummary": null,
+   "audioSummaryList": null,
+   "videoSummaryList": null,
+   "audioTranscriptList": null,
+   "videoTranscriptList": null,
+   "mediaId": null
+  }
+ ],
+ "documentType": "PDF"
+}

@@ -1,0 +1,15 @@
+{
+    "categories":  [
+                       "contracts",
+                       "invoices",
+                       "payment_policies",
+                       "payment_reports"
+                   ],
+    "accepted_extensions":  [
+                                ".pdf"
+                            ],
+    "accepted_content_types":  [
+                                   "application/pdf"
+                               ],
+    "max_bytes":  10485760
+}

@@ -1,0 +1,283 @@
+/* App frame: dark navy sidebar + light content area. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
+  padding: 28px 32px 56px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* -------------------------------------------------------------- Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100vh;
+  padding: 22px 14px 18px;
+  color: var(--navy-200);
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 8px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: var(--blue-600);
+  border-radius: 10px;
+}
+
+.brand-text {
+  display: grid;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.nav {
+  display: grid;
+  gap: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font-weight: 500;
+  color: var(--navy-200);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-link.active {
+  color: #fff;
+  background: var(--navy-700);
+  box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+.sidebar :focus-visible {
+  outline-color: #93c5fd;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+}
+
+/* ---------------------------------------------------------- Status chip */
+.status {
+  padding: 12px;
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.status-label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  color: #fff;
+}
+
+.status-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.status-ok {
+  background: #34d399;
+}
+
+.status-warn {
+  background: #fbbf24;
+}
+
+.status-error {
+  background: #f87171;
+}
+
+.status-refresh {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  color: var(--navy-200);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.status-refresh:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.status-detail {
+  margin-top: 8px;
+  color: #fecaca;
+}
+
+.status-details {
+  margin-top: 8px;
+}
+
+.status-details summary {
+  cursor: pointer;
+  color: var(--navy-200);
+}
+
+.status-details dl {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.status-details dl {
+  font-size: 0.8rem;
+}
+
+.status-details dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-width: 0;
+}
+
+/* The error code is long, so it gets a line of its own under "Failed". */
+.status-details dd.status-code {
+  flex-basis: 100%;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: #fca5a5;
+}
+
+.status-details dt {
+  color: #9fb0c8;
+}
+
+.status-details dd {
+  margin: 0;
+  text-align: right;
+  color: #dbe5f3;
+}
+
+.status-details dd.is-ok {
+  color: #6ee7b7;
+}
+
+.status-details dd.is-bad {
+  color: #fca5a5;
+}
+
+/* ----------------------------------------------------- Narrow screens */
+@media (max-width: 899px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    height: auto;
+    padding: 10px 14px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    flex: none;
+    padding: 8px 12px;
+  }
+
+  .nav-link.active {
+    box-shadow: inset 0 -3px 0 #60a5fa;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .nav {
+    scrollbar-width: none;
+  }
+
+  .main {
+    padding: 20px 16px 40px;
+  }
+}
+
+/* On phones the menu is icons only (the labels stay for screen readers and as tooltips). The screen's own
+   heading names the open screen, and four full labels do not fit in one row. */
+@media (max-width: 600px) {
+  .nav {
+    justify-content: space-around;
+  }
+
+  .nav-link {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 0;
+  }
+
+  .nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

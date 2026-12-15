@@ -1,0 +1,117 @@
+/* Typography for rendered answers. */
+.md {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md blockquote,
+.md h3,
+.md h4,
+.md h5 {
+  margin: 0;
+}
+
+.md h3 {
+  font-size: 1.02rem;
+}
+
+.md h4 {
+  font-size: 0.97rem;
+}
+
+.md h5 {
+  font-size: 0.92rem;
+}
+
+.md ul,
+.md ol {
+  padding-left: 22px;
+}
+
+.md li + li {
+  margin-top: 3px;
+}
+
+.md li > ul,
+.md li > ol {
+  margin-top: 3px;
+}
+
+.md code {
+  font-size: 0.86em;
+}
+
+.md pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.md pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+.md blockquote {
+  padding: 2px 0 2px 12px;
+  color: var(--text-muted);
+  border-left: 3px solid var(--border-strong);
+}
+
+.md hr {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.md-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  overflow-wrap: normal;
+}
+
+.md th,
+.md td {
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.md th {
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-muted);
+}
+
+.md tr:last-child td {
+  border-bottom: 0;
+}
+
+.md td {
+  font-variant-numeric: tabular-nums;
+}

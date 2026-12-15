@@ -1,0 +1,32 @@
+{
+    "document":  {
+                     "document_id":  "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvaW52b2ljZXMvSU5WLVRFU1QtMjAyNi0wMDRfc3VwcGxpZXJfaW52b2ljZV9jbGVhbi5wZGY",
+                     "name":  "INV-TEST-2026-004_supplier_invoice_clean.pdf",
+                     "s3_key":  "finance-document-agent-poc/invoices/INV-TEST-2026-004_supplier_invoice_clean.pdf",
+                     "category":  "invoices",
+                     "file_type":  "pdf",
+                     "size_bytes":  3172,
+                     "last_modified":  "2026-12-13T17:21:51Z"
+                 },
+    "status":  "GRAPH_UPDATED",
+    "ingestion_job_id":  null,
+    "ingestion_job_status":  null,
+    "knowledge_base_document_status":  "INDEXED",
+    "started_by_this_request":  false,
+    "attached_to_running_job":  false,
+    "reason":  null,
+    "message":  "The document is indexed and its Document node is in the AWS Context graph.",
+    "failure_reasons":  [
+
+                        ],
+    "statistics":  null,
+    "started_at":  null,
+    "updated_at":  "2026-12-13T17:53:15.853000Z",
+    "poll_after_seconds":  null,
+    "document_id":  "ZmluYW5jZS1kb2N1bWVudC1hZ2VudC1wb2MvaW52b2ljZXMvSU5WLVRFU1QtMjAyNi0wMDRfc3VwcGxpZXJfaW52b2ljZV9jbGVhbi5wZGY",
+    "ingestion_status":  "INGESTION_COMPLETED",
+    "context_status":  "COMPLETED",
+    "error_code":  null,
+    "error_message":  null,
+    "context_node_id":  "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-TEST-2026-004_supplier_invoice_clean.pdf"
+}
