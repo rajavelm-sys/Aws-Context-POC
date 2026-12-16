@@ -29,8 +29,20 @@ class GraphEdge(BaseModel):
     properties: dict[str, Any] = Field(default_factory=dict)
 
 
+class GraphOntology(BaseModel):
+    """An ontology the Agent Context is mapped to (read from GetAgentContext)."""
+
+    id: str = Field(description="The last part of the ontology ARN, for example `enterprise`.")
+    arn: str | None = Field(default=None, description="The ontology ARN exactly as AWS Context reports it.")
+
+
 class GraphResponse(BaseModel):
     agent_context_id: str
+    ontologies: list[GraphOntology] = Field(
+        default_factory=list,
+        description="The ontologies the Agent Context is mapped to. Every entity of the graph is described by them. Empty when the "
+        "Agent Context has no ontology mapping.",
+    )
     nodes: list[GraphNode]
     edges: list[GraphEdge]
     node_type_counts: dict[str, int] = Field(

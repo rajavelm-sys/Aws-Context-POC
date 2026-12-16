@@ -1,11 +1,12 @@
 ﻿/**
- * Entity types of the whole graph, in their colours, with counts. A type can be turned off and on: a type that is
- * off (or that the ontology filter keeps out) is shown dimmed, with "shown / total" when only some of it is drawn.
- * `notes` are explanations from the backend (for example which ontology types have no entities), shown once, here.
+ * The entity types of the graph, in their colours, with the number of entities of each, in a white card over the bottom-left corner of
+ * the canvas. A type can be turned off and on: a type that is off (or that a filter keeps out) is shown dimmed, with "shown / total"
+ * when only some of it is drawn.
  */
-export default function GraphLegend({ types, shownCounts, hiddenTypes, onToggle, notes = [] }) {
+export default function GraphLegend({ types, shownCounts, hiddenTypes, onToggle }) {
   return (
     <section className="graph-legend" aria-label="Entity types">
+      <h3 className="legend-title">Entity types</h3>
       <ul className="legend-list">
         {types.map((type) => {
           const shown = shownCounts.get(type.label) || 0
@@ -21,7 +22,7 @@ export default function GraphLegend({ types, shownCounts, hiddenTypes, onToggle,
                 title={off ? `Show ${type.label}` : `Hide ${type.label}`}
               >
                 <span className="legend-dot" aria-hidden="true" />
-                <span>{type.label}</span>
+                <span className="legend-name">{type.label}</span>
                 <span className="sr-only">: </span>
                 <span className="legend-count">{shown === type.count || off ? type.count : `${shown}/${type.count}`}</span>
               </button>
@@ -29,11 +30,6 @@ export default function GraphLegend({ types, shownCounts, hiddenTypes, onToggle,
           )
         })}
       </ul>
-      {notes.map((note) => (
-        <p key={note} className="muted small">
-          {note}
-        </p>
-      ))}
     </section>
   )
 }

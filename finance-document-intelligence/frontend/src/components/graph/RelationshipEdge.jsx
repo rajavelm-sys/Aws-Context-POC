@@ -1,16 +1,17 @@
 import { memo } from 'react'
 import { BaseEdge, useInternalNode } from '@xyflow/react'
-import { NODE_HEIGHT, NODE_WIDTH, edgeGeometry } from '../../lib/graph.js'
+import { edgeGeometry } from '../../lib/graph.js'
 
-const rectOf = (node) => ({
-  x: node.internals.positionAbsolute.x,
-  y: node.internals.positionAbsolute.y,
-  width: NODE_WIDTH,
-  height: NODE_HEIGHT,
-})
+/** The circle of an entity: centre and radius, from where React Flow has put its box. */
+const circleOf = (node) => {
+  const r = node.data.radius
+  return { x: node.internals.positionAbsolute.x + r, y: node.internals.positionAbsolute.y + r, r }
+}
 
 /**
- * A thin relationship line with an arrow at the target end. It can be clicked to show its details.
+ * A thin relationship line between the borders of two circles. It has an arrow at the target end only when the relationship type has a
+ * direction (see isDirectional in lib/graph.js): the line is then given a `markerEnd`, otherwise it has none. It can be clicked to show
+ * its details.
  * `data` = { label, curve, state }.
  *  - state: "active" for the relationships of the selected entity, "selected" for the selected relationship,
  *    "hover" while the pointer is on it, "dim" for all the others while something is selected.
@@ -21,7 +22,7 @@ function RelationshipEdge({ id, source, target, markerEnd, data }) {
   const sourceNode = useInternalNode(source)
   const targetNode = useInternalNode(target)
   if (!sourceNode || !targetNode) return null
-  const { path, labelX, labelY } = edgeGeometry(rectOf(sourceNode), rectOf(targetNode), data.curve)
+  const { path, labelX, labelY } = edgeGeometry(circleOf(sourceNode), circleOf(targetNode), data.curve)
   const strong = data.state === 'active' || data.state === 'selected' || data.state === 'hover'
   const dim = data.state === 'dim'
   return (
@@ -29,17 +30,17 @@ function RelationshipEdge({ id, source, target, markerEnd, data }) {
       id={id}
       path={path}
       markerEnd={markerEnd}
-      interactionWidth={16}
+      interactionWidth={14}
       style={{
-        stroke: strong ? '#2563EB' : '#94A3B8',
-        strokeWidth: data.state === 'selected' ? 2.6 : strong ? 2 : 1.3,
+        stroke: strong ? '#2563EB' : '#B4B9C2',
+        strokeWidth: data.state === 'selected' ? 2.4 : strong ? 1.8 : 1.1,
         strokeLinecap: 'round',
-        opacity: dim ? 0.14 : 1,
+        opacity: dim ? 0.12 : 1,
       }}
       label={strong ? data.label : undefined}
       labelX={labelX}
       labelY={labelY}
-      labelStyle={{ fontSize: 12.5, fontWeight: 600, fill: '#2563EB' }}
+      labelStyle={{ fontSize: 12, fontWeight: 600, fill: '#2563EB' }}
       labelShowBg
       labelBgPadding={[7, 4]}
       labelBgBorderRadius={6}

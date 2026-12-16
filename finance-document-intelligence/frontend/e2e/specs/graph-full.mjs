@@ -69,14 +69,16 @@ try {
   // ------------------------------------------------------------ the drawing equals the data
   report.check('one box for every entity, and the box IDs are exactly the API entity IDs', same(ui.nodeIds, apiIds), `${ui.nodeIds.length} boxes`)
   report.check('one line for every relationship, and the line IDs are exactly the API relationship IDs', same(ui.edgeIds, apiEdgeIds), `${ui.edgeIds.length} lines`)
-  report.check('every line has an arrow head', ui.arrows === graph.edges.length, String(ui.arrows))
+  const directional = graph.edges.filter((e) => !/(^|::)(RELATED_TO|SAME_AS)$/.test(e.type ?? '') && e.type).length
+  report.check('an arrow is drawn exactly on the relationships whose type has a direction (not on Related To or Same As)', ui.arrows === directional, `${ui.arrows} arrows for ${directional} directional relationships`)
   report.check('the header counts match the data', new RegExp(`${graph.nodes.length} entities and ${graph.edges.length} relationships`).test(ui.description ?? ''), ui.description)
   const types = graph.nodes.reduce((acc, n) => ((acc[n.type_label || 'Unknown'] = (acc[n.type_label || 'Unknown'] || 0) + 1), acc), {})
   report.check('the legend counts equal the entities of each type in the data (entities without a type are "Unknown")', same(ui.legend, Object.entries(types).map(([k, v]) => `${k}: ${v}`)), JSON.stringify(ui.legend))
   report.check('ontology classes, ontology properties, documents and data entities are all in the legend', ['Ontology Class', 'Ontology Property', 'Document', 'Supplier', 'Contract'].every((t) => t in types && ui.legend.some((l) => l.startsWith(t + ': '))), JSON.stringify(Object.keys(types)))
   report.check('every type in the legend has its own colour', new Set(ui.legendColours).size === Object.keys(types).length, `${new Set(ui.legendColours).size} colours for ${Object.keys(types).length} types`)
   const named = graph.nodes.filter((n) => n.name).map((n) => n.name)
-  report.check('entity names on the canvas are the names in the data', same(ui.nodeNames.filter((n) => !ui.derived.includes(n)), named))
+  const shownMatches = (shown, full) => shown === full || (shown.endsWith('\u2026') && full.startsWith(shown.slice(0, -1)))
+  report.check('entity names on the canvas are the names in the data (long ones cut, with the whole name in the tooltip)', ui.nodeIds.every((id, k) => { const api = graph.nodes.find((n) => n.id === id); return !api.name || shownMatches(ui.nodeNames[k], api.name) }) && ui.nodeIds.filter((id) => graph.nodes.find((n) => n.id === id).name).length === named.length)
   report.check('only entities AWS gave no name are drawn with a derived label', ui.derived.length === graph.nodes.filter((n) => !n.name).length, JSON.stringify(ui.derived))
   report.check('a complete graph has no warning banner', ui.banners.length === 0, JSON.stringify(ui.banners))
   const isolated = graph.nodes.filter((n) => !graph.edges.some((e) => e.source === n.id || e.target === n.id)).map((n) => n.id)

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Eye, Info, RefreshCw, RotateCcw, Search, X } from 'lucide-react'
-import { LAYOUTS, ONTOLOGY_FILTERS, hiddenReason } from '../../lib/graphView.js'
+import { ONTOLOGY_FILTERS, hiddenReason } from '../../lib/graphView.js'
 
 /**
- * Search, filters, layout, the entity count and the refresh action, in one row above the canvas.
+ * Search, filters, the entity count and the refresh action, in one row above the canvas.
  * Everything here works on the real graph: the search looks through every entity (also the ones a filter hides) and
  * choosing a hidden entity brings it onto the canvas.
  */
@@ -17,8 +17,6 @@ export default function GraphToolbar({
   onPick,
   onOntology,
   onType,
-  layout,
-  onLayout,
   counts,
   isDefaultView,
   onShowAll,
@@ -114,16 +112,6 @@ export default function GraphToolbar({
           ))}
         </select>
       </label>
-      <label className="toolbar-field">
-        <span>Layout</span>
-        <select className="field" value={layout} onChange={(event) => onLayout(event.target.value)} aria-label="Layout">
-          {LAYOUTS.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
 
       <div className="toolbar-counts" role="status" aria-live="polite">
         <strong>
@@ -140,8 +128,8 @@ export default function GraphToolbar({
         <button type="button" className="btn btn-sm" onClick={onShowAll} disabled={counts.nodes === counts.totalNodes && counts.edges === counts.totalEdges}>
           <Eye size={15} aria-hidden="true" /> Show all
         </button>
-        <button type="button" className="btn btn-sm" onClick={onResetView} disabled={isDefaultView} title="Back to the default view">
-          <RotateCcw size={15} aria-hidden="true" /> Reset
+        <button type="button" className="btn btn-sm" onClick={onResetView} disabled={isDefaultView} title="Back to the default filters">
+          <RotateCcw size={15} aria-hidden="true" /> Reset filters
         </button>
         <button type="button" className="btn btn-sm" onClick={onReload} disabled={loading}>
           <RefreshCw size={15} className={loading ? 'spin' : undefined} aria-hidden="true" /> Refresh graph
@@ -153,8 +141,10 @@ export default function GraphToolbar({
       {help && (
         <div className="toolbar-help" role="note">
           <p>
-            <strong>Click</strong> an entity to see its relationships and properties. <strong>Double-click</strong> it to reveal its neighbours.
+            <strong>Click</strong> an entity to see its relationships and properties. <strong>Drag</strong> an entity to move it (it stays where you drop it),
+            drag the background to pan, and use the mouse wheel to zoom. <strong>Double-click</strong> an entity to reveal its neighbours.
             <strong> Focus</strong> shows only one entity and the ones next to it. Hover a line, or select an entity, to read the relationship names.
+            An arrow is drawn only for a relationship that has a direction.
           </p>
           <p>
             The ontology schema (classes and properties that describe the data) is hidden at first so the business entities stand out. Choose{' '}

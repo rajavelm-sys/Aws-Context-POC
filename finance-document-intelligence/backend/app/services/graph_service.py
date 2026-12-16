@@ -24,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from app.aws.context_service import ContextEdge, ContextNode, ContextService, SearchOutcome, TraverseOutcome
-from app.schemas.graph import GraphEdge, GraphNode, GraphResponse
+from app.schemas.graph import GraphEdge, GraphNode, GraphOntology, GraphResponse
 from app.utils.cache import TTLCache
 from app.utils.exceptions import AppError
 
@@ -61,6 +61,17 @@ def node_name(node_id: str, properties: dict[str, Any]) -> str | None:
         if isinstance(value, str) and value.strip():
             return value.strip()
     return None
+
+
+def ontologies_of(agent_context: dict[str, Any]) -> list[GraphOntology]:
+    """The ontologies the Agent Context is mapped to, each once, in the order AWS Context lists them."""
+    found: dict[str, GraphOntology] = {}
+    for mapping in agent_context.get("connectionMappings") or []:
+        for item in (mapping or {}).get("ontologyMappings") or []:
+            arn = (item or {}).get("ontologyId")
+            if isinstance(arn, str) and arn and arn not in found:
+                found[arn] = GraphOntology(id=arn.rsplit("/", 1)[-1], arn=arn)
+    return list(found.values())
 
 
 class GraphService:
@@ -232,6 +243,7 @@ class GraphService:
 
         return GraphResponse(
             agent_context_id=context.agent_context_id,
+            ontologies=ontologies_of(agent_context),
             nodes=graph_nodes,
             edges=graph_edges,
             node_type_counts=dict(sorted(counts.items())),

@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { NAMED_TYPE_COLORS, NODE_HEIGHT, NODE_WIDTH, buildGraphModel, categoryOf, layoutGraph } from '../src/lib/graph.js'
+import { TYPE_COLORS, buildGraphModel, categoryOf, colorForType } from '../src/lib/graph.js'
+import { createSimulation } from '../src/lib/forceLayout.js'
 import {
   DEFAULT_VIEW,
-  LAYOUT_DIRECTION,
   adjacencyOf,
   computeVisible,
-  defaultLayout,
   hashKey,
   hiddenReason,
   idsKey,
@@ -21,18 +20,6 @@ import {
 const recorded = JSON.parse(readFileSync(new URL('../e2e/fixtures/graph_full.json', import.meta.url), 'utf8'))
 const model = buildGraphModel(recorded)
 const view = (changes = {}) => ({ ...DEFAULT_VIEW, hiddenTypes: new Set(), extra: new Set(), ...changes })
-
-const overlaps = (positions) => {
-  const list = [...positions.values()]
-  for (let i = 0; i < list.length; i += 1) {
-    for (let j = i + 1; j < list.length; j += 1) {
-      const a = list[i]
-      const b = list[j]
-      if (a.x < b.x + NODE_WIDTH && b.x < a.x + NODE_WIDTH && a.y < b.y + NODE_HEIGHT && b.y < a.y + NODE_HEIGHT) return true
-    }
-  }
-  return false
-}
 
 test('the model keeps every entity and relationship of the recorded graph', () => {
   assert.equal(model.nodes.length, recorded.nodes.length)
@@ -52,11 +39,9 @@ test('categories come from the node type and source, not from names', () => {
   assert.equal(perCategory.business, 12 + 2 + 2 + 1) // suppliers, contracts, payment policies, approval requirement
 })
 
-test('every finance type has its own fixed colour, and a type keeps it whatever else is in the graph', () => {
-  const expected = { Supplier: '#2563eb', Document: '#dc2626', Contract: '#ea580c', 'Payment Policy': '#db2777', 'Ontology Class': '#0891b2' }
-  for (const [type, colour] of Object.entries(expected)) assert.equal(NAMED_TYPE_COLORS[type], colour)
-  for (const node of model.nodes) if (NAMED_TYPE_COLORS[node.type]) assert.equal(node.color, NAMED_TYPE_COLORS[node.type])
-  assert.equal(new Set(Object.values(NAMED_TYPE_COLORS)).size, Object.keys(NAMED_TYPE_COLORS).length) // no two types share a colour
+test('a type keeps its colour whatever else is in the graph, and no two known types share a colour', () => {
+  for (const node of model.nodes) assert.equal(node.color, colorForType(node.type))
+  assert.equal(new Set(Object.values(TYPE_COLORS)).size, Object.keys(TYPE_COLORS).length)
 })
 
 test('the default view hides the ontology schema but draws every business entity and document', () => {
@@ -128,43 +113,36 @@ test('search covers the whole graph, ranks names that start with the text first,
   assert.match(hiddenReason(supplier, new Set(), view({ focusId: 'x' })), /focused/)
 })
 
-test('the layout choice and the layout key are stable and cheap to compare', () => {
-  assert.equal(defaultLayout(31), 'hierarchical')
-  assert.equal(defaultLayout(146), 'force')
+test('the key of a set of drawn entities is stable and cheap to compare', () => {
   const ids = computeVisible(model, view())
   assert.equal(hashKey(idsKey(ids)), hashKey(idsKey(new Set([...ids].reverse()))))
   assert.notEqual(hashKey(idsKey(ids)), hashKey(idsKey(computeVisible(model, view({ ontology: 'all' })))))
 })
 
-test('all three layouts place every drawn entity once, without overlap, and give the same result twice', () => {
+const toSimulation = (parts) =>
+  createSimulation(
+    parts.nodes.map((node) => ({ id: node.id, radius: node.radius, labelWidth: node.labelWidth })),
+    parts.edges.map((edge) => ({ source: edge.source, target: edge.target })),
+  )
+
+test('the recorded graph is placed once per drawn entity, in both views, and the same way twice', () => {
   for (const ontology of ['hide-schema', 'all']) {
     const parts = visibleParts(model, computeVisible(model, view({ ontology })))
-    for (const layout of Object.keys(LAYOUT_DIRECTION)) {
-      const options = { direction: LAYOUT_DIRECTION[layout] }
-      const first = layoutGraph(parts.nodes, parts.edges, options)
-      assert.equal(first.size, parts.nodes.length, `${layout} / ${ontology}`)
-      assert.ok([...first.values()].every((p) => Number.isFinite(p.x) && Number.isFinite(p.y)))
-      assert.equal(overlaps(first), false, `${layout} / ${ontology} overlaps`)
-      assert.deepEqual([...layoutGraph(parts.nodes, parts.edges, options)], [...first]) // stable positions
-    }
+    const first = toSimulation(parts).settle().positions()
+    assert.equal(first.size, parts.nodes.length, ontology)
+    assert.ok([...first.values()].every((p) => Number.isFinite(p.x) && Number.isFinite(p.y)))
+    assert.deepEqual([...toSimulation(parts).settle().positions()], [...first])
   }
 })
 
-test('the three layouts really are different drawings', () => {
-  const parts = visibleParts(model, computeVisible(model, view({ ontology: 'all' })))
-  const drawings = Object.values(LAYOUT_DIRECTION).map((direction) => JSON.stringify([...layoutGraph(parts.nodes, parts.edges, { direction })]))
-  assert.equal(new Set(drawings).size, 3)
-})
-
-test('layouts handle 500 and more entities in a reasonable time', () => {
-  const nodes = Array.from({ length: 520 }, (_, i) => ({ id: `n${i}`, name: `Entity ${i}`, type_label: ['Supplier', 'Invoice', 'Document'][i % 3], properties: {} }))
-  const edges = Array.from({ length: 800 }, (_, i) => ({ source: `n${i % 520}`, target: `n${(i * 7 + 3) % 520}`, type_label: 'Related To' }))
-  const big = buildGraphModel({ nodes, edges })
-  for (const direction of Object.values(LAYOUT_DIRECTION)) {
-    const started = performance.now()
-    const positions = layoutGraph(big.nodes, big.edges, { direction })
-    assert.equal(positions.size, 520)
-    assert.equal(overlaps(positions), false, direction)
-    assert.ok(performance.now() - started < 3000, `${direction} took ${(performance.now() - started).toFixed(0)} ms`)
-  }
+test('circles are sized by the number of connected entities, over the whole graph', () => {
+  const adjacency = adjacencyOf(model)
+  for (const node of model.nodes) assert.equal(node.degree, adjacency.get(node.id).size)
+  const hub = [...model.nodes].sort((a, b) => b.degree - a.degree)[0]
+  const alone = model.nodes.find((node) => node.degree === 0)
+  assert.ok(hub.radius > (alone ?? model.nodes[0]).radius || hub.degree === 0)
+  // A filter hides entities but does not change a circle.
+  const before = model.nodes.map((node) => node.radius)
+  computeVisible(model, view({ ontology: 'business-only' }))
+  assert.deepEqual(model.nodes.map((node) => node.radius), before)
 })

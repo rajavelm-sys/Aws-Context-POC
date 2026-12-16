@@ -37,10 +37,17 @@ function ConnectionList({ items, onSelect, onSelectEdge, visibleIds, empty }) {
     <ul className="connection-list">
       {items.map((connection) => (
         <li key={connection.edgeId}>
-          <span className={`connection-arrow${connection.direction === 'in' ? ' is-in' : ''}`} aria-hidden="true">
-            <ArrowRight size={14} />
-          </span>
-          <span className="sr-only">{connection.direction === 'in' ? 'Incoming: ' : connection.direction === 'out' ? 'Outgoing: ' : 'Itself: '}</span>
+          {/* An arrow only for a relationship that has a direction: it then points from its source to its target. */}
+          {connection.directional ? (
+            <>
+              <span className={`connection-arrow${connection.direction === 'in' ? ' is-in' : ''}`} aria-hidden="true">
+                <ArrowRight size={14} />
+              </span>
+              <span className="sr-only">{connection.direction === 'in' ? 'Incoming: ' : connection.direction === 'out' ? 'Outgoing: ' : 'Itself: '}</span>
+            </>
+          ) : (
+            <span className="connection-arrow is-plain" aria-hidden="true" />
+          )}
           <button type="button" className="link-button connection-label" onClick={() => onSelectEdge(connection.edgeId)} title="Show this relationship">
             {connection.label}
           </button>
@@ -57,8 +64,6 @@ function ConnectionList({ items, onSelect, onSelectEdge, visibleIds, empty }) {
 
 function Details({ node, model, visibleIds, focused, onSelect, onSelectEdge, onClear, onFocus, onExitFocus, onExpand, incomplete }) {
   const connections = connectionsOf(model, node.id)
-  const outgoing = connections.filter((c) => c.direction === 'out' || c.direction === 'self')
-  const incoming = connections.filter((c) => c.direction === 'in')
   const properties = propertyEntries(node.raw.properties)
   const connected = useMemo(() => {
     const unique = new Map()
@@ -82,6 +87,12 @@ function Details({ node, model, visibleIds, focused, onSelect, onSelectEdge, onC
       <div className="card-body panel-body">
         <h2 className="panel-title">{node.label}</h2>
         {!node.named && <p className="muted small">AWS Context returned no name for this entity, so its label is built from its type and ID.</p>}
+        {node.id.startsWith('canonical:') && (
+          <p className="muted small">
+            Its ID starts with <code>canonical:</code>: AWS Context creates these entities itself, not from a document, to stand for entities that are the same as
+            each other (the relationship &ldquo;Same As&rdquo;).
+          </p>
+        )}
         <div className="panel-actions">
           {focused ? (
             <button type="button" className="btn btn-sm" onClick={onExitFocus}>
@@ -104,13 +115,21 @@ function Details({ node, model, visibleIds, focused, onSelect, onSelectEdge, onC
             <dd>{node.categoryLabel}</dd>
             <dt>ID</dt>
             <dd className="mono">{node.id}</dd>
+            <dt>Ontology</dt>
+            <dd data-testid="ontology">
+              {model.ontologies.length === 0
+                ? 'Not reported by the API'
+                : model.ontologies.map((ontology, index) => (
+                    <span key={ontology.id} title={ontology.arn ?? undefined}>
+                      {index > 0 && ', '}
+                      {ontology.id}
+                    </span>
+                  ))}
+            </dd>
           </dl>
         </Section>
-        <Section title="Outgoing relationships" count={outgoing.length} open>
-          <ConnectionList items={outgoing} onSelect={onSelect} onSelectEdge={onSelectEdge} visibleIds={visibleIds} empty={connections.length === 0 ? none : 'No outgoing relationships.'} />
-        </Section>
-        <Section title="Incoming relationships" count={incoming.length} open={incoming.length > 0 && incoming.length <= 6}>
-          <ConnectionList items={incoming} onSelect={onSelect} onSelectEdge={onSelectEdge} visibleIds={visibleIds} empty="No incoming relationships." />
+        <Section title="Relationships" count={connections.length} open>
+          <ConnectionList items={connections} onSelect={onSelect} onSelectEdge={onSelectEdge} visibleIds={visibleIds} empty={none} />
         </Section>
         <Section title="Connected entities" count={connected.length}>
           {connected.length === 0 ? (
@@ -157,10 +176,16 @@ function Details({ node, model, visibleIds, focused, onSelect, onSelectEdge, onC
 
 function EdgeDetails({ edge, model, onSelect, onClear }) {
   const byId = new Map(model.nodes.map((node) => [node.id, node]))
-  const ends = [
-    ['From', byId.get(edge.source)],
-    ['To', byId.get(edge.target)],
-  ]
+  // Only a relationship type that has a direction is shown as "from" and "to"; for the others the two ends are just the two entities.
+  const ends = edge.directional
+    ? [
+        ['From', byId.get(edge.source)],
+        ['To', byId.get(edge.target)],
+      ]
+    : [
+        ['Entity', byId.get(edge.source)],
+        ['Entity', byId.get(edge.target)],
+      ]
   const properties = propertyEntries(edge.raw.properties)
   return (
     <>
@@ -175,8 +200,8 @@ function EdgeDetails({ edge, model, onSelect, onClear }) {
         <dl className="kv">
           <dt>Type</dt>
           <dd className="mono">{edge.raw.type ?? 'Not provided'}</dd>
-          {ends.map(([title, node]) => (
-            <Fragment key={title}>
+          {ends.map(([title, node], position) => (
+            <Fragment key={`${title}${position}`}>
               <dt>{title}</dt>
               <dd>
                 {node ? (
@@ -192,9 +217,11 @@ function EdgeDetails({ edge, model, onSelect, onClear }) {
               </dd>
             </Fragment>
           ))}
-          <dt>Source ID</dt>
+          <dt>Direction</dt>
+          <dd>{edge.directional ? 'From the first entity to the second' : 'None: this relationship type is not directional'}</dd>
+          <dt>{edge.directional ? 'Source ID' : 'First ID'}</dt>
           <dd className="mono">{edge.source}</dd>
-          <dt>Target ID</dt>
+          <dt>{edge.directional ? 'Target ID' : 'Second ID'}</dt>
           <dd className="mono">{edge.target}</dd>
         </dl>
         <Section title="Properties" count={properties.length} open>

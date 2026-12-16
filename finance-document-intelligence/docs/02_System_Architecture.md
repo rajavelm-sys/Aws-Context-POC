@@ -139,12 +139,29 @@ Timeouts: 30 s by default, 90 s for the graph, 150 s for the assistant.
 
 ### Knowledge Graph drawing
 
-The graph is drawn from the response alone. Each connected group of entities is laid out level by level from its centre
-(the entity whose farthest neighbour is nearest), ordered to reduce crossing lines, drawn both left to right and top to
-bottom, and the direction that shows larger in a typical canvas is kept. The groups are then packed into rows. The same
-graph always gives the same picture. Lines run from the border of one box to the border of the other, with an arrow and a
-label, and several relationships between the same two entities are drawn as separate curves. Entities AWS Context gave no
-name (the `canonical:` suppliers) get a label built from their type and the end of their ID, shown in italics.
+The graph is drawn from the response alone, as a force-directed network on a light (`#F5F5F3`) canvas, in the style of the
+AWS Context console. Every entity is a filled circle in the colour of its type, with its name beside it; the circle is bigger the
+more entities it is connected to. The layout (`frontend/src/lib/forceLayout.js`, no added library) is a small force simulation:
+relationships pull their two entities together, every entity pushes the others away up to a limited range, and a weak pull to the
+middle keeps unconnected entities on the canvas. Each circle and its name are kept apart as one box, so neither circles nor names
+overlap. The start positions come from the sorted data, never from chance, so the same graph always gives the same picture, and
+the simulation is settled before the first drawing.
+
+Lines are thin and grey and run from the border of one circle to the border of the other. An arrow is drawn only for a relationship
+type that has a direction: `RELATED_TO` ("general relationship") and `SAME_AS` (an equivalence) have none, so the current graph,
+which has only those two types, has no arrows. Relationship names appear when a line is hovered or an entity is selected. A
+relationship listed twice, or an undirected one listed in both directions, is drawn once.
+
+The canvas can be zoomed (buttons and mouse wheel), panned by dragging the background, and fitted to the screen. An entity can be
+dragged: it stays where it is dropped and the others move out of its way; "Reset layout" forgets every dragged position. Selecting an
+entity outlines it in blue, keeps its neighbours and relationships in colour and fades the rest; the panel on the right shows its
+name, type, ID, the ontology of the Agent Context (from `GetAgentContext`, returned as `ontologies` by `GET /api/graph`), every
+property, every relationship and the connected entities. The legend (bottom left) lists each type with its number of entities and
+can turn a type off. Entities AWS Context gave no name (the `canonical:` entities that entity resolution creates) get a label built
+from their type and the start of their ID, shown in italics.
+
+Colours are fixed per type name (Document purple, Organization green, Project blue, Service teal, Decision orange, and one of its own
+for every other type of the ontology), so a type looks the same whatever else is in the graph. Nothing is renamed, retyped or added.
 
 ## Request flow by screen
 

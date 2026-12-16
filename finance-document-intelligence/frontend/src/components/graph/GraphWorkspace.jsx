@@ -1,21 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Background, BackgroundVariant, Controls, MarkerType, MiniMap, Panel, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react'
-import { Crosshair, Expand, Maximize, X } from 'lucide-react'
+import { Controls, MarkerType, Panel, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react'
+import { Crosshair, Expand, Maximize, RotateCcw, X } from 'lucide-react'
 import '@xyflow/react/dist/style.css'
-import { NODE_HEIGHT, NODE_WIDTH, layoutGraph } from '../../lib/graph.js'
-import {
-  DEFAULT_VIEW,
-  LAYOUT_DIRECTION,
-  adjacencyOf,
-  computeVisible,
-  defaultLayout,
-  hashKey,
-  idsKey,
-  neighbourhood,
-  searchEntities,
-  visibleParts,
-  visibleTypeCounts,
-} from '../../lib/graphView.js'
+import { useForceLayout } from '../../hooks/useForceLayout.js'
+import { DEFAULT_VIEW, adjacencyOf, computeVisible, hashKey, idsKey, neighbourhood, searchEntities, visibleParts, visibleTypeCounts } from '../../lib/graphView.js'
 import { pluralize } from '../../lib/format.js'
 import EntityNode from './EntityNode.jsx'
 import EntityPanel from './EntityPanel.jsx'
@@ -27,32 +15,23 @@ import RelationshipEdge from './RelationshipEdge.jsx'
 const NODE_TYPES = { entity: EntityNode }
 const EDGE_TYPES = { relationship: RelationshipEdge }
 // In this React Flow version a plain number is a size in pixels, so the margin is given as a percentage.
-const FIT = { padding: '6%', maxZoom: 1.1 }
+const FIT = { padding: '8%', maxZoom: 1.2 }
 const SEARCH_DELAY_MS = 200
-
-// Layouts are worked out once per (layout, set of drawn entities) and kept, so going back to a view the reader has
-// already seen puts every entity exactly where it was. Keyed by the model, so a reload starts clean.
-const layoutCache = new WeakMap()
-
-function positionsFor(model, parts, layout, key) {
-  let perModel = layoutCache.get(model)
-  if (!perModel) {
-    perModel = new Map()
-    layoutCache.set(model, perModel)
-  }
-  const cacheKey = `${layout}|${key}`
-  let positions = perModel.get(cacheKey)
-  if (!positions) {
-    positions = layoutGraph(parts.nodes, parts.edges, { direction: LAYOUT_DIRECTION[layout] })
-    perModel.set(cacheKey, positions)
-  }
-  return positions
-}
+// The canvas is wider than it is tall (about 3 : 2), so the layout is drawn that shape too, and Fit to screen can show it larger.
+const LAYOUT_OPTIONS = { aspect: 2.4 }
+const ARROW_IDLE = '#9AA1AD'
+const ARROW_STRONG = '#2563EB'
+// The space between a circle and its name (it matches .entity-name in graph.css and the layout).
+const LABEL_GAP = 6
+/**
+ * The box React Flow handles for an entity: the circle and the name to its right, so that "fit to screen" keeps the names on screen too.
+ * It is also given as `measured`, because the node objects are rebuilt on every change and React Flow needs a size to drag a node.
+ */
+const boxOf = (node) => ({ width: node.radius * 2 + LABEL_GAP + node.labelWidth, height: node.radius * 2 })
 
 function Explorer({ model, notes, incomplete, onReload, loading }) {
   const { setCenter, getZoom } = useReactFlow()
   const [view, setView] = useState(DEFAULT_VIEW)
-  const [layoutChoice, setLayoutChoice] = useState(null)
   const [selectedId, setSelectedId] = useState(null)
   const [selectedEdgeId, setSelectedEdgeId] = useState(null)
   const [hoverEdgeId, setHoverEdgeId] = useState(null)
@@ -67,13 +46,19 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
   }, [query])
 
   // ---- which entities are drawn -------------------------------------------------------------
-  const ids = useMemo(() => computeVisible(model, view), [model, view])
+  const computed = useMemo(() => computeVisible(model, view), [model, view])
+  const key = useMemo(() => hashKey(idsKey(computed)), [computed])
+  // The same entities drawn again (a view change that hides nothing new) keep the same set, so the layout is not worked out again.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const ids = useMemo(() => computed, [key, model])
   const parts = useMemo(() => visibleParts(model, ids), [model, ids])
-  const layout = layoutChoice ?? defaultLayout(parts.nodes.length)
-  const key = useMemo(() => hashKey(idsKey(ids)), [ids])
-  const positions = useMemo(() => positionsFor(model, parts, layout, key), [model, parts, layout, key])
   const byId = useMemo(() => new Map(model.nodes.map((node) => [node.id, node])), [model])
   const shownCounts = useMemo(() => visibleTypeCounts(parts.nodes), [parts.nodes])
+
+  // ---- where they are: a force simulation, settled before the first drawing --------------------
+  const simNodes = useMemo(() => parts.nodes.map((node) => ({ id: node.id, radius: node.radius, labelWidth: node.labelWidth })), [parts.nodes])
+  const simLinks = useMemo(() => parts.edges.map((edge) => ({ source: edge.source, target: edge.target })), [parts.edges])
+  const { positions, drag, drop, reset, epoch } = useForceLayout(simNodes, simLinks, LAYOUT_OPTIONS)
 
   const selected = selectedId && ids.has(selectedId) ? byId.get(selectedId) : null
   const selectedEdge = selectedEdgeId ? (parts.edges.find((edge) => edge.id === selectedEdgeId) ?? null) : null
@@ -83,9 +68,9 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
   // ---- moving around ---------------------------------------------------------------------------
   const centreOn = useCallback(
     (id) => {
-      const position = positions.get(id)
-      if (!position) return false
-      setCenter(position.x + NODE_WIDTH / 2, position.y + NODE_HEIGHT / 2, { zoom: Math.max(getZoom(), 0.8), duration: 350 })
+      const place = positions.get(id)
+      if (!place) return false
+      setCenter(place.x, place.y, { zoom: Math.max(getZoom(), 0.9), duration: 350 })
       return true
     },
     [positions, setCenter, getZoom],
@@ -188,19 +173,22 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
         } else if (matchIds.size > 0) {
           className = matchIds.has(node.id) ? 'is-match' : 'is-faint'
         }
+        const place = positions.get(node.id) ?? { x: 0, y: 0 }
+        const box = boxOf(node)
         return {
           id: node.id,
           type: 'entity',
-          position: positions.get(node.id) ?? { x: 0, y: 0 },
-          width: NODE_WIDTH,
-          height: NODE_HEIGHT,
+          position: { x: place.x - node.radius, y: place.y - node.radius },
+          width: box.width,
+          height: box.height,
+          measured: box,
           className,
           selected: selected?.id === node.id,
-          data: { label: node.label, type: node.type, color: node.color, named: node.named },
+          data: { label: node.label, shortLabel: node.shortLabel, type: node.type, color: node.color, named: node.named, radius: node.radius },
           ariaLabel: `${node.type}: ${node.label}`,
           deletable: false,
           connectable: false,
-          draggable: false,
+          draggable: true,
         }
       }),
     [parts.nodes, positions, selected, neighbours, selectedEdge, matchIds],
@@ -219,7 +207,8 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
           source: edge.source,
           target: edge.target,
           type: 'relationship',
-          markerEnd: { type: MarkerType.ArrowClosed, width: 14, height: 14, color: strong ? '#2563EB' : '#94A3B8' },
+          // An arrow only for a relationship that has a direction. The others (Related To, Same As) are plain lines.
+          markerEnd: edge.directional ? { type: MarkerType.ArrowClosed, width: 12, height: 12, color: strong ? ARROW_STRONG : ARROW_IDLE } : undefined,
           data: { label: edge.label, curve: edge.curve, state },
           ariaLabel: `${edge.label} relationship`,
           selectable: true,
@@ -230,7 +219,22 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
     [parts.edges, selected, selectedEdgeId, hoverEdgeId],
   )
 
-  const miniMapColor = useCallback((node) => node.data?.color ?? '#94a3b8', [])
+  // A person drags an entity: it stays where it is dropped, and the others move out of its way.
+  const radiusOf = useMemo(() => new Map(parts.nodes.map((node) => [node.id, node.radius])), [parts.nodes])
+  const onNodesChange = useCallback(
+    (changes) => {
+      let released = false
+      for (const change of changes) {
+        if (change.type !== 'position') continue
+        const radius = radiusOf.get(change.id)
+        if (change.position && radius !== undefined) drag(change.id, change.position.x + radius, change.position.y + radius)
+        if (change.dragging === false) released = true
+      }
+      if (released) drop()
+    },
+    [radiusOf, drag, drop],
+  )
+
   const isDefaultView = view.ontology === DEFAULT_VIEW.ontology && view.type === 'all' && view.hiddenTypes.size === 0 && !view.focusId && view.extra.size === 0
   const focusNode = view.focusId ? byId.get(view.focusId) : null
 
@@ -246,8 +250,6 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
         onPick={select}
         onOntology={(ontology) => setView((current) => ({ ...current, ontology, focusId: null }))}
         onType={(type) => setView((current) => ({ ...current, type, focusId: null }))}
-        layout={layout}
-        onLayout={setLayoutChoice}
         counts={parts.counts}
         isDefaultView={isDefaultView}
         onShowAll={showAll}
@@ -255,7 +257,16 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
         onReload={onReload}
         loading={loading}
       />
-      <GraphLegend types={model.types} shownCounts={shownCounts} hiddenTypes={view.hiddenTypes} onToggle={toggleType} notes={notes} />
+      {notes.length > 0 && (
+        <details className="graph-notes">
+          <summary>About this graph ({pluralize(notes.length, 'note')})</summary>
+          {notes.map((note) => (
+            <p key={note} className="muted small">
+              {note}
+            </p>
+          ))}
+        </details>
+      )}
       {focusNode && (
         <div className="focus-bar" role="status">
           <Crosshair size={16} aria-hidden="true" />
@@ -285,11 +296,12 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
             </div>
           ) : (
             <ReactFlow
-              key={`${layout}|${key}`}
+              key={`${epoch}|${key}`}
               nodes={nodes}
               edges={edges}
               nodeTypes={NODE_TYPES}
               edgeTypes={EDGE_TYPES}
+              onNodesChange={onNodesChange}
               onNodeClick={(_, node) => select(node.id)}
               onNodeDoubleClick={(_, node) => expand(node.id)}
               onEdgeClick={(_, edge) => selectEdge(edge.id)}
@@ -298,9 +310,10 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
               onPaneClick={clear}
               fitView
               fitViewOptions={FIT}
-              minZoom={0.04}
-              maxZoom={2}
-              nodesDraggable={false}
+              minZoom={0.1}
+              maxZoom={2.5}
+              nodesDraggable
+              nodeDragThreshold={3}
               nodesConnectable={false}
               elementsSelectable
               onlyRenderVisibleElements={parts.nodes.length > 150}
@@ -309,10 +322,11 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
               multiSelectionKeyCode={null}
               zoomOnDoubleClick={false}
             >
-              <Background variant={BackgroundVariant.Dots} gap={20} size={1.5} color="#CBD5E1" bgColor="#F8FAFC" />
-              <Controls showInteractive={false} fitViewOptions={FIT} aria-label="Zoom and fit controls" />
-              <MiniMap pannable zoomable nodeColor={miniMapColor} nodeStrokeColor={miniMapColor} nodeStrokeWidth={2} bgColor="#FFFFFF" maskColor="rgba(226, 232, 240, 0.55)" maskStrokeColor="#94A3B8" maskStrokeWidth={1} ariaLabel="Overview of the graph" />
-              <FitButton />
+              <Controls position="bottom-right" showInteractive={false} fitViewOptions={FIT} aria-label="Zoom and fit controls" />
+              <CanvasButtons onReset={reset} />
+              <Panel position="bottom-left" className="legend-panel">
+                <GraphLegend types={model.types} shownCounts={shownCounts} hiddenTypes={view.hiddenTypes} onToggle={toggleType} />
+              </Panel>
             </ReactFlow>
           )}
         </section>
@@ -335,19 +349,22 @@ function Explorer({ model, notes, incomplete, onReload, loading }) {
   )
 }
 
-/** Back to a view of everything that is drawn. */
-function FitButton() {
+/** Back to a view of everything that is drawn, and back to the layout the graph started with. */
+function CanvasButtons({ onReset }) {
   const { fitView } = useReactFlow()
   return (
-    <Panel position="top-right">
+    <Panel position="top-right" className="canvas-buttons">
       <button type="button" className="btn btn-sm" onClick={() => fitView({ ...FIT, duration: 300 })}>
         <Maximize size={14} aria-hidden="true" /> Fit to screen
+      </button>
+      <button type="button" className="btn btn-sm" onClick={onReset} title="Forget dragged positions and lay the graph out again">
+        <RotateCcw size={14} aria-hidden="true" /> Reset layout
       </button>
     </Panel>
   )
 }
 
-/** The graph explorer: toolbar, legend, canvas with zoom/pan/fit and a minimap, and a details panel. */
+/** The graph explorer: toolbar, a force-directed canvas with zoom, pan, drag and fit, a legend, and a details panel. */
 export default function GraphWorkspace({ model, notes, incomplete = false, onReload, loading = false }) {
   return (
     <ReactFlowProvider>

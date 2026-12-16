@@ -1,53 +1,34 @@
 {
   "agent_context_id": "ac-d318c6d551fd4834a2fc66c68cea1c24",
+  "ontologies": [
+    {
+      "id": "enterprise",
+      "arn": "arn:aws:context:us-east-1::ontology/enterprise"
+    }
+  ],
   "nodes": [
     {
-      "id": "https://ontology.context.aws.dev/api:Finance-Document-Intelligence-Agent%237d8739f5:UNKNOWN",
-      "name": "Finance Document Intelligence Agent",
-      "type": "AWS::CONTEXT::API",
-      "type_label": "API",
+      "id": "decision:93509d3827a4b3dd",
+      "name": "Overdue Escalation Policy",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::DECISION",
+      "type_label": "Decision",
       "properties": {
-        "endpoint": "Finance-Document-Intelligence-Agent#7d8739f5",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "name": "Finance Document Intelligence Agent",
-        "method": "UNKNOWN",
-        "nodeType": "AWS::CONTEXT::API"
+        "name": "Overdue Escalation Policy",
+        "decisionId": "93509d3827a4b3dd",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::DECISION"
       }
     },
     {
-      "id": "approvalRequirement:d5c4d1ad1469d8fa",
-      "name": "Approval Policy",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::APPROVAL_REQUIREMENT",
-      "type_label": "Approval Requirement",
+      "id": "decision:2ba228d981957e6b",
+      "name": "RECONCILIATION POLICY",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::DECISION",
+      "type_label": "Decision",
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "approvalRequirementId": "d5c4d1ad1469d8fa",
-        "name": "Approval Policy",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::APPROVAL_REQUIREMENT"
-      }
-    },
-    {
-      "id": "contract:c1de908cbadefff6",
-      "name": "Finance Document Service Agreement",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::CONTRACT",
-      "type_label": "Contract",
-      "properties": {
-        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "name": "Finance Document Service Agreement",
-        "contractId": "c1de908cbadefff6",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::CONTRACT"
-      }
-    },
-    {
-      "id": "contract:4e6c07dec1123db3",
-      "name": "Supplier Service Agreement",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::CONTRACT",
-      "type_label": "Contract",
-      "properties": {
-        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "name": "Supplier Service Agreement",
-        "contractId": "4e6c07dec1123db3",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::CONTRACT"
+        "name": "RECONCILIATION POLICY",
+        "decisionId": "2ba228d981957e6b",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::DECISION"
       }
     },
     {
@@ -58,22 +39,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-15T20:29:06Z",
         "type": "GENERAL_DOCUMENT",
         "title": "CNT-001_supplier_contract.pdf",
-        "createdAt": "2026-12-09T06:53:41Z",
+        "createdAt": "2026-12-15T20:28:16Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797366651,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:53:41Z",
+        "updatedAt": "2026-12-15T20:28:16Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf",
         "name": "CNT-001_supplier_contract.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:53:41Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"CNT-001_supplier_contract.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:53:41Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-15T20:28:16Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"CNT-001_supplier_contract.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-15T20:28:16Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -89,22 +70,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-16T04:12:41Z",
         "type": "GENERAL_DOCUMENT",
         "title": "CNT-002_supplier_contract.pdf",
-        "createdAt": "2026-12-09T06:53:42Z",
+        "createdAt": "2026-12-16T04:11:55Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797394458,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:53:42Z",
+        "updatedAt": "2026-12-16T04:11:55Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
         "name": "CNT-002_supplier_contract.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:53:42Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"CNT-002_supplier_contract.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:53:42Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:11:55Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"CNT-002_supplier_contract.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:11:55Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -120,22 +101,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-16T04:40:20Z",
         "type": "GENERAL_DOCUMENT",
         "title": "CNT-003_supplier_contract.pdf",
-        "createdAt": "2026-12-09T06:53:43Z",
+        "createdAt": "2026-12-16T04:39:34Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797396041,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:53:43Z",
+        "updatedAt": "2026-12-16T04:39:34Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf",
         "name": "CNT-003_supplier_contract.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:53:43Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"CNT-003_supplier_contract.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:53:43Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:39:34Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"CNT-003_supplier_contract.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:39:34Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -151,22 +132,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
-        "receivedAt": "2026-12-09T07:24:02Z",
+        "receivedAt": "2026-12-15T20:33:39Z",
         "type": "GENERAL_DOCUMENT",
         "title": "INV-001_supplier_invoice.pdf",
-        "createdAt": "2026-12-09T06:54:32Z",
+        "createdAt": "2026-12-15T20:32:52Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797366909,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:54:32Z",
+        "updatedAt": "2026-12-15T20:32:52Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
         "name": "INV-001_supplier_invoice.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:54:32Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"INV-001_supplier_invoice.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:54:32Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-15T20:32:52Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"INV-001_supplier_invoice.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-15T20:32:52Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -182,22 +163,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
-        "receivedAt": "2026-12-09T07:24:04Z",
+        "receivedAt": "2026-12-16T04:35:03Z",
         "type": "GENERAL_DOCUMENT",
         "title": "INV-002_supplier_invoice.pdf",
-        "createdAt": "2026-12-09T06:54:33Z",
+        "createdAt": "2026-12-16T04:34:12Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797395723,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:54:33Z",
+        "updatedAt": "2026-12-16T04:34:12Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
         "name": "INV-002_supplier_invoice.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:54:33Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"INV-002_supplier_invoice.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:54:33Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:34:12Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"INV-002_supplier_invoice.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:34:12Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -213,22 +194,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-16T04:38:05Z",
         "type": "GENERAL_DOCUMENT",
         "title": "INV-003_supplier_invoice.pdf",
-        "createdAt": "2026-12-09T06:54:33Z",
+        "createdAt": "2026-12-16T04:37:16Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797395906,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:54:33Z",
+        "updatedAt": "2026-12-16T04:37:16Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
         "name": "INV-003_supplier_invoice.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:54:33Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"INV-003_supplier_invoice.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:54:33Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:37:16Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"INV-003_supplier_invoice.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:37:16Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -244,22 +225,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-15T20:38:39Z",
         "type": "GENERAL_DOCUMENT",
         "title": "PAY-001_payment_report.pdf",
-        "createdAt": "2026-12-09T06:56:00Z",
+        "createdAt": "2026-12-15T20:38:18Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797367256,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:56:00Z",
+        "updatedAt": "2026-12-15T20:38:18Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
         "name": "PAY-001_payment_report.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:56:00Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"PAY-001_payment_report.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:56:00Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-15T20:38:18Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"PAY-001_payment_report.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-15T20:38:18Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -275,22 +256,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
-        "receivedAt": "2026-12-09T07:24:02Z",
+        "receivedAt": "2026-12-16T04:30:17Z",
         "type": "GENERAL_DOCUMENT",
         "title": "PAY-002_payment_report.pdf",
-        "createdAt": "2026-12-09T06:56:01Z",
+        "createdAt": "2026-12-16T04:29:31Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797395436,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:56:01Z",
+        "updatedAt": "2026-12-16T04:29:31Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
         "name": "PAY-002_payment_report.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:56:01Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"PAY-002_payment_report.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:56:01Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:29:31Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"PAY-002_payment_report.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:29:31Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -306,22 +287,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-16T04:44:48Z",
         "type": "GENERAL_DOCUMENT",
         "title": "PAY-003_payment_report.pdf",
-        "createdAt": "2026-12-09T06:56:02Z",
+        "createdAt": "2026-12-16T04:44:00Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797396304,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:56:02Z",
+        "updatedAt": "2026-12-16T04:44:00Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
         "name": "PAY-003_payment_report.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:56:02Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"PAY-003_payment_report.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:56:02Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:44:00Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"PAY-003_payment_report.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:44:00Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -337,22 +318,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf",
-        "receivedAt": "2026-12-09T07:24:02Z",
+        "receivedAt": "2026-12-15T20:38:39Z",
         "type": "GENERAL_DOCUMENT",
         "title": "POL-001_invoice_validation_and_approval_policy.pdf",
-        "createdAt": "2026-12-09T06:55:28Z",
+        "createdAt": "2026-12-15T20:37:50Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797367263,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:55:28Z",
+        "updatedAt": "2026-12-15T20:37:50Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf",
         "name": "POL-001_invoice_validation_and_approval_policy.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:55:28Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"POL-001_invoice_validation_and_approval_policy.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:55:28Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-15T20:37:50Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"POL-001_invoice_validation_and_approval_policy.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-15T20:37:50Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -368,22 +349,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
-        "receivedAt": "2026-12-09T07:24:02Z",
+        "receivedAt": "2026-12-16T04:20:14Z",
         "type": "GENERAL_DOCUMENT",
         "title": "POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
-        "createdAt": "2026-12-09T06:55:29Z",
+        "createdAt": "2026-12-16T04:19:27Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797394830,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:55:29Z",
+        "updatedAt": "2026-12-16T04:19:27Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
         "name": "POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:55:29Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"POL-002_payment_due_dates_and_overdue_escalation_policy.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:55:29Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:19:27Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"POL-002_payment_due_dates_and_overdue_escalation_policy.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:19:27Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -399,22 +380,22 @@
       "properties": {
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
         "bedrockDocument": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
-        "receivedAt": "2026-12-09T07:24:03Z",
+        "receivedAt": "2026-12-16T04:42:12Z",
         "type": "GENERAL_DOCUMENT",
         "title": "POL-003_partial_payment_and_reconciliation_policy.pdf",
-        "createdAt": "2026-12-09T06:55:30Z",
+        "createdAt": "2026-12-16T04:41:26Z",
         "dataSourceId": "JUP9M9R26N",
         "sourceUri": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
-        "eventTime": 1796818453,
+        "eventTime": 1797396149,
         "indexId": "0dfe7860-57c9-4d27-a58c-0a01a6ef5f0a",
         "knowledgeBaseId": "SW7YW3JPGC",
         "bedrockKnowledgeBase": "arn:aws:bedrock:us-east-1:106611079163:knowledge-base/SW7YW3JPGC",
-        "updatedAt": "2026-12-09T06:55:30Z",
+        "updatedAt": "2026-12-16T04:41:26Z",
         "kbId": "SW7YW3JPGC",
         "url": "https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
         "name": "POL-003_partial_payment_and_reconciliation_policy.pdf",
         "workType": "DOCUMENT",
-        "attributes": "{\"_created_at\":\"2026-12-09T06:55:30Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"POL-003_partial_payment_and_reconciliation_policy.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-09T06:55:30Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf\"}",
+        "attributes": "{\"_created_at\":\"2026-12-16T04:41:26Z\",\"_data_source_id\":\"JUP9M9R26N\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"POL-003_partial_payment_and_reconciliation_policy.pdf\",\"_file_type\":\"pdf\",\"_last_updated_at\":\"2026-12-16T04:41:26Z\",\"_source_uri\":\"https://finance-document-agent-poc-106611079163.s3.amazonaws.com/finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf\"}",
         "documentId": "SW7YW3JPGC:JUP9M9R26N:s3://finance-document-agent-poc-106611079163/finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
         "bedrockDataSource": "JUP9M9R26N",
         "documentFormat": "PDF",
@@ -423,353 +404,754 @@
       }
     },
     {
-      "id": "paymentPolicy:9c91f69e90eb6136",
-      "name": "Overdue Escalation Policy",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY",
-      "type_label": "Payment Policy",
-      "properties": {
-        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "paymentPolicyId": "9c91f69e90eb6136",
-        "name": "Overdue Escalation Policy",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY"
-      }
-    },
-    {
-      "id": "paymentPolicy:ef195bbe76a1f884",
-      "name": "RECONCILIATION POLICY",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY",
-      "type_label": "Payment Policy",
-      "properties": {
-        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "paymentPolicyId": "ef195bbe76a1f884",
-        "name": "RECONCILIATION POLICY",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY"
-      }
-    },
-    {
-      "id": "canonical:3cc86d14bb839d73e90db772c99807b8",
+      "id": "canonical:05dadb94a6c9bff92ffa4431ac2164df",
       "name": null,
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "canonical:6d651d01c0d2761ac614a6f8214740ef",
+      "id": "canonical:6b2a5f6d26e7f502e30fac0110ee3450",
       "name": null,
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "canonical:99197030d282135e307456f4dace19be",
+      "id": "canonical:936c3e1e1e063070fd6a61958b14e34c",
       "name": null,
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:6c2b797e36bc16c0",
+      "id": "canonical:a924dca1a738e2452850a0933f1caf7b",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
+      }
+    },
+    {
+      "id": "organization:c34485065147bb04",
       "name": "ABC Technologies Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "6c2b797e36bc16c0",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "c34485065147bb04",
         "name": "ABC Technologies Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:e978d87f558059ac",
-      "name": "ABC Technologies Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
-      "properties": {
-        "supplierId": "e978d87f558059ac",
-        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "name": "ABC Technologies Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
-      }
-    },
-    {
-      "id": "supplier:f0eddca5acb87cd3",
-      "name": "BluePeak Office Supplies",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
-      "properties": {
-        "supplierId": "f0eddca5acb87cd3",
-        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "name": "BluePeak Office Supplies",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
-      }
-    },
-    {
-      "id": "supplier:d36434582a2a834b",
+      "id": "organization:325b03ead745186d",
       "name": "BluePeak Office Supplies Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "d36434582a2a834b",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "325b03ead745186d",
         "name": "BluePeak Office Supplies Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:d5caf88861c47942",
+      "id": "organization:611dc99b56342b15",
       "name": "BluePeak Office Supplies Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "d5caf88861c47942",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "611dc99b56342b15",
         "name": "BluePeak Office Supplies Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:2cc292518ff70a48",
-      "name": "Nova Industrial Components",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "id": "organization:907a990a704cb550",
+      "name": "BluePeak Office Supplies Pvt",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "2cc292518ff70a48",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
-        "name": "Nova Industrial Components",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "orgId": "907a990a704cb550",
+        "name": "BluePeak Office Supplies Pvt",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:3ecd33af1f94bafb",
+      "id": "organization:1ecb5fbf07f57cf4",
       "name": "Nova Industrial Components Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "3ecd33af1f94bafb",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "1ecb5fbf07f57cf4",
         "name": "Nova Industrial Components Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:fb10a62a7e386365",
+      "id": "organization:4fc848b00a4ee3a8",
       "name": "Nova Industrial Components Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "fb10a62a7e386365",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "4fc848b00a4ee3a8",
         "name": "Nova Industrial Components Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
       }
     },
     {
-      "id": "supplier:b1933abab5f318e3",
+      "id": "organization:a31d49b653aa753f",
+      "name": "Nova Industrial Components Pvt",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "a31d49b653aa753f",
+        "name": "Nova Industrial Components Pvt",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
+      }
+    },
+    {
+      "id": "organization:b02bae7a142e4437",
       "name": "Supplier ABC Technologies Pvt",
-      "type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
-      "type_label": "Supplier",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION",
+      "type_label": "Organization",
       "properties": {
-        "supplierId": "b1933abab5f318e3",
         "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "orgId": "b02bae7a142e4437",
         "name": "Supplier ABC Technologies Pvt",
-        "nodeType": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER"
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::ORGANIZATION"
+      }
+    },
+    {
+      "id": "canonical:0040de70e9f456ef9d60c203ec5f753f",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:1b875a27906740b9830645aaa307c4b7",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:6ca1914c9e6b34c2807b2171f777efe8",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:d7bbe9b7aaaa28806ca15fb20bd13173",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:dd0d31d57fc543ee25213e19e056d093",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:f18f0254b1cfe2ce3ba4b2aba6bc6af9",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:f5f5fb4b74f317ce2ce647ed511c739d",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:1a9827d52fb4c4ff",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "1a9827d52fb4c4ff",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:362a92b44dc96f97",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "362a92b44dc96f97",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:7b6632ac555103bd",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "7b6632ac555103bd",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:8d5f8411dac918c3",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "8d5f8411dac918c3",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:9a353c0a48f8d0ac",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "9a353c0a48f8d0ac",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:a1bf1b4d70482643",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "a1bf1b4d70482643",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:f29f7c19fdf6c465",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "f29f7c19fdf6c465",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "project:fd85f709025030b9",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT",
+      "type_label": "Project",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "projectId": "fd85f709025030b9",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::PROJECT"
+      }
+    },
+    {
+      "id": "canonical:19cf65c3c435797462ccfc4117a03839",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE",
+      "type_label": "Service",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE"
+      }
+    },
+    {
+      "id": "canonical:9d5db0066729b11057faee88f950dac2",
+      "name": null,
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE",
+      "type_label": "Service",
+      "properties": {
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE"
+      }
+    },
+    {
+      "id": "service:6ab0f332fd3624c3",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE",
+      "type_label": "Service",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "serviceId": "6ab0f332fd3624c3",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE"
+      }
+    },
+    {
+      "id": "service:a6a530fd178b12a9",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE",
+      "type_label": "Service",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "serviceId": "a6a530fd178b12a9",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE"
+      }
+    },
+    {
+      "id": "service:e705961911a67563",
+      "name": "Finance Document Intelligence Agent",
+      "type": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE",
+      "type_label": "Service",
+      "properties": {
+        "aws:context:connection-arns": "[\"arn:aws:context:us-east-1:106611079163:connection/conn-fad9837ca724412dad9e394abd478365\"]",
+        "name": "Finance Document Intelligence Agent",
+        "serviceId": "e705961911a67563",
+        "nodeType": "AWS::BEDROCK_KNOWLEDGE_BASE::SERVICE"
       }
     }
   ],
   "edges": [
     {
-      "id": "approvalRequirement:d5c4d1ad1469d8fa|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-001_invoice_validation_and_approval_policy.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "approvalRequirement:d5c4d1ad1469d8fa",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-001_invoice_validation_and_approval_policy.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "contract:4e6c07dec1123db3|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "contract:4e6c07dec1123db3",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "contract:c1de908cbadefff6|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "contract:c1de908cbadefff6",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "https://ontology.context.aws.dev/api:Finance-Document-Intelligence-Agent%237d8739f5:UNKNOWN|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "https://ontology.context.aws.dev/api:Finance-Document-Intelligence-Agent%237d8739f5:UNKNOWN",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "paymentPolicy:9c91f69e90eb6136|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-002_payment_due_dates_and_overdue_escalation_policy.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "paymentPolicy:9c91f69e90eb6136",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "paymentPolicy:ef195bbe76a1f884|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-003_partial_payment_and_reconciliation_policy.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "paymentPolicy:ef195bbe76a1f884",
+      "id": "decision:2ba228d981957e6b|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-003_partial_payment_and_reconciliation_policy.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "decision:2ba228d981957e6b",
       "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-003_partial_payment_and_reconciliation_policy.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     },
     {
-      "id": "supplier:2cc292518ff70a48|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:2cc292518ff70a48",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf",
+      "id": "decision:93509d3827a4b3dd|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-002_payment_due_dates_and_overdue_escalation_policy.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "decision:93509d3827a4b3dd",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     },
     {
-      "id": "supplier:3ecd33af1f94bafb|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:3ecd33af1f94bafb",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "supplier:6c2b797e36bc16c0|canonical:3cc86d14bb839d73e90db772c99807b8|SAME_AS",
-      "source": "supplier:6c2b797e36bc16c0",
-      "target": "canonical:3cc86d14bb839d73e90db772c99807b8",
+      "id": "organization:1ecb5fbf07f57cf4|canonical:05dadb94a6c9bff92ffa4431ac2164df|SAME_AS",
+      "source": "organization:1ecb5fbf07f57cf4",
+      "target": "canonical:05dadb94a6c9bff92ffa4431ac2164df",
       "type": "SAME_AS",
       "type_label": "Same As",
       "properties": {}
     },
     {
-      "id": "supplier:6c2b797e36bc16c0|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:6c2b797e36bc16c0",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf",
+      "id": "organization:1ecb5fbf07f57cf4|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-003_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:1ecb5fbf07f57cf4",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-003_supplier_invoice.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     },
     {
-      "id": "supplier:b1933abab5f318e3|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:b1933abab5f318e3",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "supplier:d36434582a2a834b|canonical:99197030d282135e307456f4dace19be|SAME_AS",
-      "source": "supplier:d36434582a2a834b",
-      "target": "canonical:99197030d282135e307456f4dace19be",
+      "id": "organization:325b03ead745186d|canonical:936c3e1e1e063070fd6a61958b14e34c|SAME_AS",
+      "source": "organization:325b03ead745186d",
+      "target": "canonical:936c3e1e1e063070fd6a61958b14e34c",
       "type": "SAME_AS",
       "type_label": "Same As",
       "properties": {}
     },
     {
-      "id": "supplier:d36434582a2a834b|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:d36434582a2a834b",
+      "id": "organization:325b03ead745186d|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:325b03ead745186d",
       "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     },
     {
-      "id": "supplier:d5caf88861c47942|canonical:6d651d01c0d2761ac614a6f8214740ef|SAME_AS",
-      "source": "supplier:d5caf88861c47942",
-      "target": "canonical:6d651d01c0d2761ac614a6f8214740ef",
+      "id": "organization:4fc848b00a4ee3a8|canonical:05dadb94a6c9bff92ffa4431ac2164df|SAME_AS",
+      "source": "organization:4fc848b00a4ee3a8",
+      "target": "canonical:05dadb94a6c9bff92ffa4431ac2164df",
       "type": "SAME_AS",
       "type_label": "Same As",
       "properties": {}
     },
     {
-      "id": "supplier:d5caf88861c47942|canonical:99197030d282135e307456f4dace19be|SAME_AS",
-      "source": "supplier:d5caf88861c47942",
-      "target": "canonical:99197030d282135e307456f4dace19be",
+      "id": "organization:4fc848b00a4ee3a8|canonical:6b2a5f6d26e7f502e30fac0110ee3450|SAME_AS",
+      "source": "organization:4fc848b00a4ee3a8",
+      "target": "canonical:6b2a5f6d26e7f502e30fac0110ee3450",
       "type": "SAME_AS",
       "type_label": "Same As",
       "properties": {}
     },
     {
-      "id": "supplier:d5caf88861c47942|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:d5caf88861c47942",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf",
+      "id": "organization:4fc848b00a4ee3a8|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:4fc848b00a4ee3a8",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     },
     {
-      "id": "supplier:e978d87f558059ac|canonical:3cc86d14bb839d73e90db772c99807b8|SAME_AS",
-      "source": "supplier:e978d87f558059ac",
-      "target": "canonical:3cc86d14bb839d73e90db772c99807b8",
+      "id": "organization:611dc99b56342b15|canonical:936c3e1e1e063070fd6a61958b14e34c|SAME_AS",
+      "source": "organization:611dc99b56342b15",
+      "target": "canonical:936c3e1e1e063070fd6a61958b14e34c",
       "type": "SAME_AS",
       "type_label": "Same As",
       "properties": {}
     },
     {
-      "id": "supplier:e978d87f558059ac|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:e978d87f558059ac",
-      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf",
-      "type": "AWS::CONTEXT::RELATED_TO",
-      "type_label": "Related To",
-      "properties": {}
-    },
-    {
-      "id": "supplier:f0eddca5acb87cd3|canonical:6d651d01c0d2761ac614a6f8214740ef|SAME_AS",
-      "source": "supplier:f0eddca5acb87cd3",
-      "target": "canonical:6d651d01c0d2761ac614a6f8214740ef",
+      "id": "organization:611dc99b56342b15|canonical:a924dca1a738e2452850a0933f1caf7b|SAME_AS",
+      "source": "organization:611dc99b56342b15",
+      "target": "canonical:a924dca1a738e2452850a0933f1caf7b",
       "type": "SAME_AS",
       "type_label": "Same As",
       "properties": {}
     },
     {
-      "id": "supplier:f0eddca5acb87cd3|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-002_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:f0eddca5acb87cd3",
+      "id": "organization:611dc99b56342b15|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-002_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:611dc99b56342b15",
       "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-002_payment_report.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     },
     {
-      "id": "supplier:fb10a62a7e386365|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-003_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
-      "source": "supplier:fb10a62a7e386365",
+      "id": "organization:907a990a704cb550|canonical:a924dca1a738e2452850a0933f1caf7b|SAME_AS",
+      "source": "organization:907a990a704cb550",
+      "target": "canonical:a924dca1a738e2452850a0933f1caf7b",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "organization:907a990a704cb550|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:907a990a704cb550",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "organization:a31d49b653aa753f|canonical:6b2a5f6d26e7f502e30fac0110ee3450|SAME_AS",
+      "source": "organization:a31d49b653aa753f",
+      "target": "canonical:6b2a5f6d26e7f502e30fac0110ee3450",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "organization:a31d49b653aa753f|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:a31d49b653aa753f",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "organization:b02bae7a142e4437|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:b02bae7a142e4437",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "organization:c34485065147bb04|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "organization:c34485065147bb04",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:1a9827d52fb4c4ff|canonical:f5f5fb4b74f317ce2ce647ed511c739d|SAME_AS",
+      "source": "project:1a9827d52fb4c4ff",
+      "target": "canonical:f5f5fb4b74f317ce2ce647ed511c739d",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:1a9827d52fb4c4ff|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:1a9827d52fb4c4ff",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:362a92b44dc96f97|canonical:d7bbe9b7aaaa28806ca15fb20bd13173|SAME_AS",
+      "source": "project:362a92b44dc96f97",
+      "target": "canonical:d7bbe9b7aaaa28806ca15fb20bd13173",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:362a92b44dc96f97|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-002_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:362a92b44dc96f97",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-002_payment_report.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:7b6632ac555103bd|canonical:0040de70e9f456ef9d60c203ec5f753f|SAME_AS",
+      "source": "project:7b6632ac555103bd",
+      "target": "canonical:0040de70e9f456ef9d60c203ec5f753f",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:7b6632ac555103bd|canonical:1b875a27906740b9830645aaa307c4b7|SAME_AS",
+      "source": "project:7b6632ac555103bd",
+      "target": "canonical:1b875a27906740b9830645aaa307c4b7",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:7b6632ac555103bd|canonical:6ca1914c9e6b34c2807b2171f777efe8|SAME_AS",
+      "source": "project:7b6632ac555103bd",
+      "target": "canonical:6ca1914c9e6b34c2807b2171f777efe8",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:7b6632ac555103bd|canonical:d7bbe9b7aaaa28806ca15fb20bd13173|SAME_AS",
+      "source": "project:7b6632ac555103bd",
+      "target": "canonical:d7bbe9b7aaaa28806ca15fb20bd13173",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:7b6632ac555103bd|canonical:f18f0254b1cfe2ce3ba4b2aba6bc6af9|SAME_AS",
+      "source": "project:7b6632ac555103bd",
+      "target": "canonical:f18f0254b1cfe2ce3ba4b2aba6bc6af9",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:7b6632ac555103bd|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:7b6632ac555103bd",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:8d5f8411dac918c3|canonical:dd0d31d57fc543ee25213e19e056d093|SAME_AS",
+      "source": "project:8d5f8411dac918c3",
+      "target": "canonical:dd0d31d57fc543ee25213e19e056d093",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:8d5f8411dac918c3|canonical:f5f5fb4b74f317ce2ce647ed511c739d|SAME_AS",
+      "source": "project:8d5f8411dac918c3",
+      "target": "canonical:f5f5fb4b74f317ce2ce647ed511c739d",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:8d5f8411dac918c3|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:8d5f8411dac918c3",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:9a353c0a48f8d0ac|canonical:0040de70e9f456ef9d60c203ec5f753f|SAME_AS",
+      "source": "project:9a353c0a48f8d0ac",
+      "target": "canonical:0040de70e9f456ef9d60c203ec5f753f",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:9a353c0a48f8d0ac|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:9a353c0a48f8d0ac",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:a1bf1b4d70482643|canonical:f18f0254b1cfe2ce3ba4b2aba6bc6af9|SAME_AS",
+      "source": "project:a1bf1b4d70482643",
+      "target": "canonical:f18f0254b1cfe2ce3ba4b2aba6bc6af9",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:a1bf1b4d70482643|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:a1bf1b4d70482643",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:f29f7c19fdf6c465|canonical:1b875a27906740b9830645aaa307c4b7|SAME_AS",
+      "source": "project:f29f7c19fdf6c465",
+      "target": "canonical:1b875a27906740b9830645aaa307c4b7",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:f29f7c19fdf6c465|canonical:dd0d31d57fc543ee25213e19e056d093|SAME_AS",
+      "source": "project:f29f7c19fdf6c465",
+      "target": "canonical:dd0d31d57fc543ee25213e19e056d093",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:f29f7c19fdf6c465|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:f29f7c19fdf6c465",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "project:fd85f709025030b9|canonical:6ca1914c9e6b34c2807b2171f777efe8|SAME_AS",
+      "source": "project:fd85f709025030b9",
+      "target": "canonical:6ca1914c9e6b34c2807b2171f777efe8",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "project:fd85f709025030b9|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-003_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "project:fd85f709025030b9",
       "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-003_supplier_invoice.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "service:6ab0f332fd3624c3|canonical:19cf65c3c435797462ccfc4117a03839|SAME_AS",
+      "source": "service:6ab0f332fd3624c3",
+      "target": "canonical:19cf65c3c435797462ccfc4117a03839",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "service:6ab0f332fd3624c3|canonical:9d5db0066729b11057faee88f950dac2|SAME_AS",
+      "source": "service:6ab0f332fd3624c3",
+      "target": "canonical:9d5db0066729b11057faee88f950dac2",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "service:6ab0f332fd3624c3|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "service:6ab0f332fd3624c3",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "service:a6a530fd178b12a9|canonical:9d5db0066729b11057faee88f950dac2|SAME_AS",
+      "source": "service:a6a530fd178b12a9",
+      "target": "canonical:9d5db0066729b11057faee88f950dac2",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "service:a6a530fd178b12a9|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-003_partial_payment_and_reconciliation_policy.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "service:a6a530fd178b12a9",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-003_partial_payment_and_reconciliation_policy.pdf",
+      "type": "AWS::CONTEXT::RELATED_TO",
+      "type_label": "Related To",
+      "properties": {}
+    },
+    {
+      "id": "service:e705961911a67563|canonical:19cf65c3c435797462ccfc4117a03839|SAME_AS",
+      "source": "service:e705961911a67563",
+      "target": "canonical:19cf65c3c435797462ccfc4117a03839",
+      "type": "SAME_AS",
+      "type_label": "Same As",
+      "properties": {}
+    },
+    {
+      "id": "service:e705961911a67563|document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-001_invoice_validation_and_approval_policy.pdf|AWS::CONTEXT::RELATED_TO",
+      "source": "service:e705961911a67563",
+      "target": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-001_invoice_validation_and_approval_policy.pdf",
       "type": "AWS::CONTEXT::RELATED_TO",
       "type_label": "Related To",
       "properties": {}
     }
   ],
   "node_type_counts": {
-    "API": 1,
-    "Approval": 0,
-    "Approval Requirement": 1,
-    "Contract": 2,
-    "Department": 0,
+    "API": 0,
+    "Channel": 0,
+    "Concept": 0,
+    "Decision": 2,
     "Document": 12,
-    "Invoice": 0,
-    "Invoice Line Item": 0,
-    "Payment Policy": 2,
-    "Payment Report": 0,
-    "Payment Term": 0,
-    "Purchase Order": 0,
-    "Supplier": 12
+    "Event": 0,
+    "Location": 0,
+    "Message": 0,
+    "Metric": 0,
+    "Observation": 0,
+    "Occupation": 0,
+    "Organization": 12,
+    "Person": 0,
+    "Product": 0,
+    "Project": 15,
+    "Question": 0,
+    "Retrieval Instruction": 0,
+    "Service": 5,
+    "Skill": 0,
+    "Valid Sql": 0
   },
   "truncated": false,
   "complete": true,
   "notes": [
-    "No entities were extracted for 7 of 11 ontology node types: Approval, Department, Invoice, Invoice Line Item, Payment Report, Payment Term, Purchase Order."
+    "No entities were extracted for 15 of 20 ontology node types: API, Channel, Concept, Event, Location, Message, Metric, Observation, Occupation, Person, Product, Question, Retrieval Instruction, Skill, Valid Sql."
   ]
 }

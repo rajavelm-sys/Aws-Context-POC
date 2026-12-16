@@ -11,15 +11,6 @@ export const ONTOLOGY_FILTERS = [
   { id: 'schema-only', label: 'Ontology schema only' },
 ]
 
-export const LAYOUTS = [
-  { id: 'hierarchical', label: 'Hierarchical' },
-  { id: 'force', label: 'Force-directed' },
-  { id: 'radial', label: 'Radial' },
-]
-
-/** The layout option for the `layoutGraph` direction setting. */
-export const LAYOUT_DIRECTION = { hierarchical: 'levels', force: 'force', radial: 'radial' }
-
 export const DEFAULT_VIEW = {
   ontology: 'hide-schema',
   type: 'all',
@@ -27,11 +18,6 @@ export const DEFAULT_VIEW = {
   focusId: null,
   focusDepth: 1,
   extra: new Set(),
-}
-
-/** The default layout: levels read best while the picture is small; a bigger one needs the force layout to spread out. */
-export function defaultLayout(visibleCount) {
-  return visibleCount > 60 ? 'force' : 'hierarchical'
 }
 
 const adjacencyCache = new WeakMap()
@@ -110,12 +96,12 @@ export function visibleParts(model, ids) {
   }
 }
 
-/** Same ids give the same key, whatever the order they were added in. It names a layout so that it can be reused. */
+/** Same ids give the same key, whatever the order they were added in. It names the set of drawn entities. */
 export function idsKey(ids) {
   return [...ids].sort().join('\u0001')
 }
 
-/** A short, stable key for a long string of ids (FNV-1a), so the layout cache does not hold huge strings. */
+/** A short, stable key for a long string of ids (FNV-1a), so a cache does not hold huge strings. */
 export function hashKey(text) {
   let hash = 0x811c9dc5
   for (let i = 0; i < text.length; i += 1) {

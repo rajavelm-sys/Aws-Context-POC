@@ -85,13 +85,14 @@ try {
   preview = () => ok({ document_id: 'x', url: 'http://localhost:5173/favicon.svg', expires_in_seconds: 300, expires_at: new Date().toISOString() })
 
   // ------------------------------------------------------------ graph: entity without relationships on an incomplete graph
-  const lonely = graph.nodes.find((n) => n.type_label === 'API')
+  // Any named entity with a short name (so it is not cut on the canvas), taken from the recorded data; its lines are removed below.
+  const lonely = graph.nodes.filter((n) => n.name && n.name.length <= 20).sort((x, y) => x.id.localeCompare(y.id))[0]
   const withoutEdges = { ...graph, edges: graph.edges.filter((e) => e.source !== lonely.id && e.target !== lonely.id) }
   graphAnswer = () => ok(withoutEdges)
   await browser.goto(`${APP}/graph`)
   await browser.waitFor(`document.querySelectorAll('.react-flow__node').length === ${graph.nodes.length}`, { timeout: 20_000 })
   await sleep(600)
-  await browser.eval(`[...document.querySelectorAll('.react-flow__node')].find((n) => n.querySelector('.entity-name')?.textContent.trim() === ${JSON.stringify(lonely.name)}).click()`)
+  await browser.eval(`document.querySelector('.react-flow__node[data-id=' + JSON.stringify(${JSON.stringify(lonely.id)}) + ']').click()`)
   await browser.waitFor(`document.querySelector('.graph-panel .panel-title')?.textContent.trim() === ${JSON.stringify(lonely.name)}`)
   report.check('on a complete graph an entity with no lines says "has no relationships"', /This entity has no relationships\./.test((await text('.graph-panel')) ?? ''), '')
 
@@ -99,7 +100,7 @@ try {
   await browser.goto(`${APP}/graph`)
   await browser.waitFor(`document.querySelectorAll('.react-flow__node').length === ${graph.nodes.length}`, { timeout: 20_000 })
   await sleep(600)
-  await browser.eval(`[...document.querySelectorAll('.react-flow__node')].find((n) => n.querySelector('.entity-name')?.textContent.trim() === ${JSON.stringify(lonely.name)}).click()`)
+  await browser.eval(`document.querySelector('.react-flow__node[data-id=' + JSON.stringify(${JSON.stringify(lonely.id)}) + ']').click()`)
   await browser.waitFor(`document.querySelector('.graph-panel .panel-title')?.textContent.trim() === ${JSON.stringify(lonely.name)}`)
   const panelText = (await text('.graph-panel')) ?? ''
   report.check('on an incomplete graph the same entity does NOT claim it has no relationships', !/This entity has no relationships/.test(panelText) && /graph is incomplete, so some may be missing/.test(panelText), panelText.slice(0, 200))

@@ -119,6 +119,17 @@ def test_every_ontology_type_and_the_document_type_are_searched_once():
     assert dict(context.searched)[PAYMENT_POLICY] == "payment policy"  # the query is the readable type name
 
 
+def test_the_response_names_the_ontology_the_agent_context_is_mapped_to():
+    from app.services.graph_service import ontologies_of
+
+    enterprise = "arn:aws:context:us-east-1::ontology/enterprise"
+    custom = "arn:aws:context:us-east-1:111122223333:ontology/ont-abc"
+    context = {"connectionMappings": [{"ontologyMappings": [{"ontologyId": enterprise}, {"ontologyId": enterprise}]}, {"ontologyMappings": [{"ontologyId": custom}]}]}
+    assert [(o.id, o.arn) for o in ontologies_of(context)] == [("enterprise", enterprise), ("ont-abc", custom)]  # each once, as AWS lists them
+    assert ontologies_of({}) == [] and ontologies_of({"connectionMappings": [None, {}]}) == []
+    assert GraphService(sample_context()).get_graph().ontologies == []  # no mapping reported: nothing is claimed
+
+
 def test_nodes_carry_id_name_type_and_all_available_properties():
     graph = GraphService(sample_context()).get_graph()
     alpha = next(n for n in graph.nodes if n.id == "supplier:a")
