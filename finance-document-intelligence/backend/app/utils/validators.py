@@ -159,10 +159,11 @@ def sanitize_upload_filename(filename: str) -> str:
 
 
 def validate_upload_category(category: str, known: set[str]) -> str:
-    """The folder a document is stored in. It must be an existing folder: new folders are never created."""
+    """The folder a document is stored in. It must be one of the known categories (the finance catalogue, or a folder that already
+    holds documents): a folder name typed by a person is never accepted, so no arbitrary folder is created."""
     if not isinstance(category, str) or category not in known:
         raise ValidationFailed(
-            "Choose one of the existing document folders.",
+            "Choose one of the available document categories.",
             details={"allowed_categories": sorted(known)},
         )
     return category

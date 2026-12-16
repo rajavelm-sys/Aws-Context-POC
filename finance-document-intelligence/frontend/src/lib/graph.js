@@ -7,8 +7,8 @@
  */
 import { shortId } from './format.js'
 
-export const NODE_WIDTH = 188
-export const NODE_HEIGHT = 58
+export const NODE_WIDTH = 224
+export const NODE_HEIGHT = 66
 
 // Space between boxes. Between "levels" it must be wide enough for the relationship label.
 const LEVEL_GAP_ACROSS = 80 // levels run left to right
@@ -37,6 +37,45 @@ export const TYPE_PALETTE = [
 ]
 export const UNKNOWN_TYPE_LABEL = 'Unknown'
 
+// Fixed colour of every entity type the finance ontology knows, so a type looks the same on every load and in every
+// filter. Types that are not listed here fall back to the palette above, in sorted order.
+export const NAMED_TYPE_COLORS = {
+  Supplier: '#2563eb', // blue
+  Invoice: '#16a34a', // green
+  Contract: '#ea580c', // orange
+  'Payment Report': '#7c3aed', // purple
+  'Payment Policy': '#db2777', // pink
+  'Purchase Order': '#0d9488', // teal
+  Document: '#dc2626', // red
+  Department: '#4338ca', // indigo
+  'Approval Requirement': '#059669', // emerald
+  'Ontology Class': '#0891b2', // cyan
+  'Ontology Property': '#7f8c1a', // olive
+  Unknown: '#6b7280', // grey
+  'Invoice Line Item': '#84cc16',
+  'Payment Term': '#c026d3',
+  Approval: '#0ea5e9',
+  API: '#475569',
+  'Retrieval Instruction': '#ca8a04',
+}
+const NAMED_COLOR_BY_LOWER = new Map(Object.entries(NAMED_TYPE_COLORS).map(([name, color]) => [name.toLowerCase(), color]))
+
+// Where an entity comes from, read from fields the API returns (the node type and the source property). Nothing is guessed from names.
+export const CATEGORIES = {
+  business: 'Business entity',
+  document: 'Document',
+  schema: 'Ontology schema',
+  service: 'AWS Context service',
+}
+
+/** The category of one API node: ontology schema, document, AWS Context service node, or business entity. */
+export function categoryOf(node) {
+  const type = typeof node?.type === 'string' ? node.type : ''
+  if (/^AWS::CONTEXT::ONTOLOGY_/i.test(type) || node?.properties?.source === 'ONTOLOGY') return 'schema'
+  if (/::DOCUMENT$/i.test(type)) return 'document'
+  if (/^AWS::CONTEXT::/i.test(type)) return 'service'
+  return 'business'
+}
 /**
  * The colour of the n-th type (types are taken in sorted order). The first ten use the palette; any further
  * type gets its own hue, spaced by the golden angle so neighbours in the sorted list differ clearly.
@@ -110,13 +149,17 @@ export function buildGraphModel(graph) {
   const ordered = [...unique.values()].sort(compareNodes)
 
   const labels = [...new Set(ordered.map(typeOf))].sort((a, b) => a.localeCompare(b))
-  const colorByType = new Map(labels.map((label, index) => [label, typeColor(index)]))
+  // Known finance types keep their fixed colour; the others take palette colours in sorted order.
+  let spare = 0
+  const colorByType = new Map(labels.map((label) => [label, NAMED_COLOR_BY_LOWER.get(label.toLowerCase()) ?? typeColor(spare++)]))
 
   const nodes = ordered.map((node) => ({
     id: node.id,
     label: nodeLabel(node),
     named: hasOwnName(node),
     type: typeOf(node),
+    category: categoryOf(node),
+    categoryLabel: CATEGORIES[categoryOf(node)],
     color: colorByType.get(typeOf(node)),
     raw: node,
   }))
@@ -305,7 +348,7 @@ function packClusters(clusters) {
 // clusters but unreadable when one level holds a hundred entities (the ontology properties of a context).
 // From this size up the graph is drawn with a force layout, which places connected entities close together.
 export const FORCE_LAYOUT_MIN_NODES = 60
-export const FORCE_LAYOUT_MAX_NODES = 400 // the force layout is quadratic per step; larger graphs use levels
+export const FORCE_LAYOUT_MAX_NODES = 400 // 'auto' uses the force layout up to this size; choosing it explicitly has no limit // the force layout is quadratic per step; larger graphs use levels
 const FORCE_STEPS = 260
 const FORCE_LINK_LENGTH = 300
 const FORCE_GAP_X = 44
@@ -349,7 +392,9 @@ function forceLayout(sorted, adjacency, box) {
 
   const fx = new Float64Array(count)
   const fy = new Float64Array(count)
-  for (let step = 0; step < FORCE_STEPS; step += 1) {
+  // Each step compares every pair of entities, so a big graph gets fewer steps to stay responsive (about a second at 500).
+  const steps = count > 300 ? Math.round(FORCE_STEPS * 0.55) : FORCE_STEPS
+  for (let step = 0; step < steps; step += 1) {
     fx.fill(0)
     fy.fill(0)
     for (let i = 0; i < count; i += 1) {
@@ -374,7 +419,7 @@ function forceLayout(sorted, adjacency, box) {
       fx[j] += dx * pull
       fy[j] += dy * pull
     }
-    const temperature = k * 0.8 * (1 - step / FORCE_STEPS) + 1
+    const temperature = k * 0.8 * (1 - step / steps) + 1
     for (let i = 0; i < count; i += 1) {
       fx[i] -= x[i] * gravity
       fy[i] -= y[i] * gravity
@@ -417,6 +462,95 @@ function forceLayout(sorted, adjacency, box) {
   return sorted.map((node, i) => [node.id, x[i] - left, y[i] - top])
 }
 
+/** Move apart boxes that overlap, along the axis where they overlap least. Mutates the coordinate arrays (box centres). */
+function separateBoxes(x, y, needX, needY) {
+  const count = x.length
+  for (let pass = 0; pass < 600; pass += 1) {
+    let moved = false
+    for (let i = 0; i < count; i += 1) {
+      for (let j = i + 1; j < count; j += 1) {
+        const dx = x[j] - x[i]
+        const dy = y[j] - y[i]
+        const overlapX = needX - Math.abs(dx)
+        const overlapY = needY - Math.abs(dy)
+        if (overlapX <= 0 || overlapY <= 0) continue
+        moved = true
+        if (overlapX < overlapY) {
+          const shift = (overlapX / 2 + 0.5) * (dx < 0 ? -1 : 1)
+          x[i] -= shift
+          x[j] += shift
+        } else {
+          const shift = (overlapY / 2 + 0.5) * (dy < 0 ? -1 : 1)
+          y[i] -= shift
+          y[j] += shift
+        }
+      }
+    }
+    if (!moved) break
+  }
+}
+
+const RADIAL_RING_GAP = 70
+
+/**
+ * One cluster drawn in rings around its centre entity: ring n holds the entities n steps away. Each entity gets the
+ * slice of the circle that its own followers need, so a branch stays together and lines run outwards.
+ */
+function radialCluster(ids, adjacency, rank, box) {
+  if (ids.length === 1) return { width: box.width, height: box.height, positions: [[ids[0], 0, 0]] }
+  const root = chooseRoot(ids, adjacency, rank)
+  const depth = new Map([[root, 0]])
+  const children = new Map(ids.map((id) => [id, []]))
+  const order = [root]
+  for (let head = 0; head < order.length; head += 1) {
+    for (const next of adjacency.get(order[head])) {
+      if (!depth.has(next)) {
+        depth.set(next, depth.get(order[head]) + 1)
+        children.get(order[head]).push(next)
+        order.push(next)
+      }
+    }
+  }
+  const leaves = new Map()
+  for (let i = order.length - 1; i >= 0; i -= 1) {
+    const kids = children.get(order[i])
+    leaves.set(order[i], kids.length ? kids.reduce((sum, kid) => sum + leaves.get(kid), 0) : 1)
+  }
+  const start = new Map([[root, 0]])
+  const span = new Map([[root, 2 * Math.PI]])
+  for (const id of order) {
+    let angle = start.get(id)
+    for (const kid of children.get(id)) {
+      const width = (span.get(id) * leaves.get(kid)) / leaves.get(id)
+      start.set(kid, angle)
+      span.set(kid, width)
+      angle += width
+    }
+  }
+  const perRing = new Map()
+  for (const id of order) perRing.set(depth.get(id), (perRing.get(depth.get(id)) || 0) + 1)
+  const radius = [0]
+  for (let ring = 1; ring <= Math.max(...perRing.keys()); ring += 1) {
+    const roomForBoxes = (perRing.get(ring) * (box.width + FORCE_GAP_X)) / (2 * Math.PI)
+    radius[ring] = Math.max(radius[ring - 1] + box.width + RADIAL_RING_GAP, roomForBoxes)
+  }
+  const x = new Float64Array(order.length)
+  const y = new Float64Array(order.length)
+  order.forEach((id, i) => {
+    const angle = start.get(id) + span.get(id) / 2
+    x[i] = Math.cos(angle) * radius[depth.get(id)]
+    y[i] = Math.sin(angle) * radius[depth.get(id)]
+  })
+  separateBoxes(x, y, box.width + FORCE_GAP_X, box.height + FORCE_GAP_Y)
+  const left = Math.min(...x) - box.width / 2
+  const top = Math.min(...y) - box.height / 2
+  const positions = order.map((id, i) => [id, x[i] - box.width / 2 - left, y[i] - box.height / 2 - top])
+  return {
+    width: Math.max(...x) - Math.min(...x) + box.width,
+    height: Math.max(...y) - Math.min(...y) + box.height,
+    positions,
+  }
+}
 function compareNodesForLayout(a, b) {
   return (
     String(a.type ?? '').localeCompare(String(b.type ?? '')) ||
@@ -435,6 +569,7 @@ function compareNodesForLayout(a, b) {
  * Returns Map(nodeId -> { x, y }).
  */
 export function layoutGraph(nodes, edges, { width = NODE_WIDTH, height = NODE_HEIGHT, direction = 'auto' } = {}) {
+  // direction: 'auto' (levels, or force for a big graph), 'levels' (levels only), 'across', 'down', 'force' or 'radial'.
   const result = new Map()
   if (!nodes.length) return result
 
@@ -448,7 +583,9 @@ export function layoutGraph(nodes, edges, { width = NODE_WIDTH, height = NODE_HE
   }
   for (const [id, set] of adjacency) adjacency.set(id, [...set].sort((a, b) => rank.get(a) - rank.get(b)))
 
-  if (direction === 'auto' && sorted.length >= FORCE_LAYOUT_MIN_NODES && sorted.length <= FORCE_LAYOUT_MAX_NODES) {
+  const useForce = direction === 'force' || (direction === 'auto' && sorted.length >= FORCE_LAYOUT_MIN_NODES && sorted.length <= FORCE_LAYOUT_MAX_NODES)
+  if (direction === 'levels') direction = 'auto' // the best level direction, never the force layout
+  if (useForce) {
     for (const [id, x, y] of forceLayout(sorted, adjacency, { width, height })) result.set(id, { x, y })
     return result
   }
@@ -473,6 +610,10 @@ export function layoutGraph(nodes, edges, { width = NODE_WIDTH, height = NODE_HE
   }
 
   const box = { width, height }
+  if (direction === 'radial') {
+    for (const [id, x, y] of packClusters(members.map((ids) => radialCluster(ids, adjacency, rank, box))).positions) result.set(id, { x, y })
+    return result
+  }
   const across = packClusters(members.map((ids) => layoutCluster(ids, adjacency, rank, box, false)))
   const down = packClusters(members.map((ids) => layoutCluster(ids, adjacency, rank, box, true)))
   const shownSize = (packed) => Math.min(NOMINAL_VIEW.width / packed.width, NOMINAL_VIEW.height / packed.height)

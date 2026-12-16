@@ -21,22 +21,34 @@ class ProcessingStatus(str, Enum):
     INGESTION_IN_PROGRESS = "INGESTION_IN_PROGRESS"
     INGESTION_COMPLETED = "INGESTION_COMPLETED"  # the Knowledge Base reports the document INDEXED
     CONTEXT_PROCESSING = "CONTEXT_PROCESSING"  # indexed, but its Document node is not in AWS Context yet
-    GRAPH_UPDATED = "GRAPH_UPDATED"  # the exact Document node was found in AWS Context
+    CONTEXT_EXTRACTING = "CONTEXT_EXTRACTING"  # the Document node is in AWS Context; its entities and relationships are not there yet
+    GRAPH_UPDATED = "GRAPH_UPDATED"  # the Document node is in AWS Context and its extraction has been checked
     FAILED = "FAILED"
 
 
 class ContextStatus(str, Enum):
     """Where the document is in AWS Context, once the Knowledge Base has indexed it."""
 
-    PROCESSING = "PROCESSING"
+    PROCESSING = "PROCESSING"  # waiting for the Document node
+    EXTRACTING = "EXTRACTING"  # the Document node is there; waiting for the entities and relationships extracted from it
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
+
+
+class CategoryOption(BaseModel):
+    """One choice of the Category dropdown."""
+
+    id: str = Field(description="The S3 folder under the configured prefix. This is the value the upload request carries as `category`.")
+    label: str = Field(description="The name shown to the person, for example 'Supplier Contract'.")
+    has_documents: bool = Field(description="Whether the folder holds at least one PDF now. A category without documents can still be chosen.")
+    predefined: bool = Field(description="True for the finance catalogue; false for another folder that already holds documents.")
 
 
 class UploadOptions(BaseModel):
     """What the upload form needs to know, read from the live S3 listing and the configuration."""
 
-    categories: list[str] = Field(description="Existing document folders a file can be uploaded to.")
+    categories: list[str] = Field(description="The `id` of every category in `category_options`: the folders a file can be uploaded to.")
+    category_options: list[CategoryOption] = Field(default_factory=list, description="The choices of the Category dropdown, in display order.")
     accepted_extensions: list[str] = Field(description="Accepted file extensions, with the dot.")
     accepted_content_types: list[str]
     max_bytes: int = Field(description="Largest accepted file, in bytes.")
@@ -76,3 +88,5 @@ class IngestionStatusResponse(BaseModel):
     error_code: str | None = Field(default=None, description="Machine-readable cause, set only when status is FAILED.")
     error_message: str | None = Field(default=None, description="Readable cause, set only when status is FAILED.")
     context_node_id: str | None = Field(default=None, description="The id of the Document node, once found.")
+    entities_extracted: int | None = Field(default=None, description="Entities connected to the Document node, counted from AWS Context once extraction was checked. 0 means AWS Context found none in this document.")
+    relationships_extracted: int | None = Field(default=None, description="Relationships of the Document node, counted from AWS Context once extraction was checked.")

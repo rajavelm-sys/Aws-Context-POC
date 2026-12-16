@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { RefreshCw, Waypoints } from 'lucide-react'
+import { Waypoints } from 'lucide-react'
 import { getGraph } from '../api/endpoints.js'
 import GraphWorkspace from '../components/graph/GraphWorkspace.jsx'
 import Banner from '../components/ui/Banner.jsx'
@@ -41,11 +41,6 @@ export default function GraphPage() {
       <PageHeader
         title="Knowledge Graph"
         description={model ? `${pluralize(model.nodes.length, 'entity', 'entities')} and ${pluralize(model.edges.length, 'relationship')} read from AWS Context.` : 'Entities and relationships read from AWS Context.'}
-        actions={
-          <button type="button" className="btn" onClick={refresh} disabled={loading}>
-            <RefreshCw size={16} className={loading ? 'spin' : undefined} aria-hidden="true" /> Reload from AWS
-          </button>
-        }
       />
 
       {error && (
@@ -85,7 +80,7 @@ export default function GraphPage() {
               </EmptyState>
             </section>
           ) : (
-            <GraphWorkspace key={version} model={model} notes={incomplete ? [] : notes} incomplete={incomplete} />
+            <GraphWorkspace key={version} model={model} notes={incomplete ? [] : notes} incomplete={incomplete} onReload={refresh} loading={loading} />
           )}
         </>
       )}

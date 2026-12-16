@@ -1,11 +1,12 @@
+﻿import { memo } from 'react'
 import { Handle, Position } from '@xyflow/react'
 
 // React Flow only draws a relationship when both of its entities have handles. Ours are invisible:
 // the lines are drawn by RelationshipEdge from the border of one box to the border of the other.
 const HIDDEN = { opacity: 0, pointerEvents: 'none' }
 
-/** One entity on the canvas: its type (coloured) and its name. */
-export default function EntityNode({ data, selected }) {
+/** One entity on the canvas: a rounded box in the colour of its type, with the type and the name. */
+function EntityNode({ data, selected }) {
   return (
     <div className={`entity-node${selected ? ' is-selected' : ''}`} style={{ '--type-color': data.color }} title={`${data.type}: ${data.label}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} style={HIDDEN} />
@@ -15,3 +16,5 @@ export default function EntityNode({ data, selected }) {
     </div>
   )
 }
+
+export default memo(EntityNode)

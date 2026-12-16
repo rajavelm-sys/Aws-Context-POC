@@ -35,10 +35,18 @@ _ENV_NAMES = {
     "ingestion_timeout_seconds": "INGESTION_TIMEOUT_SECONDS",
     "indexing_grace_seconds": "INDEXING_GRACE_SECONDS",
     "context_verification_timeout_seconds": "CONTEXT_VERIFICATION_TIMEOUT_SECONDS",
+    "context_extraction_grace_seconds": "CONTEXT_EXTRACTION_GRACE_SECONDS",
     "assistant_rate_limit_per_minute": "ASSISTANT_RATE_LIMIT_PER_MINUTE",
     "upload_rate_limit_per_minute": "UPLOAD_RATE_LIMIT_PER_MINUTE",
     "ingest_rate_limit_per_minute": "INGEST_RATE_LIMIT_PER_MINUTE",
     "upload_max_concurrent": "UPLOAD_MAX_CONCURRENT",
+    "comparison_db_path": "COMPARISON_DB_PATH",
+    "document_deletion_enabled": "DOCUMENT_DELETION_ENABLED",
+    "operations_db_path": "OPERATIONS_DB_PATH",
+    "context_graph_deletion_enabled": "CONTEXT_GRAPH_DELETION_ENABLED",
+    "context_review_hold_confirmed": "CONTEXT_REVIEW_HOLD_CONFIRMED",
+    "graph_backup_dir": "GRAPH_BACKUP_DIR",
+    "graph_cleanup_max_nodes": "GRAPH_CLEANUP_MAX_NODES",
 }
 
 # Hostnames that count as "this machine". The frontend origin must be one of them: the application is a local demo.
@@ -99,6 +107,9 @@ class Settings(BaseModel):
     # After the job reports COMPLETE, how long to wait for the Knowledge Base to list the document as INDEXED.
     indexing_grace_seconds: int = Field(default=120, ge=0, le=900)
     context_verification_timeout_seconds: int = Field(default=600, ge=30, le=3600)
+    # After the Document node appears, how long to wait for the entities and relationships extracted from it before the document is
+    # reported as completed with none (seconds, 0 to 1800). A document whose extraction is still being processed is never completed early.
+    context_extraction_grace_seconds: int = Field(default=180, ge=0, le=1800)
     # In-memory request limits (per minute). They protect a metered service (the assistant) and the two AWS writes from a
     # runaway client. The counters live in this process only: valid for the single-process local demo, not for a
     # deployment with several workers or instances.
@@ -107,6 +118,24 @@ class Settings(BaseModel):
     ingest_rate_limit_per_minute: int = Field(default=5, ge=1, le=60)
     # Uploads that may be received at the same time. Each one is held in memory while it is checked.
     upload_max_concurrent: int = Field(default=2, ge=1, le=5)
+    # SQLite file that stores the retrieval-comparison conversations (the application had no database before this).
+    # Relative paths are resolved against the backend folder. The file is created on first use.
+    comparison_db_path: str = Field(default="data/comparison.db", min_length=1)
+    # Permanent deletion of a document (S3 object, then Knowledge Base sync, then an AWS Context check). OFF unless this is set
+    # to true: the application never deletes anything by default.
+    document_deletion_enabled: bool = False
+    # SQLite file with the deletion operations and their audit trail (never credentials or presigned URLs).
+    operations_db_path: str = Field(default="data/operations.db", min_length=1)
+    # Removal of document-derived entities from the AWS Context graph (a CreateChangeSet that only deletes). OFF unless set to true,
+    # and independent of DOCUMENT_DELETION_ENABLED. Without it the cleanup is a read-only dry run.
+    context_graph_deletion_enabled: bool = False
+    # The operator confirms that a curation policy HOLDS direct changes for review (status PENDING), so that a change set can be
+    # inspected before it is applied. Without a holding policy CreateChangeSet applies at once, so the cleanup refuses to create one.
+    context_review_hold_confirmed: bool = False
+    # Where the backup of the nodes to be deleted is written, before any change set is created (relative to the backend folder).
+    graph_backup_dir: str = Field(default="data/graph_backups", min_length=1)
+    # Most nodes one cleanup plan may delete. A larger plan is refused, not truncated.
+    graph_cleanup_max_nodes: int = Field(default=100, ge=1, le=500)
 
     @field_validator("s3_prefix")
     @classmethod
@@ -170,10 +199,18 @@ def build_settings(
         "ingestion_timeout_seconds": env("INGESTION_TIMEOUT_SECONDS") or 900,
         "indexing_grace_seconds": env("INDEXING_GRACE_SECONDS") or 120,
         "context_verification_timeout_seconds": env("CONTEXT_VERIFICATION_TIMEOUT_SECONDS") or 600,
+        "context_extraction_grace_seconds": env("CONTEXT_EXTRACTION_GRACE_SECONDS") or 180,
         "assistant_rate_limit_per_minute": env("ASSISTANT_RATE_LIMIT_PER_MINUTE") or 10,
         "upload_rate_limit_per_minute": env("UPLOAD_RATE_LIMIT_PER_MINUTE") or 5,
         "ingest_rate_limit_per_minute": env("INGEST_RATE_LIMIT_PER_MINUTE") or 5,
         "upload_max_concurrent": env("UPLOAD_MAX_CONCURRENT") or 2,
+        "comparison_db_path": env("COMPARISON_DB_PATH") or "data/comparison.db",
+        "document_deletion_enabled": env("DOCUMENT_DELETION_ENABLED") or False,
+        "operations_db_path": env("OPERATIONS_DB_PATH") or "data/operations.db",
+        "context_graph_deletion_enabled": env("CONTEXT_GRAPH_DELETION_ENABLED") or False,
+        "context_review_hold_confirmed": env("CONTEXT_REVIEW_HOLD_CONFIRMED") or False,
+        "graph_backup_dir": env("GRAPH_BACKUP_DIR") or "data/graph_backups",
+        "graph_cleanup_max_nodes": env("GRAPH_CLEANUP_MAX_NODES") or 100,
     }
     require_local_origin(str(raw["frontend_origin"]))
     try:

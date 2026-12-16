@@ -20,6 +20,10 @@ const mock = await installMock(browser, [
   },
 ])
 
+const showAll = async () => {
+  await browser.eval(`[...document.querySelectorAll('.graph-toolbar .btn')].find((b) => /Show all/.test(b.textContent)).click()`)
+  await sleep(1800) // the canvas is redrawn with the whole graph and fitted again
+}
 const read = () =>
   browser.eval(`(() => {
     const text = (el) => (el ? el.textContent.trim() : null)
@@ -79,12 +83,13 @@ try {
   report.check('the title is set while loading', ui.title.startsWith('Knowledge Graph'))
   await browser.waitFor(`document.querySelectorAll('.react-flow__node').length > 0`, { timeout: 20_000, label: 'nodes' })
   await sleep(800) // let fit-view and edge measuring settle
+  await showAll() // the explorer opens on the default view; these checks are about the whole graph
   ui = await read()
 
   report.check('draws one box for every entity the API returned', ui.nodes === graph.nodes.length, `${ui.nodes} of ${graph.nodes.length}`)
   report.check('draws one line for every relationship the API returned', ui.edges === graph.edges.length, `${ui.edges} of ${graph.edges.length}`)
   report.check('every line has an arrow head', ui.arrows === graph.edges.length, String(ui.arrows))
-  report.check('relationship labels are shown, and are the ones AWS returned', ui.edgeLabels.length === graph.edges.length && [...new Set(ui.edgeLabels)].sort().join() === [...new Set(graph.edges.map((e) => e.type_label))].sort().join(), JSON.stringify([...new Set(ui.edgeLabels)]))
+  report.check('relationship labels stay hidden until a line is hovered or an entity is selected', ui.edgeLabels.length === 0, JSON.stringify(ui.edgeLabels))
   report.check('every entity shows its type and a name', ui.nodeTypes.every((t) => t) && ui.nodeNames.every((n) => n), '')
   const namesFromApi = graph.nodes.filter((n) => n.name).map((n) => n.name).sort()
   report.check('entity names on the canvas are exactly the names in the API data', JSON.stringify(ui.nodeNames.filter((n) => !ui.derived.includes(n)).sort()) === JSON.stringify(namesFromApi))
@@ -218,17 +223,19 @@ try {
 
   // ---------------------------------------------------------------- reload from AWS asks for a fresh read
   const callsBefore = graphCalls.length
-  await browser.eval(`[...document.querySelectorAll('.page-actions .btn')].find((b) => /Reload from AWS/.test(b.textContent)).click()`)
+  await browser.eval(`[...document.querySelectorAll('.graph-toolbar .btn')].find((b) => /Refresh graph/.test(b.textContent)).click()`)
   await browser.waitFor(`document.querySelectorAll('.react-flow__node').length === ${graph.nodes.length}`, { timeout: 15_000 })
   await sleep(1800)
+  await showAll()
   report.check('Reload from AWS asks the backend to bypass its cache', graphCalls.length > callsBefore && graphCalls[graphCalls.length - 1].includes('refresh=true'), JSON.stringify(graphCalls))
   ui = await read()
   report.check('after a reload the graph is drawn again with every entity', ui.nodes === graph.nodes.length && ui.edges === graph.edges.length)
 
   // ---------------------------------------------------------------- incomplete graph
   graphAnswer = () => ok({ ...graph, complete: false, notes: ['These node types could not be searched: Invoice.', ...graph.notes] }, 100)
-  await browser.eval(`[...document.querySelectorAll('.page-actions .btn')].find((b) => /Reload from AWS/.test(b.textContent)).click()`)
+  await browser.eval(`[...document.querySelectorAll('.graph-toolbar .btn')].find((b) => /Refresh graph/.test(b.textContent)).click()`)
   await browser.waitFor(`!!document.querySelector('.banner-warning')`, { timeout: 10_000, label: 'warning banner' })
+  await showAll()
   ui = await read()
   report.check('an incomplete graph is flagged with the reasons', ui.banners.some((b) => b.tone === 'banner-warning' && /may be incomplete/.test(b.text) && /Invoice/.test(b.text)), JSON.stringify(ui.banners).slice(0, 200))
   report.check('when incomplete, the notes appear once (in the warning), not again under the legend', (await browser.eval(`document.querySelectorAll('.graph-legend > p').length`)) === 0)
@@ -236,14 +243,15 @@ try {
 
   // ---------------------------------------------------------------- relationships pointing at unknown entities
   graphAnswer = () => ok({ ...graph, edges: [...graph.edges, { id: 'x|ghost|R', source: graph.nodes[0].id, target: 'ghost', type: 'T::R', type_label: 'Related To', properties: {} }] }, 100)
-  await browser.eval(`[...document.querySelectorAll('.page-actions .btn')].find((b) => /Reload from AWS/.test(b.textContent)).click()`)
+  await browser.eval(`[...document.querySelectorAll('.graph-toolbar .btn')].find((b) => /Refresh graph/.test(b.textContent)).click()`)
   await browser.waitFor(`document.body.innerText.includes('did not return')`, { timeout: 10_000, label: 'dropped edge note' })
+  await showAll()
   ui = await read()
   report.check('a relationship to an entity AWS did not return is not drawn, and the page says so', ui.edges === graph.edges.length && /1 relationship point to entities that AWS Context did not return/.test(await browser.eval(`document.querySelector('.graph-legend').innerText`)), `${ui.edges}`)
 
   // ---------------------------------------------------------------- empty graph
   graphAnswer = () => ok({ ...graph, nodes: [], edges: [], node_type_counts: {}, notes: ['The agent context returned no nodes.'] }, 100)
-  await browser.eval(`[...document.querySelectorAll('.page-actions .btn')].find((b) => /Reload from AWS/.test(b.textContent)).click()`)
+  await browser.eval(`[...document.querySelectorAll('.graph-toolbar .btn')].find((b) => /Refresh graph/.test(b.textContent)).click()`)
   await browser.waitFor(`document.querySelector('.state h2')?.textContent === 'No entities found'`, { timeout: 10_000, label: 'empty state' })
   report.check('an empty graph shows an empty state with a reload button', true)
   await browser.screenshot('graph_empty')

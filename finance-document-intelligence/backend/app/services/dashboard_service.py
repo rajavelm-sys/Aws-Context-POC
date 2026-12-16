@@ -15,6 +15,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from app.schemas.dashboard import CategoryCount, DashboardOverview, Metric
+from app.services.categories import label_for
 from app.services.document_service import DocumentService
 from app.services.invoice_service import INVOICE_CATEGORY, InvoiceService, InvoiceSnapshot
 from app.utils.exceptions import AppError
@@ -39,7 +40,7 @@ class DashboardService:
         notes: list[str] = []
 
         counts = Counter(d.category for d in documents)
-        categories = [CategoryCount(category=name, count=counts[name]) for name in sorted(counts)]
+        categories = [CategoryCount(category=name, count=counts[name], label=label_for(name)) for name in sorted(counts)]
         recent = sorted(documents, key=lambda d: d.last_modified or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
 
         if listing.truncated:

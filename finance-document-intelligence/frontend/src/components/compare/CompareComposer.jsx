@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp } from 'lucide-react'
+import { Send } from 'lucide-react'
 import { MAX_QUESTION_LENGTH } from '../../chat/suggestions.js'
 
-/** The question box. Enter sends, Shift+Enter adds a line. `onSend(text)` returns true when it was accepted. */
-export default function Composer({ onSend, busy }) {
+/** One question box for both panels. Enter sends, Shift+Enter adds a line. `onSend(text)` returns true when it was accepted. */
+export default function CompareComposer({ onSend, busy }) {
   const [text, setText] = useState('')
   const input = useRef(null)
 
-  // Grow with the text, up to a limit.
   useEffect(() => {
     const element = input.current
     if (!element) return
@@ -15,29 +14,33 @@ export default function Composer({ onSend, busy }) {
     element.style.height = `${Math.min(element.scrollHeight, 168)}px`
   }, [text])
 
-  const submit = () => {
-    if (!busy && onSend(text)) setText('')
+  const submit = async () => {
+    if (busy || text.trim() === '') return
+    const question = text
+    setText('')
+    const sent = await onSend(question)
+    if (!sent) setText(question)
   }
 
   return (
     <form
-      className="composer"
+      className="composer compare-composer"
       onSubmit={(event) => {
         event.preventDefault()
         submit()
       }}
     >
-      <label htmlFor="question" className="sr-only">
-        Your question
+      <label htmlFor="compare-question" className="sr-only">
+        Your question for both systems
       </label>
       <div className="composer-box">
         <textarea
-          id="question"
+          id="compare-question"
           ref={input}
           className="composer-input"
           rows={1}
           maxLength={MAX_QUESTION_LENGTH}
-          placeholder="Ask about your finance documents"
+          placeholder="Ask a question"
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
@@ -47,13 +50,12 @@ export default function Composer({ onSend, busy }) {
             }
           }}
         />
-        <button type="submit" className="composer-send" disabled={busy || text.trim() === ''} aria-label="Send question" title="Send (Enter)">
-          <ArrowUp size={18} aria-hidden="true" />
+        <button type="submit" className="btn btn-primary compare-send" disabled={busy || text.trim() === ''}>
+          <Send size={16} aria-hidden="true" /> {busy ? 'Waiting...' : 'Send to Both'}
         </button>
       </div>
       <p className="composer-hint">
-        <span className="hint-keys">Enter to send, Shift+Enter for a new line. </span>
-        Each question is answered on its own.
+        Enter to send, Shift+Enter for a new line. Both systems get the same question and the earlier questions of this conversation.
         {text.length >= MAX_QUESTION_LENGTH - 200 && ` ${text.length} of ${MAX_QUESTION_LENGTH} characters.`}
       </p>
     </form>

@@ -57,6 +57,32 @@ class AgenticAnswer:
     answer: str | None
     citations: list[RawCitation] = field(default_factory=list)
     results: list[RawResult] = field(default_factory=list)
+    trace: list[dict[str, Any]] = field(default_factory=list)  # compact retrieval trace events, in stream order
+
+
+def _compact_trace(event: dict[str, Any]) -> dict[str, Any]:
+    """The readable part of a trace event: step, status, message, the queries it ran, warnings and failures."""
+    attributes = event.get("attributes") or {}
+    queries: list[str] = []
+    for action in attributes.get("actions", []) or []:
+        text = ((action.get("retrieve") or {}).get("inputQuery") or {}).get("text")
+        if isinstance(text, str):
+            queries.append(text)
+    warnings: list[str] = []
+    for warning in attributes.get("warnings", []) or []:
+        message = (warning.get("message") or {}).get("message") or (warning.get("guardrail") or {}).get("message")
+        if message:
+            warnings.append(message)
+    return {
+        "id": event.get("id"),
+        "step": attributes.get("step"),
+        "status": attributes.get("status"),
+        "message": attributes.get("message"),
+        "queries": queries,
+        "result_count": len(attributes.get("retrievalResponse", []) or []),
+        "warnings": warnings,
+        "failures": [f.get("message") for f in attributes.get("failures", []) or [] if f.get("message")],
+    }
 
 
 class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
@@ -111,13 +137,24 @@ class BedrockService:
         self._fetch_json = fetch_json
 
     # ------------------------------------------------------------------ #
-    def ask(self, question: str) -> AgenticAnswer:
-        """Run one agentic retrieval over the knowledge base and return the answer with its citations."""
+    def ask(self, question: str, history: list[tuple[str, str]] | None = None) -> AgenticAnswer:
+        """Run one agentic retrieval over the knowledge base and return the answer with its citations.
+
+        ``history`` is the earlier conversation as ``(user text, assistant text)`` pairs, oldest first, sent in the
+        Bedrock message format ``{"role": "user" | "assistant", "content": {"text": ...}}``. Without history the
+        request is the same single-question request as before.
+        """
         runtime = self._clients.bedrock_agent_runtime
         final: dict[str, Any] | None = None
+        trace: list[dict[str, Any]] = []
+        messages: list[dict[str, Any]] = []
+        for user_text, assistant_text in history or []:
+            messages.append({"role": "user", "content": {"text": user_text}})
+            messages.append({"role": "assistant", "content": {"text": assistant_text}})
+        messages.append({"role": "user", "content": {"text": question}})
         try:
             response = runtime.agentic_retrieve_stream(
-                messages=[{"role": "user", "content": {"text": question}}],
+                messages=messages,
                 retrievers=[
                     {
                         "configuration": {
@@ -140,6 +177,8 @@ class BedrockService:
                 for event in stream:
                     if "result" in event:
                         final = event["result"]
+                    elif "traceEvent" in event:
+                        trace.append(_compact_trace(event["traceEvent"]))
             finally:
                 close = getattr(stream, "close", None)
                 if callable(close):
@@ -151,7 +190,8 @@ class BedrockService:
             raise AwsServiceUnavailable(
                 "The retrieval stream ended without a result.", details={"operation": "AgenticRetrieveStream"}
             )
-        return self._parse_result(final)
+        parsed = self._parse_result(final)
+        return AgenticAnswer(answer=parsed.answer, citations=parsed.citations, results=parsed.results, trace=trace)
 
     @staticmethod
     def _parse_result(result: dict[str, Any]) -> AgenticAnswer:

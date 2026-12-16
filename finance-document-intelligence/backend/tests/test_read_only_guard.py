@@ -70,6 +70,12 @@ EXPECTED_INVENTORY = {
         "TraverseAgentContext",
         "ListChangeSets",
         "ListChangeSetOperations",
+        "GetChangeSet",
+        "ListCurationPolicies",
+        "GetCurationPolicy",
+        "ListCurationProposals",
+        "GetCurationProposal",
+        "AgenticRetrieveStream",
     },
 }
 
@@ -79,7 +85,11 @@ def test_allowlist_is_exactly_the_reviewed_inventory():
     assert {service: set(ops) for service, ops in READ_ONLY_OPERATIONS.items()} == EXPECTED_INVENTORY
 
 
-EXPECTED_WRITES = {"s3": {"PutObject"}, "bedrock-agent": {"StartIngestionJob"}}
+EXPECTED_WRITES = {
+    "s3": {"PutObject", "DeleteObject"},
+    "bedrock-agent": {"StartIngestionJob"},
+    "context": {"CreateChangeSet", "AcceptCurationProposal", "RejectCurationProposal"},
+}
 
 
 def test_the_approved_writes_are_exactly_the_reviewed_list():
@@ -88,7 +98,7 @@ def test_the_approved_writes_are_exactly_the_reviewed_list():
 
 
 def test_every_approved_write_exists_in_the_installed_sdk(clients):
-    getters = {"s3": lambda: clients.s3, "bedrock-agent": lambda: clients.bedrock_agent}
+    getters = {"s3": lambda: clients.s3, "bedrock-agent": lambda: clients.bedrock_agent, "context": lambda: clients.context}
     assert set(getters) == set(APPROVED_WRITE_OPERATIONS)
     for service, operations in APPROVED_WRITE_OPERATIONS.items():
         assert operations <= set(getters[service]().meta.service_model.operation_names)
@@ -144,14 +154,19 @@ BLOCKED = [
     ("context", "start_task", {}),
     ("context", "put_trace", {}),
     ("context", "create_change_set", {}),
-    ("context", "get_change_set", {"agentContextId": "ac-test-context", "changeSetId": "cs-1"}),  # a read, but not approved: only the two List operations are
     ("context", "update_change_set", {"agentContextId": "ac-test-context", "changeSetId": "cs-1"}),
     ("context", "accept_curation_proposal", {}),
     ("context", "execute_sql", {}),  # not needed (Glue tables only), so deliberately not allowed
     # Read-level operations that the app does not use are blocked too. Context agentic retrieval would
     # store a trace unless emitTrace is explicitly DISABLED, and HeadBucket needs a prefix-less ListBucket.
     ("context", "agentic_retrieve", {"agentContextId": "ac-test-context", "messages": [{"role": "USER", "content": "x"}]}),
+    # The streaming call is allowed ONLY with emitTrace=DISABLED: without it (or with ENABLED) AWS would store a trace.
     ("context", "agentic_retrieve_stream", {"agentContextId": "ac-test-context", "messages": [{"role": "USER", "content": "x"}]}),
+    (
+        "context",
+        "agentic_retrieve_stream",
+        {"agentContextId": "ac-test-context", "messages": [{"role": "USER", "content": "x"}], "analysisConfiguration": {"emitTrace": "ENABLED"}},
+    ),
     ("context", "list_agent_contexts", {}),
     ("s3", "head_bucket", {"Bucket": "b"}),
     ("bedrock-agent", "list_data_sources", {"knowledgeBaseId": "KBTEST0001"}),
@@ -202,7 +217,13 @@ ALLOWED = [
     ("context", "get_agent_context", {"agentContextId": "ac-test-context"}),
     ("context", "list_change_sets", {"agentContextId": "ac-test-context", "status": "PUBLISHED"}),
     ("context", "list_change_set_operations", {"agentContextId": "ac-test-context", "changeSetId": "cs-1"}),
+    ("context", "get_change_set", {"agentContextId": "ac-test-context", "changeSetId": "cs-1"}),
     ("context", "search_agent_context", {"agentContextId": "ac-test-context", "query": "x", "searchType": "AUTO"}),
+    (
+        "context",
+        "agentic_retrieve_stream",
+        {"agentContextId": "ac-test-context", "messages": [{"role": "USER", "content": "x"}], "analysisConfiguration": {"emitTrace": "DISABLED"}},
+    ),
     (
         "context",
         "traverse_agent_context",
@@ -256,3 +277,53 @@ def test_presigned_write_urls_cannot_be_created(clients, method):
         clients.s3.generate_presigned_url(
             method, Params={"Bucket": "test-finance-bucket", "Key": "test-prefix/a.pdf"}, ExpiresIn=300
         )
+
+
+# ---------------------------------------------------------------------------- #
+# Document deletion: S3 DeleteObject is allowed for ONE object inside the configured bucket and prefix, and nothing else
+# ---------------------------------------------------------------------------- #
+GOOD_DELETE = {"Bucket": "test-finance-bucket", "Key": "test-prefix/invoices/INV-001.pdf"}
+
+
+def test_delete_object_inside_the_configured_scope_passes_the_guard_and_only_stops_at_signing(clients_without_credentials):
+    with pytest.raises(NoCredentialsError):  # the guard let it through; nothing was sent
+        clients_without_credentials.s3.delete_object(**GOOD_DELETE)
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {**GOOD_DELETE, "Bucket": "another-bucket"},  # a bucket that is not the configured one
+        {**GOOD_DELETE, "Key": "other-prefix/invoices/INV-001.pdf"},  # outside the prefix
+        {**GOOD_DELETE, "Key": "test-prefix/"},  # the prefix itself (a folder)
+        {**GOOD_DELETE, "Key": "test-prefix/invoices/"},  # a folder
+        {**GOOD_DELETE, "Key": "test-prefix/../secret.pdf"},  # path traversal
+        {**GOOD_DELETE, "VersionId": "abc"},  # a version, not the current object
+        {**GOOD_DELETE, "MFA": "123 456"},
+        {"Bucket": "test-finance-bucket"},  # no key
+        {"Key": GOOD_DELETE["Key"]},  # no bucket
+    ],
+)
+def test_delete_object_outside_the_configured_scope_is_blocked_before_anything_is_sent(clients, params):
+    with pytest.raises(ReadOnlyViolation):
+        clients.s3.delete_object(**params)
+
+
+def test_deleting_many_objects_stays_blocked(clients):
+    with pytest.raises(ReadOnlyViolation):
+        clients.s3.delete_objects(Bucket="test-finance-bucket", Delete={"Objects": [{"Key": GOOD_DELETE["Key"]}]})
+
+
+def test_a_presigned_delete_link_can_never_be_made(clients):
+    with pytest.raises(ReadOnlyViolation):
+        clients.s3.generate_presigned_url("delete_object", Params=GOOD_DELETE, ExpiresIn=60)
+
+
+def test_a_guard_without_a_scope_refuses_every_delete():
+    """A client that was not given the configured bucket and prefix cannot delete anything."""
+    from app.aws.read_only_guard import install_read_only_guard
+
+    session = boto3.session.Session(aws_access_key_id="AKIAFAKEFAKEFAKEFAKE", aws_secret_access_key="fake", region_name="us-east-1")
+    unscoped = install_read_only_guard(session.client("s3"))
+    with pytest.raises(ReadOnlyViolation):
+        unscoped.delete_object(**GOOD_DELETE)

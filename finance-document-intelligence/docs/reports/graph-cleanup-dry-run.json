@@ -1,0 +1,928 @@
+{
+  "agent_context_id": "ac-5c811f15419b42808e8f92eae30061f0",
+  "backup_file": null,
+  "backup_sha256": null,
+  "blockers": [],
+  "change_set_id": null,
+  "change_sets_read": 57,
+  "created_at": "2026-12-15T18:13:06.602+00:00",
+  "documents": [
+    {
+      "key": "finance-document-agent-poc/contracts/02_contract_BP-CONTRACT-2026-01.pdf",
+      "name": "02_contract_BP-CONTRACT-2026-01.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf",
+      "name": "CNT-001_supplier_contract.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
+      "name": "CNT-002_supplier_contract.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf",
+      "name": "CNT-003_supplier_contract.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/contracts/Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+      "name": "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/invoices/01_invoice_INV-GRAPH-201.pdf",
+      "name": "01_invoice_INV-GRAPH-201.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
+      "name": "INV-001_supplier_invoice.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
+      "name": "INV-002_supplier_invoice.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
+      "name": "INV-003_supplier_invoice.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/invoices/INV-TEST-2026-004_supplier_invoice_clean.pdf",
+      "name": "INV-TEST-2026-004_supplier_invoice_clean.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/invoices/sample_finance_invoice_clean_noattachment.pdf",
+      "name": "sample_finance_invoice_clean_noattachment.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_policies/03_policy_FIN-POL-2026-01.pdf",
+      "name": "03_policy_FIN-POL-2026-01.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf",
+      "name": "POL-001_invoice_validation_and_approval_policy.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+      "name": "POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
+      "name": "POL-003_partial_payment_and_reconciliation_policy.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_reports/04_payment_report_REM-GRAPH-201.pdf",
+      "name": "04_payment_report_REM-GRAPH-201.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
+      "name": "PAY-001_payment_report.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
+      "name": "PAY-002_payment_report.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    },
+    {
+      "key": "finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
+      "name": "PAY-003_payment_report.pdf",
+      "node_in_graph": false,
+      "state": "removed"
+    }
+  ],
+  "error_code": null,
+  "error_message": null,
+  "executable": false,
+  "graph_deletion_enabled": false,
+  "operation_id": null,
+  "plan_hash": "ce0b4d9a2117e8f654cd4945a62ffa5a2b9599a2510548fd764dd5a0186a1eb1",
+  "plan_id": "e18e46e757f145a18451318a88f85d42",
+  "preserved": {
+    "ontology_classes": 11,
+    "ontology_properties": 99,
+    "other_system_nodes": 2,
+    "retrieval_instructions": 1
+  },
+  "proposal_id": null,
+  "review_hold": {
+    "held": false,
+    "policies": [
+      {
+        "holds": false,
+        "id": "system-default-curation-policy",
+        "name": "Review-trace-and-grounding-changes",
+        "version": "1",
+        "why": "the forbid rule holds only TRACE_ANALYSIS, ONTOLOGY_GROUNDING"
+      }
+    ],
+    "reason": "No associated ACTIVE policy holds DIRECT_MODIFICATION change sets, so a direct change set would be applied at once."
+  },
+  "review_hold_confirmed": false,
+  "scope": "all removed documents",
+  "scope_key": null,
+  "status": "dry_run",
+  "to_delete": [
+    {
+      "decision": "delete",
+      "label": "Approval Policy",
+      "live_documents": [],
+      "node_id": "approvalRequirement:d5c4d1ad1469d8fa",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::APPROVAL_REQUIREMENT",
+      "provenance": {
+        "change_set_id": "cs-423fe70291b7386017c5622137ff45fd",
+        "first_written_at": "2026-12-09 17:44:20",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: POL-001_invoice_validation_and_approval_policy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "POL-001_invoice_validation_and_approval_policy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_policies/POL-001_invoice_validation_and_approval_policy.pdf",
+          "name": "POL-001_invoice_validation_and_approval_policy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-001_invoice_validation_and_approval_policy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Supplier Service Agreement",
+      "live_documents": [],
+      "node_id": "contract:4e6c07dec1123db3",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::CONTRACT",
+      "provenance": {
+        "change_set_id": "cs-45459908f01607f58657ecdebb867298",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: CNT-002_supplier_contract.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "CNT-002_supplier_contract.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
+          "name": "CNT-002_supplier_contract.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Finance Document Service Agreement",
+      "live_documents": [],
+      "node_id": "contract:c1de908cbadefff6",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::CONTRACT",
+      "provenance": {
+        "change_set_id": "cs-45459908f01607f58657ecdebb867298",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: CNT-002_supplier_contract.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "CNT-002_supplier_contract.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
+          "name": "CNT-002_supplier_contract.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Sudha Murty",
+      "live_documents": [],
+      "node_id": "department:1e6281fcd87c46d1",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::DEPARTMENT",
+      "provenance": {
+        "change_set_id": "cs-bfb73988c09b70eb15ced0e31252f616",
+        "first_written_at": "2026-12-15 10:26:00",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "name": "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FGrandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "FICTIONAL TEST DOCUMENT",
+      "live_documents": [],
+      "node_id": "paymentPolicy:580671a60ad40ea8",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY",
+      "provenance": {
+        "change_set_id": "cs-3454a6dff227bdb55b4a63d7dc4d41b8",
+        "first_written_at": "2026-12-14 22:43:00",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: 03_policy_FIN-POL-2026-01.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "03_policy_FIN-POL-2026-01.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_policies/03_policy_FIN-POL-2026-01.pdf",
+          "name": "03_policy_FIN-POL-2026-01.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2F03_policy_FIN-POL-2026-01.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Overdue Escalation Policy",
+      "live_documents": [],
+      "node_id": "paymentPolicy:9c91f69e90eb6136",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY",
+      "provenance": {
+        "change_set_id": "cs-6d3f3fe7707d87627b453f3648458950",
+        "first_written_at": "2026-12-09 17:44:20",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: POL-002_payment_due_dates_and_overdue_escalation_policy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "POL-002_payment_due_dates_and_overdue_escalation_policy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_policies/POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+          "name": "POL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-002_payment_due_dates_and_overdue_escalation_policy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "RECONCILIATION POLICY",
+      "live_documents": [],
+      "node_id": "paymentPolicy:ef195bbe76a1f884",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PAYMENT_POLICY",
+      "provenance": {
+        "change_set_id": "cs-ef81b8630186a9eb9215afff4db2c23b",
+        "first_written_at": "2026-12-09 17:44:20",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: POL-003_partial_payment_and_reconciliation_policy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "POL-003_partial_payment_and_reconciliation_policy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_policies/POL-003_partial_payment_and_reconciliation_policy.pdf",
+          "name": "POL-003_partial_payment_and_reconciliation_policy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_policies%2FPOL-003_partial_payment_and_reconciliation_policy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Spoons of Salt",
+      "live_documents": [],
+      "node_id": "purchaseOrder:9b7e0bffb82e43dc",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PURCHASE_ORDER",
+      "provenance": {
+        "change_set_id": "cs-bfb73988c09b70eb15ced0e31252f616",
+        "first_written_at": "2026-12-15 10:26:00",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "name": "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FGrandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Kingdom of Fools",
+      "live_documents": [],
+      "node_id": "purchaseOrder:ae53901581f68cb4",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PURCHASE_ORDER",
+      "provenance": {
+        "change_set_id": "cs-bfb73988c09b70eb15ced0e31252f616",
+        "first_written_at": "2026-12-15 10:26:00",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "name": "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FGrandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Island of Statues",
+      "live_documents": [],
+      "node_id": "purchaseOrder:f347cf6817453fb9",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::PURCHASE_ORDER",
+      "provenance": {
+        "change_set_id": "cs-bfb73988c09b70eb15ced0e31252f616",
+        "first_written_at": "2026-12-15 10:26:00",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "name": "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FGrandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Penguin Books India",
+      "live_documents": [],
+      "node_id": "supplier:0aa80a829424c1a7",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-bfb73988c09b70eb15ced0e31252f616",
+        "first_written_at": "2026-12-15 10:26:00",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "name": "Grandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FGrandma_s_Bag_of_Stories_by_Sudha_Murthy.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Nova Industrial Components",
+      "live_documents": [],
+      "node_id": "supplier:2cc292518ff70a48",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-aefedc54ca4f551d1c8eaaaa7045a18e",
+        "first_written_at": "2026-12-09 17:44:20",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: PAY-003_payment_report.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "PAY-003_payment_report.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_reports/PAY-003_payment_report.pdf",
+          "name": "PAY-003_payment_report.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-003_payment_report.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:2da5f3911020d94d",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-7a74eb8b83b97fe3d7089cb0f1dc472d",
+        "first_written_at": "2026-12-14 22:36:47",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: 01_invoice_INV-GRAPH-201.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "01_invoice_INV-GRAPH-201.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/01_invoice_INV-GRAPH-201.pdf",
+          "name": "01_invoice_INV-GRAPH-201.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2F01_invoice_INV-GRAPH-201.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Nova Industrial Components Pvt",
+      "live_documents": [],
+      "node_id": "supplier:3ecd33af1f94bafb",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-f41220edc2093e9b830aa5dae373a6b6",
+        "first_written_at": "2026-12-09 17:44:20",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: CNT-003_supplier_contract.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "CNT-003_supplier_contract.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/CNT-003_supplier_contract.pdf",
+          "name": "CNT-003_supplier_contract.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-003_supplier_contract.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "ABC Technologies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:6c2b797e36bc16c0",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-b75da1798f2f5a0b7cd5a478335e7709",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: CNT-001_supplier_contract.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "CNT-001_supplier_contract.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/CNT-001_supplier_contract.pdf",
+          "name": "CNT-001_supplier_contract.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-001_supplier_contract.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:9ffe475d947e184d",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-2ed259796852377e9daaaa9041537a49",
+        "first_written_at": "2026-12-14 17:57:57",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: sample_finance_invoice_clean_noattachment.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "sample_finance_invoice_clean_noattachment.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/sample_finance_invoice_clean_noattachment.pdf",
+          "name": "sample_finance_invoice_clean_noattachment.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2Fsample_finance_invoice_clean_noattachment.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "POC Demo Supplies",
+      "live_documents": [],
+      "node_id": "supplier:a28d32c3bfef7579",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-9d9f1ae49ab5168606a6baf305b57ce9",
+        "first_written_at": "2026-12-13 23:23:21",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: INV-TEST-2026-004_supplier_invoice_clean.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "INV-TEST-2026-004_supplier_invoice_clean.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/INV-TEST-2026-004_supplier_invoice_clean.pdf",
+          "name": "INV-TEST-2026-004_supplier_invoice_clean.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-TEST-2026-004_supplier_invoice_clean.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:a938aa8e7652ea01",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-62bd5dae1295bcb3f57793a99cf72e5c",
+        "first_written_at": "2026-12-14 22:36:47",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: 02_contract_BP-CONTRACT-2026-01.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "02_contract_BP-CONTRACT-2026-01.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/02_contract_BP-CONTRACT-2026-01.pdf",
+          "name": "02_contract_BP-CONTRACT-2026-01.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2F02_contract_BP-CONTRACT-2026-01.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "POC Demo Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:ad0b473f0300fff3",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-9d9f1ae49ab5168606a6baf305b57ce9",
+        "first_written_at": "2026-12-13 23:23:21",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: INV-TEST-2026-004_supplier_invoice_clean.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "INV-TEST-2026-004_supplier_invoice_clean.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/INV-TEST-2026-004_supplier_invoice_clean.pdf",
+          "name": "INV-TEST-2026-004_supplier_invoice_clean.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-TEST-2026-004_supplier_invoice_clean.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Supplier ABC Technologies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:b1933abab5f318e3",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-1a59cdd8ed59d67992a821d8fdcf1b5a",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: INV-001_supplier_invoice.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "INV-001_supplier_invoice.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/INV-001_supplier_invoice.pdf",
+          "name": "INV-001_supplier_invoice.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-001_supplier_invoice.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:b1a7ca7f42a1e733",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-4e9017933261242585ab0be1b2611374",
+        "first_written_at": "2026-12-14 22:45:21",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: 04_payment_report_REM-GRAPH-201.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "04_payment_report_REM-GRAPH-201.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_reports/04_payment_report_REM-GRAPH-201.pdf",
+          "name": "04_payment_report_REM-GRAPH-201.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2F04_payment_report_REM-GRAPH-201.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:d36434582a2a834b",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-45459908f01607f58657ecdebb867298",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: CNT-002_supplier_contract.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "CNT-002_supplier_contract.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/contracts/CNT-002_supplier_contract.pdf",
+          "name": "CNT-002_supplier_contract.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fcontracts%2FCNT-002_supplier_contract.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:d5caf88861c47942",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-da82e53f9ff824f45ff9c1fb53370e39",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: INV-002_supplier_invoice.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 7,
+      "removed_documents": [
+        "INV-002_supplier_invoice.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/INV-002_supplier_invoice.pdf",
+          "name": "INV-002_supplier_invoice.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-002_supplier_invoice.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "ABC Technologies Pvt",
+      "live_documents": [],
+      "node_id": "supplier:e978d87f558059ac",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-175be422cda894c19cb521f3f1523647",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: PAY-001_payment_report.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "PAY-001_payment_report.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_reports/PAY-001_payment_report.pdf",
+          "name": "PAY-001_payment_report.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-001_payment_report.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "BluePeak Office Supplies",
+      "live_documents": [],
+      "node_id": "supplier:f0eddca5acb87cd3",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-371c1057aa64c95beb477f3a5b663d29",
+        "first_written_at": "2026-12-09 17:44:22",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: PAY-002_payment_report.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 2,
+      "removed_documents": [
+        "PAY-002_payment_report.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/payment_reports/PAY-002_payment_report.pdf",
+          "name": "PAY-002_payment_report.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Fpayment_reports%2FPAY-002_payment_report.pdf",
+          "state": "removed"
+        }
+      ]
+    },
+    {
+      "decision": "delete",
+      "label": "Nova Industrial Components Pvt",
+      "live_documents": [],
+      "node_id": "supplier:fb10a62a7e386365",
+      "node_type": "CUSTOM::AWS_AMAZON_COM_CONTEXT_INDUCED_OI_0A40A6F2B788417F9D1B8D1256BF0E68::V::SUPPLIER",
+      "provenance": {
+        "change_set_id": "cs-6cd893760b3769f94cbdb933d2d1bcf8",
+        "first_written_at": "2026-12-09 17:44:21",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "Every document it came from is gone from S3, and nothing else refers to it: INV-003_supplier_invoice.pdf.",
+      "reason_code": "only_removed_documents",
+      "relationships": 1,
+      "removed_documents": [
+        "INV-003_supplier_invoice.pdf"
+      ],
+      "source_documents": [
+        {
+          "key": "finance-document-agent-poc/invoices/INV-003_supplier_invoice.pdf",
+          "name": "INV-003_supplier_invoice.pdf",
+          "node_id": "document:SW7YW3JPGC%3AJUP9M9R26N%3As3%3A%2F%2Ffinance-document-agent-poc-106611079163%2Ffinance-document-agent-poc%2Finvoices%2FINV-003_supplier_invoice.pdf",
+          "state": "removed"
+        }
+      ]
+    }
+  ],
+  "to_retain": [
+    {
+      "decision": "retain",
+      "label": "Finance Document Intelligence Agent",
+      "live_documents": [],
+      "node_id": "https://ontology.context.aws.dev/api:Finance-Document-Intelligence-Agent%237d8739f5:UNKNOWN",
+      "node_type": "AWS::CONTEXT::API",
+      "provenance": {
+        "change_set_id": "cs-175be422cda894c19cb521f3f1523647",
+        "first_written_at": "2026-12-09 17:44:23",
+        "generated_by": [
+          "DATA_SOURCE_EXTRACTION"
+        ]
+      },
+      "reason": "A system node (API, retrieval instruction, ontology or canonical node). Never deleted.",
+      "reason_code": "protected_type",
+      "relationships": 0,
+      "removed_documents": [],
+      "source_documents": []
+    },
+    {
+      "decision": "retain",
+      "label": "https://ontology.context.aws.dev/retrievalInstruction:default",
+      "live_documents": [],
+      "node_id": "https://ontology.context.aws.dev/retrievalInstruction:default",
+      "node_type": "AWS::CONTEXT::RETRIEVAL_INSTRUCTION",
+      "provenance": {
+        "change_set_id": "cs-19baea5c2372aa00af059d227c3a59b1",
+        "first_written_at": "2026-12-10 12:50:49",
+        "generated_by": [
+          "DIRECT_MODIFICATION"
+        ]
+      },
+      "reason": "A system node (API, retrieval instruction, ontology or canonical node). Never deleted.",
+      "reason_code": "protected_type",
+      "relationships": 0,
+      "removed_documents": [],
+      "source_documents": []
+    }
+  ],
+  "updated_at": "2026-12-15T18:13:06.602+00:00",
+  "warnings": []
+}

@@ -13,6 +13,10 @@ const mock = await installMock(browser, [
   { match: (p) => p.startsWith('/api/graph'), respond: () => ok(graph, 600) },
 ])
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())
+const showAll = async () => {
+  await browser.eval(`[...document.querySelectorAll('.graph-toolbar .btn')].find((b) => /Show all/.test(b.textContent)).click()`)
+  await sleep(1800) // the canvas is redrawn with the whole graph and fitted again
+}
 const read = () =>
   browser.eval(`(() => {
     const text = (el) => (el ? el.textContent.trim() : null)
@@ -34,7 +38,7 @@ const read = () =>
       dim: document.querySelectorAll('.react-flow__node.is-dim').length,
       selected: document.querySelectorAll('.react-flow__node.selected').length,
       legend: [...document.querySelectorAll('.legend-item')].map((li) => text(li).replace(/\\s+/g, ' ')),
-      legendColours: [...document.querySelectorAll('.legend-item .legend-dot')].map((d) => d.style.background),
+      legendColours: [...document.querySelectorAll('.legend-item .legend-dot')].map((d) => getComputedStyle(d).backgroundColor),
       panelType: text(document.querySelector('.graph-panel .panel-type')),
       panelTitle: text(document.querySelector('.graph-panel .panel-title')),
       panelHeading: text(document.querySelector('.graph-panel h2')),
@@ -52,6 +56,7 @@ try {
   await browser.goto(`${APP}/graph`)
   await browser.waitFor(`document.querySelectorAll('.react-flow__node').length > 0`, { timeout: 30_000, label: 'nodes' })
   await sleep(1500)
+  await showAll() // the explorer opens on the default view (ontology schema hidden); this check is about everything
   let ui = await read()
   const apiIds = graph.nodes.map((n) => n.id)
   const apiEdgeIds = graph.edges.map((e) => e.id)
@@ -89,7 +94,7 @@ try {
   }
   await sleep(700)
   const zoomed = await read()
-  report.check('zoomed in, the relationship labels appear', zoomed.labels > 0 && zoomed.scale > ui.scale * 2, `${zoomed.labels} labels at ${zoomed.scale.toFixed(2)}`)
+  report.check('zooming in alone does not add labels: they show for the selected entity or a hovered line', zoomed.labels === 0 && zoomed.scale > ui.scale * 2, `${zoomed.labels} labels at ${zoomed.scale.toFixed(2)}`)
   await browser.click('.react-flow__controls-fitview')
   await sleep(900)
   ui = await read()
@@ -142,13 +147,14 @@ try {
   await browser.eval(`[...document.querySelectorAll('.entity-list-item')].find((b) => b.textContent.includes(${JSON.stringify(prop.name)})).click()`)
   await sleep(900)
   ui = await read()
-  report.check('an ontology property opens with its own properties listed', ui.panelTitle === prop.name && /Properties \(\d+\)/i.test(ui.panelText), ui.panelTitle)
+  report.check('an ontology property opens with its own properties listed', ui.panelTitle === prop.name && /Properties\s*\(?\d+/i.test(ui.panelText), ui.panelTitle)
 
   // ------------------------------------------------------------ phone
   await browser.viewport(390, 844, true)
   await browser.goto(`${APP}/graph`)
   await browser.waitFor(`document.querySelectorAll('.react-flow__node').length > 0`, { timeout: 30_000 })
   await sleep(1500)
+  await showAll()
   ui = await read()
   report.check('no horizontal overflow at 390 px', ui.overflow <= 0, String(ui.overflow))
   report.check('on a phone every entity is still drawn inside the canvas', ui.allInside && ui.nodeIds.length === graph.nodes.length)

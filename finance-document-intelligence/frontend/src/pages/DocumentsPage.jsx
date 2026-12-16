@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Files, RefreshCw, Search, Upload } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import { getDocuments } from '../api/endpoints.js'
+import { getDeletionOptions, getDocuments } from '../api/endpoints.js'
+import CleanupPanel from '../components/documents/CleanupPanel.jsx'
+import DeleteDocumentDialog from '../components/documents/DeleteDocumentDialog.jsx'
 import DocumentDetails from '../components/documents/DocumentDetails.jsx'
 import DocumentTable from '../components/documents/DocumentTable.jsx'
 import UploadPanel from '../components/documents/UploadPanel.jsx'
@@ -22,6 +24,9 @@ export default function DocumentsPage() {
   usePageTitle('Documents')
   const [params, setParams] = useSearchParams()
   const { data, error, loading, reload } = useApi(getDocuments)
+  // Whether deleting is switched on is decided by the backend (DOCUMENT_DELETION_ENABLED). If it cannot be read, deleting stays off.
+  const { data: deletion } = useApi(getDeletionOptions)
+  const [deleting, setDeleting] = useState(null)
   // The invoice fields are read again after a status change (a newly indexed invoice then has fields).
   const [invoiceEpoch, setInvoiceEpoch] = useState(0)
   // When the status of the open document changes, read the list again (the previous list stays on screen while it loads).
@@ -45,6 +50,17 @@ export default function DocumentsPage() {
       setStatusEpoch((value) => value + 1)
       reload()
       setParams({ doc: document.document_id })
+    },
+    [reload, setParams],
+  )
+  // The object has left S3 (or the deletion reached its final status): read the list again, make the graph screen read AWS again,
+  // and close the details of the document that is gone.
+  const onDeletionChanged = useCallback(
+    (operation) => {
+      markGraphChanged()
+      reload()
+      setInvoiceEpoch((value) => value + 1)
+      setParams((current) => (current.get('doc') === operation.document_id ? {} : current))
     },
     [reload, setParams],
   )
@@ -116,6 +132,8 @@ export default function DocumentsPage() {
         </Banner>
       )}
 
+      {deleting && deletion && <DeleteDocumentDialog document={deleting} options={deletion} onClose={() => setDeleting(null)} onChanged={onDeletionChanged} />}
+      {deletion && <CleanupPanel deletionEnabled={deletion.enabled} onChanged={reload} />}
       {uploadOpen && <UploadPanel onClose={() => setUploadOpen(false)} onDocumentReady={onDocumentReady} onOpenDocument={openExisting} />}
       <div className={`docs-layout${hasSelection ? ' has-selection' : ''}`}>
         <section className="card" aria-label="Document list">
@@ -168,7 +186,7 @@ export default function DocumentsPage() {
                   Try a different word or choose another category.
                 </EmptyState>
               )}
-              {visible.length > 0 && <DocumentTable documents={visible} selectedId={selectedId} onOpen={open} onView={view} label="Documents" />}
+              {visible.length > 0 && <DocumentTable documents={visible} selectedId={selectedId} onOpen={open} onView={view} onDelete={setDeleting} deleteEnabled={deletion?.enabled === true} label="Documents" />}
             </>
           )}
         </section>

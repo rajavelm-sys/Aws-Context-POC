@@ -80,6 +80,20 @@ class UnsupportedMediaType(AppError):
     code = "unsupported_media_type"
 
 
+class DeletionDisabled(AppError):
+    """Document deletion is switched off (`DOCUMENT_DELETION_ENABLED` is not true). Nothing was changed."""
+
+    status_code = 403
+    code = "deletion_disabled"
+
+
+class GraphDeletionDisabled(AppError):
+    """Removing entities from the AWS Context graph is switched off, or not safe to run. Nothing was changed."""
+
+    status_code = 403
+    code = "graph_deletion_disabled"
+
+
 class AccessDenied(AppError):
     """The AWS identity lacks a permission. ``details`` names the operation."""
 
@@ -189,6 +203,7 @@ def _extract_permission(message: str) -> str | None:
 OPERATION_IAM_ACTIONS: dict[str, str] = {
     "ListObjectsV2": "s3:ListBucket",
     "PutObject": "s3:PutObject",
+    "DeleteObject": "s3:DeleteObject",
     "StartIngestionJob": "bedrock:StartIngestionJob and bedrock:AssociateThirdPartyKnowledgeBase",
     "GetIngestionJob": "bedrock:GetIngestionJob",
     "ListKnowledgeBaseDocuments": "bedrock:ListKnowledgeBaseDocuments",
@@ -209,6 +224,14 @@ OPERATION_IAM_ACTIONS: dict[str, str] = {
     "TraverseAgentContext": "context:TraverseAgentContext",
     "ListChangeSets": "context:ListChangeSets",
     "ListChangeSetOperations": "context:ListChangeSetOperations",
+    "GetChangeSet": "context:GetChangeSet",
+    "ListCurationPolicies": "context:ListCurationPolicies",
+    "GetCurationPolicy": "context:GetCurationPolicy",
+    "ListCurationProposals": "context:ListCurationProposals",
+    "GetCurationProposal": "context:GetCurationProposal",
+    "CreateChangeSet": "context:CreateChangeSet",
+    "AcceptCurationProposal": "context:AcceptCurationProposal",
+    "RejectCurationProposal": "context:RejectCurationProposal",
 }
 
 

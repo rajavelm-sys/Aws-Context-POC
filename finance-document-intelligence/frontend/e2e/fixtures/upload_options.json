@@ -1,15 +1,41 @@
 {
-    "categories":  [
-                       "contracts",
-                       "invoices",
-                       "payment_policies",
-                       "payment_reports"
-                   ],
-    "accepted_extensions":  [
-                                ".pdf"
-                            ],
-    "accepted_content_types":  [
-                                   "application/pdf"
-                               ],
-    "max_bytes":  10485760
+  "categories": [
+    "invoices",
+    "contracts",
+    "payment_reports",
+    "payment_policies"
+  ],
+  "category_options": [
+    {
+      "id": "invoices",
+      "label": "Invoice",
+      "has_documents": false,
+      "predefined": true
+    },
+    {
+      "id": "contracts",
+      "label": "Supplier Contract",
+      "has_documents": false,
+      "predefined": true
+    },
+    {
+      "id": "payment_reports",
+      "label": "Payment Report",
+      "has_documents": false,
+      "predefined": true
+    },
+    {
+      "id": "payment_policies",
+      "label": "Payment Policy",
+      "has_documents": false,
+      "predefined": true
+    }
+  ],
+  "accepted_extensions": [
+    ".pdf"
+  ],
+  "accepted_content_types": [
+    "application/pdf"
+  ],
+  "max_bytes": 10485760
 }

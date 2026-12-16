@@ -1,5 +1,6 @@
 import { Eye, X } from 'lucide-react'
-import { DASH, formatBytes, formatDateTime, prettyLabel } from '../../lib/format.js'
+import { categoryNameOf } from '../../lib/documents.js'
+import { DASH, formatBytes, formatDateTime } from '../../lib/format.js'
 import IngestionStatus from './IngestionStatus.jsx'
 import InvoiceFields from './InvoiceFields.jsx'
 import PreviewPane from './PreviewPane.jsx'
@@ -19,7 +20,7 @@ export default function DocumentDetails({ document, showPreview, onView, onClose
       <div className="card-body details-body">
         <dl className="kv">
           <dt>Category</dt>
-          <dd>{prettyLabel(document.category)}</dd>
+          <dd>{categoryNameOf(document)}</dd>
           <dt>Type</dt>
           <dd>{document.file_type ? document.file_type.toUpperCase() : DASH}</dd>
           <dt>Size</dt>

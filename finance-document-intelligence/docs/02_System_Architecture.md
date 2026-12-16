@@ -107,7 +107,7 @@ first page does not carry React Flow or Recharts.
 |--------|----------------|
 | `api/` | `client.js` (Axios, one timeout per kind of request), `endpoints.js` (one function per backend endpoint; an identical GET that is already running is shared), `errors.js` (every failure becomes `{ status, code, message, details }`) |
 | `hooks/` | `useApi` loads data and tracks loading and failure, keeping the previous data while a reload runs. `usePageTitle` |
-| `chat/` | `ChatProvider` keeps the conversation above the router, so it survives a visit to another screen. In memory only: nothing is written to browser storage |
+| `chat/` | `useComparison` holds the screen state of the AI Assistant. The conversation itself is in the backend database (SQLite); the browser only keeps the conversation id in the address (`?c=`). Nothing is written to browser storage |
 | `components/` | `layout` (sidebar, AWS status chip), `ui` (banner, error, empty and loading states, metric card, error boundary), `documents`, `assistant`, `graph`, `markdown` |
 | `lib/` | Logic without React, covered by unit tests: `markdown.js`, `graph.js`, `format.js`, `documents.js` |
 | `pages/` | The four screens |
@@ -117,7 +117,7 @@ first page does not carry React Flow or Recharts.
 |--------|-------------|-------|
 | Overview | `GET /api/dashboard/overview` | A metric that is `unavailable` shows "Unavailable" and its reason. A real 0 shows as 0 |
 | Documents | `GET /api/documents`, `GET /api/documents/{id}/preview` | Search and category filter run in the browser. The selected document and the open preview are in the address (`?doc=...&view=pdf`), so other screens can link to a PDF |
-| AI Assistant | `POST /api/assistant/ask` | 150 s timeout (the backend allows Bedrock up to 120 s per attempt). One question at a time. Each question is answered on its own |
+| AI Assistant | `POST /api/comparison/ask/stream` (newline-delimited JSON, one `result` event per system as it finishes), `GET /api/comparison/conversations`, `GET /api/comparison/conversations/{id}` | The stream is read with `fetch`; each system has its own 140 s limit in the backend. One question at a time. There is no rating endpoint: nothing collects or stores ratings |
 | Knowledge Graph | `GET /api/graph` | 90 s timeout (about 25 s on the first read, then cached for 2 minutes). "Reload from AWS" sends `refresh=true` |
 
 Timeouts: 30 s by default, 90 s for the graph, 150 s for the assistant.
@@ -167,7 +167,7 @@ PDF preview: the backend signs a short-lived link and the browser loads that lin
 | Opens **Overview** | `GET /api/dashboard/overview` | One S3 listing for counts, categories and recent documents. Reads each invoice and sums the outstanding amount only if the data is complete and consistent | `s3:ListObjectsV2`; for each invoice `bedrock-agent-runtime:GetDocumentContent` plus an HTTPS download of the extracted JSON | Four figures (or "Unavailable" with a reason), the chart, the recent documents |
 | Opens **Documents** | `GET /api/documents` | Lists the PDFs under the prefix, derives the category and an opaque id | `s3:ListObjectsV2` | The table. Search and category filter run in the browser |
 | Presses **View PDF** | `GET /api/documents/{id}/preview` | Validates the id, checks the object exists, signs a link locally (SigV4, 300 s, inline PDF) | `s3:HeadObject`. The browser then fetches the link from S3 (`GetObject`, authorised by the signature) | An iframe. When the link expires the screen says so and requests a new one |
-| Asks the **AI Assistant** | `POST /api/assistant/ask` | Validates the question, runs the agentic retrieval, keeps only cited chunks as sources and checks each source key against the bucket | `bedrock-agent-runtime:AgenticRetrieveStream` | The answer (Markdown, rendered safely), the sources, a warning if nothing was cited |
+| Asks the **AI Assistant** | `POST /api/comparison/ask/stream` | Validates the question, loads the saved conversation, sends the same question and each system's own earlier answers to the Knowledge Base (`AgenticRetrieveStream`) and to AWS Context (`AgenticRetrieveStream`, trace storage off) at the same time, and saves both results | `bedrock-agent-runtime:AgenticRetrieveStream`, `context:AgenticRetrieveStream` | Both answers with sources, citations, retrieved context, graph elements (AWS Context), response times and per-system errors |
 | Opens the **Knowledge Graph** | `GET /api/graph` | Reads the ontology, searches each node type in parallel, traverses one hop from every node, formats nodes and edges | `context:GetAgentContext`, `context:GetOntology`, `context:SearchAgentContext` (per type), `context:TraverseAgentContext` (per node) | The canvas, the legend and the details panel. "Reload from AWS" adds `refresh=true` |
 
 Caching in the backend: parsed invoices 60 s, graph 2 minutes (never when incomplete), health 30 s. Nothing is cached in the

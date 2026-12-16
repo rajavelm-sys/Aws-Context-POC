@@ -32,6 +32,7 @@ export default function UploadPanel({ onClose, onDocumentReady, onOpenDocument }
   const inputRef = useRef(null)
   const choices = useMemo(() => categoryChoices(options), [options])
   const busy = state.phase === 'uploading' || state.phase === 'ingesting'
+  const submittable = canSubmit(state, choices)
 
   const choose = async (files) => {
     if (!files || files.length === 0) return
@@ -53,7 +54,7 @@ export default function UploadPanel({ onClose, onDocumentReady, onOpenDocument }
   }
 
   const submit = async () => {
-    if (!canSubmit(state)) return
+    if (!submittable) return
     dispatch({ type: 'start' })
     let document
     try {
@@ -130,6 +131,19 @@ export default function UploadPanel({ onClose, onDocumentReady, onOpenDocument }
                 <span className="muted small">{formatBytes(state.file.size)}</span>
               </div>
             )}
+            {choices.length === 0 && (
+              <Banner
+                tone="warning"
+                title="No document categories are available"
+                actions={
+                  <button type="button" className="btn btn-sm" onClick={reload}>
+                    <RefreshCw size={14} aria-hidden="true" /> Reload
+                  </button>
+                }
+              >
+                <p id="upload-category-empty">The backend answered without any category, so nothing can be uploaded. Reload to ask again. If it stays empty, check the backend log.</p>
+              </Banner>
+            )}
             {state.problems.length > 0 && (
               <ul className="upload-problems" role="alert">
                 {state.problems.map((problem) => (
@@ -144,7 +158,8 @@ export default function UploadPanel({ onClose, onDocumentReady, onOpenDocument }
                 <select
                   className="field"
                   value={state.category}
-                  disabled={busy}
+                  disabled={busy || choices.length === 0}
+                  aria-describedby={choices.length === 0 ? 'upload-category-empty' : undefined}
                   onChange={(event) => dispatch({ type: 'category', category: event.target.value })}
                 >
                   <option value="">Choose a category</option>
@@ -155,7 +170,7 @@ export default function UploadPanel({ onClose, onDocumentReady, onOpenDocument }
                   ))}
                 </select>
               </label>
-              <button type="button" className="btn btn-primary" onClick={submit} disabled={!canSubmit(state)}>
+              <button type="button" className="btn btn-primary" onClick={submit} disabled={!submittable}>
                 <Upload size={16} aria-hidden="true" /> Upload and ingest
               </button>
             </div>

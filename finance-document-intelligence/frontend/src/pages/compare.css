@@ -1,0 +1,386 @@
+/* AI Assistant: a chat with two equal answer panels under every question and a composer that stays at the bottom. */
+.assistant-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* without minmax a wide child (a long table or file name) stretches the page past a phone screen */
+  gap: 16px;
+  min-height: 0;
+}
+.assistant-page .page-header {
+  margin-bottom: 0;
+}
+.assistant-page .page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.compare-picker {
+  display: block;
+  flex: 0 1 320px;
+  min-width: 0;
+}
+.compare-picker .field {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ Shell */
+.chat-shell {
+  --kb: #2563eb;
+  --kb-dark: #1d4ed8;
+  --kb-tint: #eff6ff;
+  --ctx: #0f766e;
+  --ctx-dark: #0b5f58;
+  --ctx-tint: #f0fdfa;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: calc(100vh - 150px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.chat-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 24px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chat-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 30px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------ Technical summary */
+.run-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  padding: 8px 24px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.run-stat {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.run-stat-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+.run-stat-name::before {
+  width: 9px;
+  height: 9px;
+  content: '';
+  border-radius: 50%;
+}
+.run-stat-kb .run-stat-name::before {
+  background: #2563eb;
+}
+.run-stat-ctx .run-stat-name::before {
+  background: #0f766e;
+}
+.run-stats strong {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------- Exchange */
+.exchange {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 14px;
+}
+.exchange .msg-user {
+  display: flex;
+  justify-content: flex-end;
+}
+.exchange .bubble-user {
+  max-width: min(720px, 88%);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.turn-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.turn-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------ Answer panel */
+.result-card {
+  --accent: var(--kb);
+  --accent-dark: var(--kb-dark);
+  --tint: var(--kb-tint);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.result-ctx {
+  --accent: var(--ctx);
+  --accent-dark: var(--ctx-dark);
+  --tint: var(--ctx-tint);
+}
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 10px 18px;
+  background: var(--tint);
+  border-bottom: 1px solid var(--border);
+}
+.result-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.result-time {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.result-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 18px 14px;
+}
+.result-body .md {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.result-pending {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------- Collapsible sections */
+.result-details {
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.result-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--navy-800);
+  list-style: none;
+  cursor: pointer;
+}
+.result-details > summary::-webkit-details-marker {
+  display: none;
+}
+.result-details > summary::before {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  content: '';
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--text-muted);
+  transition: transform 0.12s;
+}
+.result-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.section-count {
+  padding: 0 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #eef2f8;
+  border-radius: 999px;
+}
+.section-body {
+  margin-top: 8px;
+}
+.result-details h5 {
+  margin: 10px 0 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.citation-list,
+.retrieved-list,
+.trace-list,
+.graph-list {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.retrieved-list,
+.graph-list {
+  list-style: none;
+  padding-left: 0;
+}
+.citation-list ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+.citation-span {
+  font-style: italic;
+}
+.retrieved-list > li {
+  padding: 8px 10px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.retrieved-list > li.is-cited {
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+}
+.retrieved-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.retrieved-text {
+  margin-top: 4px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.graph-list li,
+.citation-list li,
+.trace-list li {
+  overflow-wrap: anywhere;
+}
+.ref-kind {
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-700);
+  background: #eef2f8;
+  border-radius: 999px;
+}
+.trace-warning {
+  color: var(--warning);
+}
+.trace-failure {
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------------ Composer */
+.chat-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 24px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.chat-dock-inner {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.compare-composer .composer-box {
+  align-items: flex-end;
+  padding: 8px 8px 8px 18px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.compare-send {
+  flex: none;
+  white-space: nowrap;
+  border-radius: 12px;
+}
+.compare-composer .composer-hint {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* ------------------------------------------------------- Narrow screens */
+/* On a phone or tablet the page itself scrolls (the card is as tall as its content) and the question box sticks to the bottom
+   of the screen, so it is always reachable. Nothing in the card may clip, or the box could not stick to the screen. */
+@media (max-width: 960px) {
+  .turn-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat-shell {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .chat-scroll {
+    flex: none;
+    padding: 14px 10px 6px;
+    overflow: visible;
+  }
+  .chat-column {
+    gap: 22px;
+  }
+  .chat-column > :last-child {
+    scroll-margin-bottom: 120px; /* the newest answer stops above the question box */
+  }
+  .run-stats {
+    padding: 8px 12px;
+    border-radius: 14px 14px 0 0;
+  }
+  .chat-dock {
+    padding: 10px 10px 12px;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .exchange .bubble-user {
+    max-width: 94%;
+  }
+  .compare-picker {
+    flex: 1 1 100%;
+  }
+  .assistant-page .page-actions {
+    justify-content: stretch;
+  }
+  .assistant-page .page-actions > .btn {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 560px) {
+  .compare-composer .composer-box {
+    padding: 6px 6px 6px 12px;
+  }
+  .compare-composer .composer-hint {
+    font-size: 0.74rem;
+  }
+}

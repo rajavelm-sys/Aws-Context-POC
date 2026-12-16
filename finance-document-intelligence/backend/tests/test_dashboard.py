@@ -26,7 +26,7 @@ def test_every_metric_is_available_for_complete_data():
     assert result.invoice_count.value == 3 and result.invoice_count.status == "available"
     assert result.supplier_count.value == 2  # SUP-1 appears twice
     assert (result.outstanding_amount.status, result.outstanding_amount.value, result.outstanding_amount.unit) == ("available", 110.0, "USD")
-    assert result.categories[0].model_dump() == {"category": "contracts", "count": 1}
+    assert result.categories[0].model_dump() == {"category": "contracts", "label": "Supplier Contract", "count": 1}
     assert {c.category: c.count for c in result.categories} == {"contracts": 1, "invoices": 3}
 
 

@@ -3,7 +3,7 @@ import { prettyLabel } from '../../lib/format.js'
 
 /** Documents per category, drawn from the counts the backend returns. */
 export default function CategoryChart({ categories }) {
-  const data = categories.map((item) => ({ name: prettyLabel(item.category), count: item.count }))
+  const data = categories.map((item) => ({ name: item.label || prettyLabel(item.category), count: item.count }))
   const summary = data.map((item) => `${item.name}: ${item.count}`).join(', ')
   return (
     <div className="chart" role="img" aria-label={`Documents by category. ${summary}`}>

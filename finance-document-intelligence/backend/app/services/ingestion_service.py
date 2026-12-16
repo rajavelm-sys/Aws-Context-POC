@@ -10,6 +10,17 @@ Starting
   cannot run at the same time, so the request is refused with a retry hint (409);
 * a job that can include it has just completed and the document is still being indexed -> wait, do not start again.
 
+AWS Context
+-----------
+Once the Knowledge Base has indexed the document, the status follows it into AWS Context in three read-only steps:
+
+1. the context must be able to answer (``ContextReadinessService``): a deleted, inactive or disconnected context fails at once with
+   its own message instead of waiting out the timeout;
+2. the Document node must be in the graph (``CONTEXT_PROCESSING`` until it is);
+3. when ``verify_extraction`` is on, the entities and relationships extracted from the document must be there too
+   (``CONTEXT_EXTRACTING`` until they are). A document is ``GRAPH_UPDATED`` only after this. If nothing was extracted, nothing is in
+   flight and ``context_extraction_grace_seconds`` have passed, it completes with ``entities_extracted`` 0 and says so.
+
 Status
 ------
 ``INGESTION_COMPLETED`` is reported only when ``ListKnowledgeBaseDocuments`` lists THIS document (matched by its
@@ -32,6 +43,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 from app.aws.context_service import ContextService
+from app.schemas.context_readiness import ReadinessState
+from app.services.context_readiness import ContextReadinessService
 
 from app.aws.knowledge_base_ingestion import (
     DOCUMENT_FAILED_STATUSES,
@@ -48,7 +61,7 @@ from app.schemas.upload import ContextStatus, IngestionStatusResponse, Processin
 from app.services.document_service import DocumentService
 from app.services.graph_service import KB_DOCUMENT_NODE_TYPE
 from app.utils.cache import TTLCache
-from app.utils.exceptions import AwsServiceUnavailable, AwsThrottled, Conflict, UpstreamTimeout, ValidationFailed
+from app.utils.exceptions import AppError, AwsServiceUnavailable, AwsThrottled, Conflict, UpstreamTimeout, ValidationFailed
 
 logger = logging.getLogger("finance_intelligence.ingestion")
 
@@ -62,6 +75,14 @@ BEDROCK_DOCUMENT_PROPERTY = "bedrockDocument"
 # A job started this long before the upload (clock differences between S3 and Bedrock) still counts as after it.
 COVER_TOLERANCE = timedelta(seconds=2)
 _JOB_ID_RE = re.compile(r"^[0-9A-Za-z]{10}$")  # the format AWS uses for ingestion job ids
+# States in which waiting longer cannot help: the context cannot answer at all. NOT_INGESTED and INGESTING are the normal wait for a
+# first document, so they are not in this set.
+CONTEXT_BLOCKING_STATES = frozenset(
+    {
+        ReadinessState.NOT_CONFIGURED, ReadinessState.NOT_FOUND, ReadinessState.WRONG_REGION, ReadinessState.NOT_ACTIVE,
+        ReadinessState.NO_CONNECTION, ReadinessState.CONNECTION_NOT_READY,
+    }
+)
 
 
 class IngestionService:
@@ -76,6 +97,9 @@ class IngestionService:
         monotonic: Callable[[], float] = time.monotonic,
         found_cache: TTLCache[str, str] | None = None,
         missing_cache: TTLCache[str, bool] | None = None,
+        readiness: ContextReadinessService | None = None,
+        verify_extraction: bool = False,
+        extracted_cache: TTLCache[str, tuple[int, int]] | None = None,
     ) -> None:
         self._documents = documents
         self._ingestion = ingestion
@@ -84,6 +108,11 @@ class IngestionService:
         # Context verification is optional: without ``context`` the status stops at INGESTION_COMPLETED.
         self._context = context
         self._monotonic = monotonic
+        self._readiness = readiness
+        self._verify_extraction = verify_extraction
+        self._extracted_cache: TTLCache[str, tuple[int, int]] = TTLCache(FOUND_CACHE_SECONDS) if extracted_cache is None else extracted_cache
+        # s3_key -> monotonic time at which this process first saw the Document node. A restart restarts the wait.
+        self._node_first_seen: dict[str, float] = {}
         self._found_cache: TTLCache[str, str] = TTLCache(FOUND_CACHE_SECONDS) if found_cache is None else found_cache
         self._missing_cache: TTLCache[str, bool] = TTLCache(MISSING_CACHE_SECONDS) if missing_cache is None else missing_cache
         # s3_key -> monotonic time at which this process first saw the document INDEXED. A restart restarts the wait.
@@ -176,6 +205,10 @@ class IngestionService:
         if node_id is not None:
             return self._context_found(indexed, node_id)
 
+        blocked = self._context_blocker()
+        if blocked is not None:
+            return self._context_update(indexed, ProcessingStatus.FAILED, ContextStatus.FAILED, blocked, reason="context_not_ready")
+
         error_code: str | None = None
         exhaustive = True
         if self._missing_cache.get(key) is None:
@@ -229,14 +262,81 @@ class IngestionService:
             reason="context_not_updated",
         )
 
+    def _context_blocker(self) -> str | None:
+        """The message to show when the configured context cannot answer at all (deleted, inactive, not connected...), else None.
+
+        A failure of the readiness check itself (AWS unreachable, no permission) is not a verdict: the normal search below reports it."""
+        if self._readiness is None:
+            return None
+        try:
+            readiness = self._readiness.check()
+        except AppError:
+            return None
+        return readiness.message if readiness.state in CONTEXT_BLOCKING_STATES else None
+
     def _context_found(self, indexed: IngestionStatusResponse, node_id: str) -> IngestionStatusResponse:
+        key = indexed.document.s3_key
         with self._timer_lock:
-            self._first_indexed.pop(indexed.document.s3_key, None)
-        result = self._context_update(
-            indexed, ProcessingStatus.GRAPH_UPDATED, ContextStatus.COMPLETED,
-            "The document is indexed and its Document node is in the AWS Context graph.",
-        )
-        return result.model_copy(update={"context_node_id": node_id})
+            self._first_indexed.pop(key, None)
+        if not self._verify_extraction or self._context is None:
+            result = self._context_update(
+                indexed, ProcessingStatus.GRAPH_UPDATED, ContextStatus.COMPLETED,
+                "The document is indexed and its Document node is in the AWS Context graph.",
+            )
+            return result.model_copy(update={"context_node_id": node_id})
+        return self._extraction(indexed, node_id)
+
+    def _extraction(self, indexed: IngestionStatusResponse, node_id: str) -> IngestionStatusResponse:
+        """The Document node is in the graph. Complete only when what was extracted from the document is in the graph too."""
+        assert self._context is not None
+        key = indexed.document.s3_key
+        counts = self._extracted_cache.get(key)
+        if counts is not None:
+            return self._extracted(indexed, node_id, *counts)
+        now = self._monotonic()
+        with self._timer_lock:
+            first_seen = self._node_first_seen.setdefault(key, now)
+
+        def extracting(message: str, reason: str) -> IngestionStatusResponse:
+            result = self._context_update(indexed, ProcessingStatus.CONTEXT_EXTRACTING, ContextStatus.EXTRACTING, message, reason=reason, poll=POLL_AFTER_SECONDS)
+            return result.model_copy(update={"context_node_id": node_id})
+
+        try:
+            around = self._context.traverse(node_id)
+        except AppError as exc:  # temporary: never read as "nothing was extracted"
+            logger.warning("Extraction check of a document failed with %s", exc.code)
+            return extracting("The Document node is in AWS Context. Its relationships could not be read just now; checking again.", "extraction_check_unavailable")
+        entities = [n for n in around.neighbors if n.id != node_id]
+        if entities or around.edges:
+            counts = (len(entities), len(around.edges))
+            self._extracted_cache.set(key, counts)
+            with self._timer_lock:
+                self._node_first_seen.pop(key, None)
+            return self._extracted(indexed, node_id, *counts)
+
+        in_flight: int | None = None
+        if self._readiness is not None:
+            try:
+                in_flight = self._readiness.change_sets_in_flight()
+            except AppError:
+                in_flight = None  # unknown: do not complete on a guess
+        settled = in_flight == 0 and now - first_seen >= self._settings.context_extraction_grace_seconds
+        if not settled:
+            return extracting("The Document node is in AWS Context. Waiting for the entities and relationships extracted from it.", "extracting_entities")
+        with self._timer_lock:
+            self._node_first_seen.pop(key, None)
+        return self._extracted(indexed, node_id, 0, 0)
+
+    def _extracted(self, indexed: IngestionStatusResponse, node_id: str, entities: int, relationships: int) -> IngestionStatusResponse:
+        if entities or relationships:
+            message = f"The document is in the AWS Context graph with {entities} connected entit{'y' if entities == 1 else 'ies'} and {relationships} relationship{'' if relationships == 1 else 's'}."
+        else:
+            message = (
+                "The document is in the AWS Context graph, but AWS Context extracted no entities or relationships from it, and nothing is still "
+                "being processed. The graph shows only the Document node."
+            )
+        result = self._context_update(indexed, ProcessingStatus.GRAPH_UPDATED, ContextStatus.COMPLETED, message, reason=None if (entities or relationships) else "no_entities_extracted")
+        return result.model_copy(update={"context_node_id": node_id, "entities_extracted": entities, "relationships_extracted": relationships})
 
     @staticmethod
     def _context_update(

@@ -10,15 +10,17 @@ const keyOf = (source, index) => `${source.document_id ?? source.s3_uri ?? 'sour
  * inside the configured bucket) is shown by name only. The retrieved passages sit behind one "Show excerpts" toggle,
  * so six sources take one or two lines instead of the whole screen.
  */
-export default function SourceList({ sources }) {
+export default function SourceList({ sources, hideTitle = false }) {
   if (!Array.isArray(sources) || sources.length === 0) return null
   const withExcerpt = sources.filter((source) => source.excerpt)
 
   return (
     <section className="sources" aria-label="Sources">
-      <h4 className="sources-title">
-        Sources <span className="sources-count">{sources.length}</span>
-      </h4>
+      {!hideTitle && (
+        <h4 className="sources-title">
+          Sources <span className="sources-count">{sources.length}</span>
+        </h4>
+      )}
 
       <ul className="source-chips">
         {sources.map((source, index) => {

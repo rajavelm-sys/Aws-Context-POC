@@ -20,6 +20,8 @@ const toBase64 = (value) => Buffer.from(JSON.stringify(value)).toString('base64'
 const DEFAULT_ROUTES = [
   { match: (p, m) => p === '/api/documents/upload/options' && m === 'GET', respond: () => ({ status: 200, body: recorded('upload_options.json') }) },
   { match: (p, m) => p === '/api/invoices' && m === 'GET', respond: () => ({ status: 200, body: recorded('invoices.json') }) },
+  // The Documents screen asks whether deleting is switched on. By default it is not, like the real backend.
+  { match: (p, m) => p === '/api/documents/deletion-options' && m === 'GET', respond: () => ({ status: 200, body: { enabled: false, s3_bucket: 'finance-doc-bucket', s3_prefix: 'finance-document-agent-poc/', confirmation: 'Type the file name to confirm.' } }) },
 ]
 
 export async function installMock(browser, routes) {
@@ -61,8 +63,9 @@ export async function installMock(browser, routes) {
     await browser.page('Fetch.fulfillRequest', {
       requestId,
       responseCode: answer.status ?? 200,
-      responseHeaders: [...corsHeaders(request), { name: 'Content-Type', value: 'application/json' }],
-      body: toBase64(answer.body),
+      responseHeaders: [...corsHeaders(request), { name: 'Content-Type', value: answer.contentType ?? 'application/json' }],
+      // A string in "raw" is sent as it is (for example newline-delimited JSON); anything else is sent as JSON.
+      body: typeof answer.raw === 'string' ? Buffer.from(answer.raw).toString('base64') : toBase64(answer.body),
     })
   })
   return { seen, unmatched }

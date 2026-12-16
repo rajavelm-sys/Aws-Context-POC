@@ -221,3 +221,232 @@
   padding-left: 20px;
   color: var(--warning);
 }
+
+/* ---------------------------------------------------------- Delete a document */
+.btn-danger,
+.btn-danger-outline {
+  color: #fff;
+  background: #b42318;
+  border-color: #b42318;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #912018;
+}
+.btn-danger-outline {
+  color: #b42318;
+  background: transparent;
+  border-color: #fda29b;
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background: #fef3f2;
+}
+.btn-danger:disabled,
+.btn-danger-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.cell-action {
+  white-space: nowrap;
+}
+.cell-action .btn + .btn {
+  margin-left: 6px;
+}
+.delete-dialog {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px);
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.delete-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.delete-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+.delete-header,
+.delete-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+}
+.delete-header {
+  border-bottom: 1px solid var(--border);
+}
+.delete-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+.delete-body {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+.delete-facts dd {
+  overflow-wrap: anywhere;
+}
+.delete-confirm {
+  display: grid;
+  gap: 6px;
+}
+.delete-confirm code {
+  font-weight: 600;
+}
+.delete-overall {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.delete-progress {
+  display: grid;
+  gap: 12px;
+}
+.delete-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.delete-step {
+  display: grid;
+  grid-template-columns: 20px 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.delete-step-label {
+  font-weight: 600;
+}
+.delete-step-success svg {
+  color: var(--success);
+}
+.delete-step-danger svg {
+  color: var(--danger);
+}
+.delete-step-warning svg {
+  color: var(--warning);
+}
+.delete-step-info svg {
+  color: var(--blue-600);
+}
+.delete-subtitle {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+.delete-candidates {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+@media (max-width: 560px) {
+  .delete-step {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .delete-step-text {
+    grid-column: 2;
+  }
+}
+/* Graph cleanup and reconciliation panel */
+.cleanup-panel {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.cleanup-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cleanup-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+}
+.cleanup-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cleanup-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cleanup-items {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+/* One stage for the whole path (Uploaded ... Completed / Failed) above the two detailed rows */
+.ingest-stage {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+.ingest-steps {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+.ingest-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted, #64748b);
+}
+.ingest-step::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.ingest-step-done {
+  color: var(--success, #15803d);
+}
+.ingest-step-done::before {
+  background: currentColor;
+}
+.ingest-step-current {
+  color: var(--text, #0f172a);
+  font-weight: 600;
+}
+.ingest-step-current::before {
+  border-color: var(--primary, #2563eb);
+  background: var(--primary, #2563eb);
+}
+.ingest-step-failed {
+  color: var(--danger, #b91c1c);
+  font-weight: 600;
+}
+.ingest-step-failed::before {
+  background: currentColor;
+}

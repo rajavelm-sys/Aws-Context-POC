@@ -15,6 +15,7 @@ Unit tests must never reach real AWS. Four protections are applied here:
 from __future__ import annotations
 
 import os
+import tempfile
 
 # Must be set before "app.main" is imported (it builds the app at import time).
 _TEST_ENV = {
@@ -27,6 +28,9 @@ _TEST_ENV = {
     "AWS_CONTEXT_CONNECTION_NAME": "test-connection",
     "FRONTEND_ORIGIN": "http://localhost:5173",
     "PREVIEW_URL_EXPIRY_SECONDS": "300",
+    # Never the real database file: the comparison feature stores conversations here.
+    "COMPARISON_DB_PATH": os.path.join(tempfile.mkdtemp(prefix="fdi-test-"), "comparison.db"),
+    "OPERATIONS_DB_PATH": os.path.join(tempfile.mkdtemp(prefix="fdi-test-"), "operations.db"),
 }
 os.environ.update(_TEST_ENV)
 

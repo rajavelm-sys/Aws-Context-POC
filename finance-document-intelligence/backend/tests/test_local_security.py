@@ -607,8 +607,10 @@ def test_logging_is_configured_once_at_info_level_for_the_application_only():
 # =========================================================================== #
 # 9. The AWS write allowlist must not move
 # =========================================================================== #
-def test_the_approved_writes_are_exactly_put_object_and_start_ingestion_job():
-    assert {k: set(v) for k, v in APPROVED_WRITE_OPERATIONS.items()} == {"s3": {"PutObject"}, "bedrock-agent": {"StartIngestionJob"}}
+def test_the_approved_writes_are_exactly_put_object_delete_object_and_start_ingestion_job():
+    # DeleteObject is only usable for ONE object inside the configured bucket and prefix, and only when
+    # DOCUMENT_DELETION_ENABLED=true (see tests/test_read_only_guard.py and tests/test_deletion.py).
+    assert {k: set(v) for k, v in APPROVED_WRITE_OPERATIONS.items()} == {"s3": {"PutObject", "DeleteObject"}, "bedrock-agent": {"StartIngestionJob"}, "context": {"CreateChangeSet", "AcceptCurationProposal", "RejectCurationProposal"}}
 
 
 def test_no_other_write_style_operation_is_on_the_read_allowlist():

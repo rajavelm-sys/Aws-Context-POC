@@ -29,3 +29,6 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local comparison database (created at runtime)
+backend/data/

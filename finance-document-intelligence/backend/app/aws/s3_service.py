@@ -25,7 +25,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 from app.aws.aws_clients import AwsClients
 from app.config import Settings
-from app.utils.exceptions import Conflict, NotFound, translate_aws_error
+from app.utils.exceptions import AccessDenied, Conflict, NotFound, translate_aws_error
 from app.utils.validators import validate_document_key
 
 # Safety limit for the listing. A bucket prefix larger than this is reported as truncated.
@@ -96,6 +96,39 @@ class S3Service:
             raise translate_aws_error(exc, "HeadObject") from exc
         return S3Object(key=key, size=int(response.get("ContentLength", 0)), last_modified=response.get("LastModified"))
 
+    def exists(self, key: str) -> bool:
+        """True when the object is there. Only a clean "not found" answer is False; any other error is raised.
+
+        S3 answers HeadObject for a missing key with 403 (not 404) when the caller may not list the bucket. In that case the
+        object is looked up with ListObjectsV2 on its exact key, which the documented minimal policy allows.
+        """
+        try:
+            self.head(key)
+        except NotFound:
+            return False
+        except AccessDenied:
+            return self._listed(key)
+        return True
+
+    def _listed(self, key: str) -> bool:
+        key = validate_document_key(key, self._settings.s3_prefix)
+        try:
+            response: dict[str, Any] = self._clients.s3.list_objects_v2(Bucket=self._settings.s3_bucket_name, Prefix=key, MaxKeys=1)
+        except (ClientError, BotoCoreError) as exc:
+            raise translate_aws_error(exc, "ListObjectsV2") from exc
+        return any(entry.get("Key") == key for entry in response.get("Contents", []))
+    def delete_object(self, key: str) -> None:
+        """Delete ONE object: the configured bucket and a validated key inside the configured prefix.
+
+        The key is validated here (prefix, no traversal, not a folder, a .pdf), and the guard on the client checks the
+        bucket and prefix again before anything is sent. There is no version id, so on a bucket with versioning S3 would only
+        add a delete marker; this bucket has no versioning. The result of S3 is not trusted: the caller confirms with ``exists``.
+        """
+        key = validate_document_key(key, self._settings.s3_prefix)
+        try:
+            self._clients.s3.delete_object(Bucket=self._settings.s3_bucket_name, Key=key)
+        except (ClientError, BotoCoreError) as exc:
+            raise translate_aws_error(exc, "DeleteObject") from exc
     def head_with_checksum(self, key: str) -> S3Object:
         """Like ``head``, and also returns the SHA-256 S3 stored for the object (None when it has none)."""
         key = validate_document_key(key, self._settings.s3_prefix)

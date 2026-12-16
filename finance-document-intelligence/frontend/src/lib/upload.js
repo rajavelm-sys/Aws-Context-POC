@@ -19,11 +19,28 @@ export function categoryLabel(folder) {
   return words.join(' ')
 }
 
-/** The choices for the category select: exactly the folders the backend returned, in a stable order. */
+/**
+ * The choices for the category select, in the order the backend gives them. The backend sends `category_options`
+ * ({ id, label, has_documents }); the value sent with the upload is the `id` (the S3 folder), never the label. An answer that only has
+ * the older `categories` list (folder names) still works, with labels made from the folder names.
+ */
 export function categoryChoices(options) {
+  if (Array.isArray(options?.category_options)) {
+    const seen = new Set()
+    const choices = []
+    for (const option of options.category_options) {
+      if (!option || typeof option.id !== 'string' || !option.id || seen.has(option.id)) continue
+      seen.add(option.id)
+      choices.push({ value: option.id, label: typeof option.label === 'string' && option.label ? option.label : categoryLabel(option.id), hasDocuments: option.has_documents === true })
+    }
+    return choices
+  }
   const folders = Array.isArray(options?.categories) ? options.categories.filter((c) => typeof c === 'string' && c) : []
-  return folders.map((value) => ({ value, label: categoryLabel(value) })).sort((a, b) => a.label.localeCompare(b.label))
+  return folders.map((value) => ({ value, label: categoryLabel(value), hasDocuments: true })).sort((a, b) => a.label.localeCompare(b.label))
 }
+
+/** True when the chosen value is one of the offered categories. A value that is not offered can never be submitted. */
+export const isOfferedCategory = (choices, value) => Boolean(value) && choices.some((choice) => choice.value === value)
 
 /** Problems that can be seen without reading the file. An empty list means "nothing wrong so far". */
 export function checkFile(file, options) {
@@ -98,8 +115,11 @@ export function uploadReducer(state, action) {
 // A file can be sent when it was chosen and checked, and again after an UPLOAD failed (the same file, for example after a
 // network error). After the ingestion failed the file is already stored, so it is not sent a second time: the person starts
 // the ingestion again instead.
-export const canSubmit = (state) =>
-  (state.phase === 'ready' || (state.phase === 'failed' && state.failure?.step === 'upload')) && Boolean(state.file) && Boolean(state.category) && state.problems.length === 0
+export const canSubmit = (state, choices) =>
+  (state.phase === 'ready' || (state.phase === 'failed' && state.failure?.step === 'upload')) &&
+  Boolean(state.file) &&
+  (choices === undefined ? Boolean(state.category) : isOfferedCategory(choices, state.category)) &&
+  state.problems.length === 0
 
 /** Fraction of the upload that has been sent, or null when the browser does not know the total. */
 export const progressFraction = (event) => (event && Number.isFinite(event.total) && event.total > 0 ? Math.min(event.loaded / event.total, 1) : null)

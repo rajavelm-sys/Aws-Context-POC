@@ -246,7 +246,7 @@ def test_an_unknown_folder_is_refused_and_nothing_is_written(parts):
     s3_stub.add_response("list_objects_v2", EXISTING)
     with pytest.raises(ValidationFailed) as info:
         service.upload(category="receipts", filename="r.pdf", data=make_pdf())
-    assert info.value.details["allowed_categories"] == ["contracts", "invoices"]
+    assert info.value.details["allowed_categories"] == sorted(["invoices", "contracts", "payment_reports", "payment_policies"])  # the catalogue; "receipts" is none of them
     s3_stub.assert_no_pending_responses()  # no put_object was queued, so none was made
 
 
@@ -364,7 +364,7 @@ def test_options_list_the_existing_folders_types_and_limit(parts):
     loose = f"{PREFIX}loose.pdf"
     s3_stub.add_response("list_objects_v2", listing(entry(EXISTING_INVOICE), entry(EXISTING_CONTRACT), entry(loose)))
     options = service.options()
-    assert options.categories == ["contracts", "invoices"]  # a PDF at the prefix root is not a folder
+    assert options.categories == ["invoices", "contracts", "payment_reports", "payment_policies"]  # the catalogue; a PDF at the prefix root is not a folder
     assert options.accepted_extensions == [".pdf"] and options.accepted_content_types == ["application/pdf"]
     assert options.max_bytes == settings.upload_max_bytes
 
@@ -439,7 +439,7 @@ def test_the_options_route_is_not_mistaken_for_a_document_id(api):
     s3_stub.add_response("list_objects_v2", EXISTING)
     response = client.get("/api/documents/upload/options")
     assert response.status_code == 200
-    assert response.json()["categories"] == ["contracts", "invoices"]
+    assert response.json()["categories"] == ["invoices", "contracts", "payment_reports", "payment_policies"]
 
 
 def test_get_on_the_upload_route_is_not_an_upload(api):

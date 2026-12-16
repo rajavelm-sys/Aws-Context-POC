@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.api import assistant, dashboard, documents, graph, health, invoices
+from app.api import assistant, comparison, context, dashboard, documents, graph, health, invoices
 
 api_router = APIRouter(prefix="/api")
 api_router.include_router(health.router)
@@ -10,4 +10,6 @@ api_router.include_router(dashboard.router)
 api_router.include_router(documents.router)
 api_router.include_router(invoices.router)
 api_router.include_router(assistant.router)
+api_router.include_router(comparison.router)
 api_router.include_router(graph.router)
+api_router.include_router(context.router)

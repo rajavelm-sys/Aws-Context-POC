@@ -7,6 +7,7 @@
 export const CONTEXT_PROCESSING_TEXT = 'Document indexed. Updating knowledge graph...'
 export const CONTEXT_COMPLETED_TEXT = 'Knowledge graph updated successfully.'
 export const CONTEXT_WAITING_TEXT = 'Starts once the Knowledge Base has indexed the document.'
+export const CONTEXT_EXTRACTING_TEXT = 'The document is in the graph. Extracting entities and relationships...'
 
 const INGESTION_LABELS = {
   UPLOADED: { label: 'Not ingested', tone: 'muted' },
@@ -17,6 +18,7 @@ const INGESTION_LABELS = {
 
 const CONTEXT_LABELS = {
   PROCESSING: { label: 'Processing', tone: 'info' },
+  EXTRACTING: { label: 'Extracting', tone: 'info' },
   COMPLETED: { label: 'Completed', tone: 'success' },
   FAILED: { label: 'Failed', tone: 'danger' },
 }
@@ -61,7 +63,8 @@ export function contextRow(data) {
   const known = CONTEXT_LABELS[state] || { label: state, tone: 'muted' }
   let message
   if (state === 'PROCESSING') message = CONTEXT_PROCESSING_TEXT
-  else if (state === 'COMPLETED') message = CONTEXT_COMPLETED_TEXT
+  else if (state === 'EXTRACTING') message = text(data.message) || CONTEXT_EXTRACTING_TEXT
+  else if (state === 'COMPLETED') message = completedText(data)
   else if (state === 'FAILED') message = text(data.error_message) || text(data.message) || 'AWS Context could not be updated.'
   else message = text(data.message) || ''
   return { state, ...known, message }
@@ -95,3 +98,64 @@ export const hasChanged = (previous, next) => Boolean(previous) && statusKey(pre
 
 /** The knowledge graph just gained this document, so graph-based screens are out of date. */
 export const graphJustUpdated = (previous, next) => Boolean(previous) && previous.context_status !== 'COMPLETED' && next.context_status === 'COMPLETED'
+
+// ------------------------------------------------------------------ one stage for the whole path
+// The backend reports the Knowledge Base step and the AWS Context step separately. The person also wants one answer to "where is my
+// document": these seven stages. A stage is only ever reached because AWS reported it; "Completed" needs the Context extraction check.
+export const STAGES = [
+  { id: 'uploaded', label: 'Uploaded' },
+  { id: 'waiting_kb', label: 'Waiting for Knowledge Base sync' },
+  { id: 'kb_processing', label: 'Knowledge Base processing' },
+  { id: 'waiting_context', label: 'Waiting for Context ingestion' },
+  { id: 'extracting', label: 'Extracting entities and relationships' },
+  { id: 'completed', label: 'Completed' },
+]
+export const FAILED_STAGE = { id: 'failed', label: 'Failed' }
+const STAGE_TONES = { uploaded: 'muted', waiting_kb: 'info', kb_processing: 'info', waiting_context: 'info', extracting: 'info', completed: 'success', failed: 'danger' }
+const indexOfStage = (id) => STAGES.findIndex((stage) => stage.id === id)
+
+const hasCounts = (data) => typeof data.entities_extracted === 'number'
+const nothingExtracted = (data) => hasCounts(data) && data.entities_extracted === 0 && !data.relationships_extracted
+
+function completedText(data) {
+  if (!hasCounts(data)) return CONTEXT_COMPLETED_TEXT
+  if (nothingExtracted(data)) return text(data.message) || 'AWS Context extracted no entities or relationships from this document.'
+  const entities = data.entities_extracted
+  const relationships = data.relationships_extracted ?? 0
+  return `Knowledge graph updated: ${entities} connected ${entities === 1 ? 'entity' : 'entities'} and ${relationships} ${relationships === 1 ? 'relationship' : 'relationships'} extracted.`
+}
+
+/** The stage id for an answer of GET /api/documents/{id}/ingestion-status. */
+export function stageId(data) {
+  if (data.status === 'FAILED' || data.ingestion_status === 'FAILED' || data.context_status === 'FAILED') return 'failed'
+  if (data.context_status === 'COMPLETED' || data.status === 'GRAPH_UPDATED') return 'completed'
+  if (data.context_status === 'EXTRACTING' || data.status === 'CONTEXT_EXTRACTING') return 'extracting'
+  if (data.context_status === 'PROCESSING' || data.status === 'CONTEXT_PROCESSING' || data.ingestion_status === 'INGESTION_COMPLETED' || data.status === 'INGESTION_COMPLETED') return 'waiting_context'
+  const knowledgeBase = data.ingestion_status || data.status
+  if (knowledgeBase === 'INGESTION_IN_PROGRESS') return data.ingestion_job_status === 'STARTING' ? 'waiting_kb' : 'kb_processing'
+  if (data.reason === 'ingestion_busy') return 'waiting_kb'
+  return 'uploaded'
+}
+
+/** Where the failure happened, as an index into STAGES: the AWS Context step, or the Knowledge Base. */
+const failedAt = (data) => (data.context_status === 'FAILED' ? indexOfStage('waiting_context') : indexOfStage('kb_processing'))
+
+/** { id, label, tone, index, failedAt, detail }: the one stage to show for a document. */
+export function processingStage(data) {
+  const id = stageId(data)
+  if (id === 'failed') return { ...FAILED_STAGE, tone: STAGE_TONES.failed, index: -1, failedAt: failedAt(data), detail: text(data.error_message) || text(data.message) }
+  const stage = STAGES[indexOfStage(id)]
+  const tone = id === 'completed' && nothingExtracted(data) ? 'warning' : STAGE_TONES[id]
+  return { ...stage, tone, index: indexOfStage(id), failedAt: null, detail: id === 'completed' ? completedText(data) : text(data.message) }
+}
+
+/** Every stage with its state, for the progress list: done, current, pending or failed. */
+export function stageSteps(data) {
+  const stage = processingStage(data)
+  const stateOf = (index) => {
+    if (stage.id === 'failed') return index < stage.failedAt ? 'done' : index === stage.failedAt ? 'failed' : 'pending'
+    if (stage.id === 'completed') return 'done'
+    return index < stage.index ? 'done' : index === stage.index ? 'current' : 'pending'
+  }
+  return STAGES.map((entry, index) => ({ ...entry, state: stateOf(index) }))
+}

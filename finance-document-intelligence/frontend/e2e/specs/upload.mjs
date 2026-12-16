@@ -96,6 +96,9 @@ const read = () =>
       problems: [...(panel?.querySelectorAll('.upload-problems li') ?? [])].map(t),
       options: [...(panel?.querySelectorAll('select option') ?? [])].map(t),
       categoryValue: panel?.querySelector('select')?.value ?? null,
+      categoryDisabled: panel?.querySelector('select')?.disabled ?? null,
+      optionValues: [...(panel?.querySelectorAll('select option') ?? [])].map((o) => o.value),
+      noCategoriesBanner: !!(panel && [...panel.querySelectorAll('.banner-title')].some((t) => /No document categories/.test(t.textContent))),
       uploadDisabled: button ? button.disabled : null,
       progress: !!panel?.querySelector('.upload-progress progress'),
       progressText: t(panel?.querySelector('.upload-progress')),
@@ -155,8 +158,11 @@ try {
   report.check('the Refresh button is still the first button of the header', (await text('.page-header .btn')) === 'Refresh')
   await openPanel()
   ui = await read()
-  report.check('the panel offers exactly the folders the backend listed, with plain names', JSON.stringify(ui.options) === JSON.stringify(['Choose a category', 'Contract', 'Invoice', 'Payment Policy', 'Payment Report']), JSON.stringify(ui.options))
-  report.check('there is no "Other" category (no such folder exists)', !ui.options.includes('Other'))
+  report.check('the panel offers the four finance categories the backend listed, in its order, even though no document is stored yet', JSON.stringify(ui.options) === JSON.stringify(['Choose a category', 'Invoice', 'Supplier Contract', 'Payment Report', 'Payment Policy']), JSON.stringify(ui.options))
+  report.check('the dropdown sends the folder id, not the label', JSON.stringify(ui.optionValues) === JSON.stringify(['', 'invoices', 'contracts', 'payment_reports', 'payment_policies']), JSON.stringify(ui.optionValues))
+  report.check('the category dropdown is enabled and no "no categories" warning is shown', ui.categoryDisabled === false && ui.noCategoriesBanner === false, JSON.stringify([ui.categoryDisabled, ui.noCategoriesBanner]))
+  report.check('"Other", "Purchase Order", "Payment Record" and "Financial Policy" are not offered', !ui.options.some((o) => /^(Other|Purchase Order|Payment Record|Financial Policy)$/.test(o)), JSON.stringify(ui.options))
+  report.check('every category in the recorded live answer is offered exactly once', new Set(ui.optionValues).size === ui.optionValues.length && options.category_options.every((o) => ui.optionValues.includes(o.id)))
   report.check('the panel says which file size the backend allows', /up to 10(\.0)? MB/i.test((await text('.dropzone')) ?? ''), await text('.dropzone'))
   report.check('Upload is disabled until a file and a category are chosen', ui.uploadDisabled === true && ui.categoryValue === '')
   report.check('the file picker accepts only PDFs', (await browser.eval(`document.querySelector('.upload-panel input[type=file]').accept`)) === 'application/pdf,.pdf')
@@ -191,6 +197,11 @@ try {
   ui = await read()
   report.check('a valid PDF shows its name and size and no problems', /UPLOAD-TEST-001\.pdf/.test(ui.fileLine ?? '') && /\bB\b|KB/.test(ui.fileLine ?? '') && ui.problems.length === 0, ui.fileLine)
   report.check('with a category chosen Upload becomes available', ui.uploadDisabled === false)
+  await pickCategory('')
+  report.check('choosing "Choose a category" again disables Upload', (await read()).uploadDisabled === true)
+  await pickCategory('payment_policies')
+  report.check('a category that holds no document yet can be chosen, and enables Upload', (await read()).uploadDisabled === false && (await read()).categoryValue === 'payment_policies')
+  await pickCategory('invoices')
   // the file input path (the other way to choose a file)
   await browser.eval(`(() => { const dt = new DataTransfer(); dt.items.add(new File(['%PDF-1.4 x'], 'picked.pdf', { type: 'application/pdf' })); const input = document.querySelector('.upload-panel input[type=file]'); input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true })) })()`)
   await browser.waitFor(`document.querySelector('.upload-file-name')?.textContent === 'picked.pdf'`, { label: 'picked through the input' })
@@ -331,6 +342,20 @@ try {
   await browser.waitFor(`!!document.querySelector('.dropzone')`, { label: 'options after retry' })
   report.check('Try again loads the options and shows the drop area', true)
 
+  // ============ 8. The backend answers without any category ===========================================================
+  await freshScreen()
+  optionsAnswer = () => ok({ ...options, categories: [], category_options: [] })
+  await openPanel()
+  await drop(NAME, PDF)
+  await browser.waitFor(`!!document.querySelector('.upload-file')`, { label: 'file shown (no categories)' })
+  ui = await read()
+  report.check('with no category in the answer the panel says so, and offers Reload', ui.noCategoriesBanner === true && /No document categories are available/.test((await text('.upload-panel .banner-title')) ?? ''), JSON.stringify(ui.noCategoriesBanner))
+  report.check('with no category the dropdown is disabled and Upload stays disabled even with a PDF', ui.categoryDisabled === true && ui.uploadDisabled === true, JSON.stringify([ui.categoryDisabled, ui.uploadDisabled]))
+  optionsAnswer = () => ok(options)
+  await browser.eval(`[...document.querySelectorAll('.upload-panel .banner .btn')].find((b) => /Reload/.test(b.textContent)).click()`)
+  await browser.waitFor(`document.querySelector('.upload-panel select option:nth-child(2)')?.textContent === 'Invoice'`, { label: 'categories after reload' })
+  report.check('Reload asks again and the categories appear', true)
+  await browser.screenshot('upload_categories')
   // ============ 9. Invoice details of a document (recorded live answer; one TEST-ONLY variation) =====================
   const inv1 = invoices.invoices.find((i) => i.invoice_number === 'INV-001')
   const inv1Doc = documents.documents.find((d) => d.document_id === inv1.sources[0].document_id)

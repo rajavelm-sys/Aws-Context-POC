@@ -124,6 +124,30 @@ class KnowledgeBaseIngestion:
             raise translate_aws_error(exc, "ListIngestionJobs") from exc
         return [_job(item) for item in response.get("ingestionJobSummaries", [])]
 
+    def list_documents(self) -> dict[str, str]:
+        """Every document the Knowledge Base lists, as ``{s3 key: status}``. Only objects of the configured bucket are included."""
+        head = f"s3://{self._settings.s3_bucket_name}/"
+        found: dict[str, str] = {}
+        token: str | None = None
+        for _ in range(MAX_LIST_PAGES):
+            request: dict[str, Any] = {**self._ids, "maxResults": LIST_PAGE_SIZE}
+            if token:
+                request["nextToken"] = token
+            try:
+                response = self._clients.bedrock_agent.list_knowledge_base_documents(**request)
+            except (ClientError, BotoCoreError) as exc:
+                raise translate_aws_error(exc, "ListKnowledgeBaseDocuments") from exc
+            for detail in response.get("documentDetails", []):
+                uri = str((detail.get("identifier") or {}).get("s3", {}).get("uri") or "")
+                if uri.startswith(head):
+                    found[uri[len(head):]] = str(detail.get("status"))
+            token = response.get("nextToken")
+            if not token:
+                return found
+        raise AwsServiceUnavailable(
+            "The Knowledge Base lists too many documents to read them all.", details={"operation": "ListKnowledgeBaseDocuments"}
+        )
+
     def find_document(self, key: str) -> KbDocument | None:
         """The Knowledge Base's record of one S3 object, or None when the Knowledge Base does not list it."""
         wanted = self.document_uri(key)

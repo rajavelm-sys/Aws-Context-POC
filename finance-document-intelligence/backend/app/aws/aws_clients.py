@@ -20,7 +20,7 @@ from typing import Any, Callable
 import boto3
 from botocore.config import Config
 
-from app.aws.read_only_guard import install_read_only_guard
+from app.aws.read_only_guard import ContextWriteScope, S3WriteScope, install_read_only_guard
 from app.config import Settings, get_settings
 
 _BASE_CONFIG = {
@@ -61,8 +61,15 @@ class AwsClients:
             region_name=self._settings.aws_region,
             config=Config(**merged),
         )
-        # Every client refuses operations that are not on the read-only allowlist.
-        return install_read_only_guard(client)
+        # Every client refuses operations that are not on the read-only allowlist. The S3 client may delete one object, and
+        # only inside the configured bucket and prefix.
+        scope = S3WriteScope(self._settings.s3_bucket_name, self._settings.s3_prefix) if service == "s3" else None
+        context_scope = (
+            ContextWriteScope(self._settings.aws_context_agent_context_id, self._settings.graph_cleanup_max_nodes)
+            if service == "context" and self._settings.context_graph_deletion_enabled
+            else None
+        )
+        return install_read_only_guard(client, s3_scope=scope, context_scope=context_scope)
 
     # ------------------------------------------------------------------ #
     @property

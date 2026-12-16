@@ -127,7 +127,7 @@ def test_env_example_matches_the_existing_aws_resources_and_is_valid(monkeypatch
         "S3_PREFIX": "finance-document-agent-poc/",
         "BEDROCK_KNOWLEDGE_BASE_ID": "SW7YW3JPGC",
         "BEDROCK_DATA_SOURCE_ID": "JUP9M9R26N",
-        "AWS_CONTEXT_AGENT_CONTEXT_ID": "ac-5c811f15419b42808e8f92eae30061f0",
+        "AWS_CONTEXT_AGENT_CONTEXT_ID": "ac-REPLACE_WITH_THE_32_HEX_DIGITS_OF_YOUR_AGENT_CONTEXT_ID",  # a placeholder: the real id lives only in .env
         "AWS_CONTEXT_CONNECTION_NAME": "finance-document-connection",
         "FRONTEND_ORIGIN": "http://localhost:5173",
     }

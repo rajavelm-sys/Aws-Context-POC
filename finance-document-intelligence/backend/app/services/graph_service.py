@@ -70,8 +70,10 @@ class GraphService:
         *,
         cache: TTLCache[str, GraphResponse] | None = None,
         max_workers: int = 8,
+        readiness: Any = None,
     ) -> None:
         self._context = context
+        self._readiness = readiness  # optional ContextReadinessService: explains an empty graph
         self._cache: TTLCache[str, GraphResponse] = cache if cache is not None else TTLCache(120)
         self._max_workers = max_workers
         # Single flight: a graph build reads AWS Context for about 25 s. Requests that arrive while one runs wait for it and
@@ -224,6 +226,9 @@ class GraphService:
             notes.append(f"No entities were extracted for {len(empty)} of {len(searched_labels)} {scope}: {', '.join(empty)}.")
         if not graph_nodes:
             notes.append("The agent context returned no nodes.")
+            reason = self._why_empty()
+            if reason:
+                notes.insert(0, reason)
 
         return GraphResponse(
             agent_context_id=context.agent_context_id,
@@ -234,6 +239,16 @@ class GraphService:
             complete=not (incomplete or truncated),
             notes=notes,
         )
+
+    def _why_empty(self) -> str | None:
+        """For an empty graph: the readiness message when the context is not ready (nothing ingested yet, wrong id...), else None."""
+        if self._readiness is None:
+            return None
+        try:
+            readiness = self._readiness.check()
+        except AppError:
+            return None
+        return None if readiness.ready else readiness.message
 
     # ------------------------------------------------------------------ #
     @staticmethod

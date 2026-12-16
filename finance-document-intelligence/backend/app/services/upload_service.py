@@ -21,6 +21,7 @@ from app.aws.s3_service import S3Service
 from app.config import Settings
 from app.schemas.document import DocumentMetadata
 from app.schemas.upload import ProcessingStatus, UploadOptions, UploadResponse
+from app.services import categories as catalogue
 from app.services.document_service import UNCATEGORIZED, DocumentService
 from app.utils.exceptions import AwsServiceUnavailable, Conflict
 from app.utils.validators import sanitize_upload_filename, validate_pdf_content, validate_upload_category
@@ -43,13 +44,15 @@ class UploadService:
         if truncated:
             # With a partial listing a duplicate could be missed, so refuse instead of guessing.
             raise Conflict("There are too many documents to check for duplicates. Nothing was uploaded.")
-        categories = {self._documents.category_of(item.key) for item in items} - {UNCATEGORIZED}
-        return items, categories
+        folders = {self._documents.category_of(item.key) for item in items} - {UNCATEGORIZED}  # folders that hold a PDF now
+        return items, folders
 
     def options(self) -> UploadOptions:
-        _, categories = self._existing()
+        _, folders = self._existing()
+        choices = catalogue.options(folders)
         return UploadOptions(
-            categories=sorted(categories),
+            categories=[choice.id for choice in choices],
+            category_options=choices,
             accepted_extensions=list(ACCEPTED_EXTENSIONS),
             accepted_content_types=list(ACCEPTED_CONTENT_TYPES),
             max_bytes=self._settings.upload_max_bytes,
@@ -60,8 +63,8 @@ class UploadService:
         name = sanitize_upload_filename(filename)
         validate_pdf_content(data, self._settings.upload_max_bytes)
 
-        items, categories = self._existing()
-        category = validate_upload_category(category, categories)
+        items, folders = self._existing()
+        category = validate_upload_category(category, catalogue.allowed_ids(folders))
         key = f"{self._settings.s3_prefix}{category}/{name}"
 
         if any(item.key == key for item in items):

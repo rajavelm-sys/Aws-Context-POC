@@ -32,6 +32,7 @@ class DocumentMetadata(BaseModel):
     name: str
     s3_key: str
     category: str = Field(description="The S3 folder under the configured prefix, or 'uncategorized'.")
+    category_label: str | None = Field(default=None, description="The name shown for the category, for example 'Supplier Contract'.")
     file_type: str = "pdf"
     size_bytes: int
     last_modified: datetime | None = None

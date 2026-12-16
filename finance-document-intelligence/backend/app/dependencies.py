@@ -21,12 +21,21 @@ from app.aws.knowledge_base_ingestion import KnowledgeBaseIngestion
 from app.aws.s3_service import S3Service
 from app.config import Settings, get_settings
 from app.services.assistant_service import AssistantService
+from app.services.aws_context_retrieval import AwsContextRetrieval
+from app.services.comparison_service import ComparisonService
+from app.services.comparison_store import ComparisonStore, resolve_db_path
 from app.services.dashboard_service import DashboardService
+from app.services.deletion_service import DeletionService
+from app.services.context_readiness import ContextReadinessService
+from app.services.graph_cleanup import GraphCleanupService
+from app.services.reconciliation_service import ReconciliationService
+from app.services.deletion_store import DeletionStore, resolve_path
 from app.services.document_service import DocumentService
 from app.services.graph_service import GraphService
 from app.services.health_service import HealthService
 from app.services.ingestion_service import IngestionService
 from app.services.invoice_service import InvoiceService
+from app.services.knowledge_base_retrieval import KnowledgeBaseRetrieval
 from app.services.upload_service import UploadService
 
 
@@ -55,6 +64,8 @@ def _ingestion_service() -> IngestionService:
         KnowledgeBaseIngestion(get_aws_clients(), get_settings()),
         get_settings(),
         context=ContextService(get_aws_clients(), get_settings()),
+        readiness=_context_readiness(),
+        verify_extraction=True,
     )
 
 
@@ -79,8 +90,71 @@ def _assistant_service() -> AssistantService:
 
 
 @lru_cache(maxsize=1)
+def _deletion_store() -> DeletionStore:
+    return DeletionStore(resolve_path(get_settings().operations_db_path))
+
+
+@lru_cache(maxsize=1)
+def _cleanup_service() -> GraphCleanupService:
+    settings = get_settings()
+    return GraphCleanupService(
+        clients=get_aws_clients(),
+        context=ContextService(get_aws_clients(), settings),
+        s3=S3Service(get_aws_clients(), settings),
+        knowledge_base=KnowledgeBaseIngestion(get_aws_clients(), settings),
+        store=_deletion_store(),
+        settings=settings,
+    )
+
+
+@lru_cache(maxsize=1)
+def _deletion_service() -> DeletionService:
+    settings = get_settings()
+    return DeletionService(
+        s3=S3Service(get_aws_clients(), settings),
+        knowledge_base=KnowledgeBaseIngestion(get_aws_clients(), settings),
+        context=ContextService(get_aws_clients(), settings),
+        store=_deletion_store(),
+        settings=settings,
+        cleanup=_cleanup_service(),
+    )
+
+
+@lru_cache(maxsize=1)
+def _reconciliation_service() -> ReconciliationService:
+    settings = get_settings()
+    return ReconciliationService(
+        s3=S3Service(get_aws_clients(), settings),
+        knowledge_base=KnowledgeBaseIngestion(get_aws_clients(), settings),
+        cleanup=_cleanup_service(),
+        deletion=_deletion_service(),
+        store=_deletion_store(),
+        settings=settings,
+    )
+
+
+@lru_cache(maxsize=1)
+def _comparison_store() -> ComparisonStore:
+    return ComparisonStore(resolve_db_path(get_settings().comparison_db_path))
+
+
+@lru_cache(maxsize=1)
+def _context_readiness() -> ContextReadinessService:
+    return ContextReadinessService(get_aws_clients(), get_settings())
+
+
+@lru_cache(maxsize=1)
+def _comparison_service() -> ComparisonService:
+    return ComparisonService(
+        _comparison_store(),
+        KnowledgeBaseRetrieval(_bedrock_service(), _assistant_service()),
+        AwsContextRetrieval(get_aws_clients(), get_settings(), readiness=_context_readiness()),
+    )
+
+
+@lru_cache(maxsize=1)
 def _graph_service() -> GraphService:
-    return GraphService(ContextService(get_aws_clients(), get_settings()))
+    return GraphService(ContextService(get_aws_clients(), get_settings()), readiness=_context_readiness())
 
 
 @lru_cache(maxsize=1)
@@ -112,6 +186,26 @@ def provide_assistant_service() -> AssistantService:
     return _assistant_service()
 
 
+def provide_deletion_service() -> DeletionService:
+    return _deletion_service()
+
+
+def provide_cleanup_service() -> GraphCleanupService:
+    return _cleanup_service()
+
+
+def provide_reconciliation_service() -> ReconciliationService:
+    return _reconciliation_service()
+
+
+def provide_context_readiness() -> ContextReadinessService:
+    return _context_readiness()
+
+
+def provide_comparison_service() -> ComparisonService:
+    return _comparison_service()
+
+
 def provide_graph_service() -> GraphService:
     return _graph_service()
 
@@ -128,5 +222,10 @@ IngestionServiceDep = Annotated[IngestionService, Depends(provide_ingestion_serv
 InvoiceServiceDep = Annotated[InvoiceService, Depends(provide_invoice_service)]
 DashboardServiceDep = Annotated[DashboardService, Depends(provide_dashboard_service)]
 AssistantServiceDep = Annotated[AssistantService, Depends(provide_assistant_service)]
+DeletionServiceDep = Annotated[DeletionService, Depends(provide_deletion_service)]
+CleanupServiceDep = Annotated[GraphCleanupService, Depends(provide_cleanup_service)]
+ReconciliationServiceDep = Annotated[ReconciliationService, Depends(provide_reconciliation_service)]
+ContextReadinessDep = Annotated[ContextReadinessService, Depends(provide_context_readiness)]
+ComparisonServiceDep = Annotated[ComparisonService, Depends(provide_comparison_service)]
 GraphServiceDep = Annotated[GraphService, Depends(provide_graph_service)]
 HealthServiceDep = Annotated[HealthService, Depends(provide_health_service)]

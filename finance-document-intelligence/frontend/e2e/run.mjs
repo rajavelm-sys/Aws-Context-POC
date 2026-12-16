@@ -17,7 +17,7 @@ import { API, APP, E2E_DIR, OUT_DIR } from './lib/env.mjs'
 const SUITES = {
   scan: { files: ['scan'], needs: [] },
   docs: { files: ['docs'], needs: [] },
-  recorded: { files: ['overview', 'overview-states', 'documents', 'upload', 'ingestion-status', 'assistant', 'graph', 'graph-full', 'gaps'], needs: ['frontend'] },
+  recorded: { files: ['overview', 'overview-states', 'documents', 'deletion', 'cleanup', 'upload', 'ingestion-status', 'processing-stages', 'assistant', 'graph', 'graph-full', 'gaps'], needs: ['frontend'] },
   contract: { files: ['contract'], needs: ['backend'] },
   backend: { files: ['real-backend'], needs: ['frontend', 'backend'] },
   live: { files: ['live'], needs: ['frontend', 'backend', 'aws'] },

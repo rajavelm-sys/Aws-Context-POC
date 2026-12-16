@@ -123,8 +123,8 @@ and change `VITE_API_BASE_URL`.
 | Screen | What it shows |
 |--------|---------------|
 | Overview | Total documents, invoices, suppliers and the outstanding amount, all read from AWS. A figure that cannot be calculated reliably shows **Unavailable** and the reason, never a zero. Also a documents-by-category chart, the five most recent documents and shortcuts to the other screens |
-| Documents | Every PDF in the bucket, with search and a category filter, a details panel and an inline PDF preview. The preview uses a short-lived link (5 minutes). When it expires the screen says so and **Get a fresh link** requests a new one. **Upload document** stores a new PDF in an existing folder and starts its ingestion; the details panel follows the Knowledge Base and Agent Context steps and, for an invoice, shows the extracted invoice fields |
-| AI Assistant | A chat. Click one of the suggested questions or type your own. Answers are rendered safely (no HTML), list the documents they cite as compact chips (each opens the PDF; the passages are folded under "Show excerpts"), and carry a warning when no document backs the answer. Each question is answered on its own: earlier messages are not used |
+| Documents | Every PDF in the bucket, with search and a category filter, a details panel and an inline PDF preview. The preview uses a short-lived link (5 minutes). When it expires the screen says so and **Get a fresh link** requests a new one. **Upload document** stores a new PDF in an existing folder and starts its ingestion; the details panel follows the Knowledge Base and Agent Context steps and, for an invoice, shows the extracted invoice fields **Delete** (disabled unless the operator sets `DOCUMENT_DELETION_ENABLED=true`) permanently removes one document: you type its file name, then the S3 object is deleted, the Knowledge Base is synced and the AWS Context graph is checked. Each step is shown; "Pending reconciliation" means the graph node is still there. See `docs/03_AWS_Configuration.md`, "Document deletion" |
+| AI Assistant | A chat with two answers per question. **Send to Both** (or Enter; Shift+Enter adds a line) sends the same question to the AWS Knowledge Base and to AWS Context at the same time. Your question is a bubble on the right; both answers sit below it in two equal panels (blue for the Knowledge Base, teal for AWS Context; stacked on a narrow screen). Each panel shows its status and response time, the answer, and collapsed sections for the source documents, citations, retrieved context, the graph (AWS Context) and the retrieval trace. One system failing does not hide the other. Conversations are saved in a local SQLite file, so they survive a reload, and can be reopened from the list or started fresh with **New conversation** (top right). Each system gets the earlier questions (last 10 turns) with its own earlier answers only. A slim strip shows the number of questions and, per system, the successful and failed calls and the average response time. There is no rating, scoring or winner. The old `/compare` address redirects here |
 | Knowledge Graph | Everything AWS Context holds, drawn from the live data: the extracted entities, the documents, the ontology classes and properties, and their relationships. Zoom, pan and fit view. Selecting an entity shows its properties and relationships and fades the entities it is not connected to; selecting a relationship shows its type, both ends and properties. A warning appears when the graph may be incomplete |
 
 The sidebar shows whether the backend and AWS answer (click the refresh icon to check again). If the AWS credentials have
@@ -178,7 +178,7 @@ Uploading writes to AWS: the PDF is stored in S3 (`s3:PutObject`) and a Knowledg
 2. Open http://localhost:5173/documents and press **Upload document**.
 3. Drag a PDF onto the drop area, or press **Choose a PDF**. The panel checks the file before anything is sent (a `.pdf`
    that starts like a PDF, not empty, within the size limit the backend reports) and shows its name and size.
-4. Choose the category. The list is the document folders that already exist in S3, read from the backend.
+4. Choose the category: Invoice, Supplier Contract, Payment Report or Payment Policy. The list comes from the backend and is complete even when no document is stored yet.
 5. Press **Upload and ingest**. A progress bar shows the upload; then the backend checks the PDF (no scripts, no
    embedded files, a complete file, not a duplicate) and S3 confirms it. The ingestion is then started automatically.
 6. The new document is selected in the list. Its details panel shows **Knowledge Base ingestion** and **Agent Context**
@@ -231,7 +231,7 @@ finance-document-intelligence/
 | Region | `us-east-1` |
 | S3 bucket / prefix | `finance-document-agent-poc-106611079163` / `finance-document-agent-poc/` |
 | Bedrock Knowledge Base / Data Source | `SW7YW3JPGC` / `JUP9M9R26N` |
-| AWS Context Agent Context | `ac-5c811f15419b42808e8f92eae30061f0` |
+| AWS Context Agent Context | `ac-d318c6d551fd4834a2fc66c68cea1c24` |
 | AWS Context connection | `finance-document-connection` |
 | Ontology | `Finance-Document-Ontology` v1.0.0 (11 node types, 27 edge types) |
 

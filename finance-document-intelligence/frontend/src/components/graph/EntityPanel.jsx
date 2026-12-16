@@ -1,12 +1,74 @@
 import { Fragment, useMemo, useState } from 'react'
-import { ArrowRight, Search, X } from 'lucide-react'
+import { ArrowRight, Crosshair, Expand, Minimize2, Search, X } from 'lucide-react'
 import { connectionsOf, propertyEntries } from '../../lib/graph.js'
 
 const LIST_LIMIT = 300
 
-function Details({ node, model, onSelect, onSelectEdge, onClear, incomplete }) {
+/** A collapsible block of the panel. */
+function Section({ title, count, open = false, children }) {
+  return (
+    <details className="panel-section" open={open}>
+      <summary>
+        {title}
+        {count !== undefined && <span className="panel-count">{count}</span>}
+      </summary>
+      <div className="panel-section-body">{children}</div>
+    </details>
+  )
+}
+
+function PropertyList({ properties, empty }) {
+  if (properties.length === 0) return <p className="muted small">{empty}</p>
+  return (
+    <dl className="props">
+      {properties.map((property) => (
+        <div key={property.key} className="prop">
+          <dt>{property.key}</dt>
+          <dd>{property.kind === 'json' ? <pre>{property.value}</pre> : property.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function ConnectionList({ items, onSelect, onSelectEdge, visibleIds, empty }) {
+  if (items.length === 0) return <p className="muted small">{empty}</p>
+  return (
+    <ul className="connection-list">
+      {items.map((connection) => (
+        <li key={connection.edgeId}>
+          <span className={`connection-arrow${connection.direction === 'in' ? ' is-in' : ''}`} aria-hidden="true">
+            <ArrowRight size={14} />
+          </span>
+          <span className="sr-only">{connection.direction === 'in' ? 'Incoming: ' : connection.direction === 'out' ? 'Outgoing: ' : 'Itself: '}</span>
+          <button type="button" className="link-button connection-label" onClick={() => onSelectEdge(connection.edgeId)} title="Show this relationship">
+            {connection.label}
+          </button>
+          <button type="button" className="link-button" onClick={() => onSelect(connection.other.id)}>
+            {connection.other.label}
+          </button>
+          <span className="muted small">{connection.other.type}</span>
+          {!visibleIds.has(connection.other.id) && <span className="panel-hidden small">not on the canvas</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Details({ node, model, visibleIds, focused, onSelect, onSelectEdge, onClear, onFocus, onExitFocus, onExpand, incomplete }) {
   const connections = connectionsOf(model, node.id)
+  const outgoing = connections.filter((c) => c.direction === 'out' || c.direction === 'self')
+  const incoming = connections.filter((c) => c.direction === 'in')
   const properties = propertyEntries(node.raw.properties)
+  const connected = useMemo(() => {
+    const unique = new Map()
+    for (const connection of connections) if (connection.other.id !== node.id) unique.set(connection.other.id, connection.other)
+    return [...unique.values()]
+  }, [connections, node.id])
+  const documents = connected.filter((other) => other.category === 'document')
+  const none = incomplete
+    ? 'No relationships were returned for this entity. The graph is incomplete, so some may be missing.'
+    : 'This entity has no relationships.'
   return (
     <>
       <div className="card-header">
@@ -20,57 +82,74 @@ function Details({ node, model, onSelect, onSelectEdge, onClear, incomplete }) {
       <div className="card-body panel-body">
         <h2 className="panel-title">{node.label}</h2>
         {!node.named && <p className="muted small">AWS Context returned no name for this entity, so its label is built from its type and ID.</p>}
-        <dl className="kv">
-          <dt>Type</dt>
-          <dd>{node.type}</dd>
-          <dt>ID</dt>
-          <dd className="mono">{node.id}</dd>
-        </dl>
-
-        <section aria-labelledby="connections-title">
-          <h3 id="connections-title">Connections ({connections.length})</h3>
-          {connections.length === 0 ? (
-            <p className="muted small">
-              {incomplete
-                ? 'No relationships were returned for this entity. The graph is incomplete, so some may be missing.'
-                : 'This entity has no relationships.'}
-            </p>
+        <div className="panel-actions">
+          {focused ? (
+            <button type="button" className="btn btn-sm" onClick={onExitFocus}>
+              <Minimize2 size={15} aria-hidden="true" /> Leave focus
+            </button>
           ) : (
-            <ul className="connection-list">
-              {connections.map((connection) => (
-                <li key={connection.edgeId}>
-                  <span className={`connection-arrow${connection.direction === 'in' ? ' is-in' : ''}`} aria-hidden="true">
-                    <ArrowRight size={14} />
-                  </span>
-                  <span className="sr-only">{connection.direction === 'in' ? 'Incoming: ' : connection.direction === 'out' ? 'Outgoing: ' : 'Itself: '}</span>
-                  <button type="button" className="link-button connection-label" onClick={() => onSelectEdge(connection.edgeId)} title="Show this relationship">
-                    {connection.label}
+            <button type="button" className="btn btn-sm" onClick={() => onFocus(node.id)}>
+              <Crosshair size={15} aria-hidden="true" /> Focus
+            </button>
+          )}
+          <button type="button" className="btn btn-sm" onClick={() => onExpand(node.id)} title="Show the entities one more step away">
+            <Expand size={15} aria-hidden="true" /> Expand
+          </button>
+        </div>
+        <Section title="Overview" open>
+          <dl className="kv">
+            <dt>Type</dt>
+            <dd>{node.type}</dd>
+            <dt>Category</dt>
+            <dd>{node.categoryLabel}</dd>
+            <dt>ID</dt>
+            <dd className="mono">{node.id}</dd>
+          </dl>
+        </Section>
+        <Section title="Outgoing relationships" count={outgoing.length} open>
+          <ConnectionList items={outgoing} onSelect={onSelect} onSelectEdge={onSelectEdge} visibleIds={visibleIds} empty={connections.length === 0 ? none : 'No outgoing relationships.'} />
+        </Section>
+        <Section title="Incoming relationships" count={incoming.length} open={incoming.length > 0 && incoming.length <= 6}>
+          <ConnectionList items={incoming} onSelect={onSelect} onSelectEdge={onSelectEdge} visibleIds={visibleIds} empty="No incoming relationships." />
+        </Section>
+        <Section title="Connected entities" count={connected.length}>
+          {connected.length === 0 ? (
+            <p className="muted small">No connected entities.</p>
+          ) : (
+            <ul className="entity-list">
+              {connected.map((other) => (
+                <li key={other.id}>
+                  <button type="button" className="entity-list-item" onClick={() => onSelect(other.id)}>
+                    <span className="legend-dot" style={{ background: other.color }} aria-hidden="true" />
+                    <span className="entity-list-name">{other.label}</span>
+                    <span className="muted small">{other.type}</span>
                   </button>
-                  <button type="button" className="link-button" onClick={() => onSelect(connection.other.id)}>
-                    {connection.other.label}
-                  </button>
-                  <span className="muted small">{connection.other.type}</span>
                 </li>
               ))}
             </ul>
           )}
-        </section>
-
-        <section aria-labelledby="properties-title">
-          <h3 id="properties-title">Properties ({properties.length})</h3>
-          {properties.length === 0 ? (
-            <p className="muted small">AWS Context returned no properties for this entity.</p>
+        </Section>
+        <Section title="Source documents" count={documents.length}>
+          {documents.length === 0 ? (
+            <p className="muted small">
+              {node.category === 'document' ? 'This entity is itself a document.' : 'No document entity is connected to this entity in the graph.'}
+            </p>
           ) : (
-            <dl className="props">
-              {properties.map((property) => (
-                <div key={property.key} className="prop">
-                  <dt>{property.key}</dt>
-                  <dd>{property.kind === 'json' ? <pre>{property.value}</pre> : property.value}</dd>
-                </div>
+            <ul className="entity-list">
+              {documents.map((document) => (
+                <li key={document.id}>
+                  <button type="button" className="entity-list-item" onClick={() => onSelect(document.id)}>
+                    <span className="legend-dot" style={{ background: document.color }} aria-hidden="true" />
+                    <span className="entity-list-name">{document.label}</span>
+                  </button>
+                </li>
               ))}
-            </dl>
+            </ul>
           )}
-        </section>
+        </Section>
+        <Section title="Properties" count={properties.length} open>
+          <PropertyList properties={properties} empty="AWS Context returned no properties for this entity." />
+        </Section>
       </div>
     </>
   )
@@ -118,34 +197,20 @@ function EdgeDetails({ edge, model, onSelect, onClear }) {
           <dt>Target ID</dt>
           <dd className="mono">{edge.target}</dd>
         </dl>
-        <section aria-labelledby="edge-properties-title">
-          <h3 id="edge-properties-title">Properties ({properties.length})</h3>
-          {properties.length === 0 ? (
-            <p className="muted small">AWS Context returned no properties for this relationship besides its type.</p>
-          ) : (
-            <dl className="props">
-              {properties.map((property) => (
-                <div key={property.key} className="prop">
-                  <dt>{property.key}</dt>
-                  <dd>{property.kind === 'json' ? <pre>{property.value}</pre> : property.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </section>
+        <Section title="Properties" count={properties.length} open>
+          <PropertyList properties={properties} empty="AWS Context returned no properties for this relationship besides its type." />
+        </Section>
       </div>
     </>
   )
 }
 
-function EntityList({ model, onSelect }) {
+function EntityList({ model, visibleIds, onSelect }) {
   const [query, setQuery] = useState('')
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    const list = needle ? model.nodes.filter((node) => `${node.label} ${node.type}`.toLowerCase().includes(needle)) : model.nodes
-    return list
+    return needle ? model.nodes.filter((node) => `${node.label} ${node.type}`.toLowerCase().includes(needle)) : model.nodes
   }, [model, query])
-
   return (
     <>
       <div className="card-header">
@@ -167,6 +232,7 @@ function EntityList({ model, onSelect }) {
                   <span className="legend-dot" style={{ background: node.color }} aria-hidden="true" />
                   <span className="entity-list-name">{node.label}</span>
                   <span className="muted small">{node.type}</span>
+                  {!visibleIds.has(node.id) && <span className="panel-hidden small">hidden</span>}
                 </button>
               </li>
             ))}
@@ -179,10 +245,26 @@ function EntityList({ model, onSelect }) {
 }
 
 /** Right-hand panel: the selected relationship or entity, or the list of all entities when nothing is selected. */
-export default function EntityPanel({ model, selected, selectedEdge = null, onSelect, onSelectEdge, onClear, incomplete = false }) {
-  let content = <EntityList model={model} onSelect={onSelect} />
+export default function EntityPanel({ model, selected, selectedEdge = null, visibleIds, focused, onSelect, onSelectEdge, onClear, onFocus, onExitFocus, onExpand, incomplete = false }) {
+  let content = <EntityList model={model} visibleIds={visibleIds} onSelect={onSelect} />
   if (selectedEdge) content = <EdgeDetails edge={selectedEdge} model={model} onSelect={onSelect} onClear={onClear} />
-  else if (selected) content = <Details node={selected} model={model} onSelect={onSelect} onSelectEdge={onSelectEdge} onClear={onClear} incomplete={incomplete} />
+  else if (selected) {
+    content = (
+      <Details
+        node={selected}
+        model={model}
+        visibleIds={visibleIds}
+        focused={focused}
+        onSelect={onSelect}
+        onSelectEdge={onSelectEdge}
+        onClear={onClear}
+        onFocus={onFocus}
+        onExitFocus={onExitFocus}
+        onExpand={onExpand}
+        incomplete={incomplete}
+      />
+    )
+  }
   return (
     <aside className="card graph-panel" aria-label="Entity details">
       {content}

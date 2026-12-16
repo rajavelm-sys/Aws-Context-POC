@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from app.aws.s3_service import S3Object, S3Service
 from app.config import Settings
 from app.schemas.document import DocumentList, DocumentMetadata, PreviewUrl
+from app.services.categories import label_for
 from app.utils.validators import decode_document_id, encode_document_id
 
 UNCATEGORIZED = "uncategorized"
@@ -29,6 +30,7 @@ class DocumentService:
             name=item.key.rsplit("/", 1)[-1],
             s3_key=item.key,
             category=self.category_of(item.key),
+            category_label=label_for(self.category_of(item.key)),
             file_type="pdf",
             size_bytes=item.size,
             last_modified=item.last_modified,

@@ -54,10 +54,14 @@ Every response carries `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY
 | GET | `/api/health` | API status, configuration, live AWS availability |
 | GET | `/api/dashboard/overview` | Overview metrics |
 | GET | `/api/documents` | List the PDFs in the configured S3 prefix |
-| GET | `/api/documents/upload/options` | Folders, accepted file types and size limit for an upload |
-| POST | `/api/documents/upload` | Upload a new PDF to an existing folder (the body is the file) |
+| GET | `/api/documents/upload/options` | Document categories, accepted file types and size limit for an upload |
+| POST | `/api/documents/upload` | Upload a new PDF to one of the categories (the body is the file) |
 | POST | `/api/documents/{document_id}/ingest` | Start Knowledge Base ingestion of an uploaded document |
 | GET | `/api/documents/{document_id}/ingestion-status` | Ingestion status of one document, from what AWS reports now |
+| GET | `/api/documents/deletion-options` | Whether deleting documents is switched on, and the bucket and prefix it would delete from |
+| POST | `/api/documents/{document_id}/deletions` | Permanently delete one document (the body is only the typed file name). `403 deletion_disabled` unless switched on |
+| GET | `/api/documents/deletions/{operation_id}` | Status of one deletion: S3, Knowledge Base and AWS Context steps, errors, audit trail |
+| POST | `/api/documents/deletions/{operation_id}/retry` | Retry the failed Knowledge Base or Context step (never S3) |
 | GET | `/api/documents/{document_id}` | Document metadata |
 | GET | `/api/documents/{document_id}/preview` | Short-lived presigned PDF URL |
 | GET | `/api/invoices` | Invoices extracted from the documents |
@@ -85,7 +89,7 @@ agent context status. The endpoint answers `200` even when AWS has a problem. Th
     "s3_prefix": "finance-document-agent-poc/",
     "knowledge_base_id": "SW7YW3JPGC",
     "data_source_id": "JUP9M9R26N",
-    "agent_context_id": "ac-5c811f15419b42808e8f92eae30061f0",
+    "agent_context_id": "ac-d318c6d551fd4834a2fc66c68cea1c24",
     "context_connection": "finance-document-connection"
   },
   "aws": {
@@ -134,9 +138,16 @@ folder under the prefix, or `uncategorized`. Sorted by category, then name.
 
 ### GET /api/documents/upload/options and POST /api/documents/upload
 
-`GET` returns what the upload form needs, read live from S3:
-`{"categories": ["contracts", "invoices", ...], "accepted_extensions": [".pdf"], "accepted_content_types": ["application/pdf"], "max_bytes": 10485760}`.
-The folders are the ones that already exist under the prefix; new folders are never created.
+`GET` returns what the upload form needs:
+`{"categories": ["invoices", "contracts", ...], "category_options": [{"id": "invoices", "label": "Invoice", "has_documents": false, "predefined": true}, ...], "accepted_extensions": [".pdf"], "accepted_content_types": ["application/pdf"], "max_bytes": 10485760}`.
+There is no category table: a category is the S3 folder directly under the prefix, and its `id` is the folder name and the value of
+`category` in the upload request. `category_options` is the finance catalogue (`app/services/categories.py`) in display order,
+followed by any other folder that already holds a PDF: `invoices` Invoice, `contracts` Supplier Contract, `payment_reports` Payment
+Report, `payment_policies` Payment Policy. All four are folders that already existed, so nothing is duplicated. The list is computed on each request, never stored, so a restart cannot add
+a category twice. It is complete even when the bucket holds no document: the dropdown used to be built from the folders that held a
+PDF, and so was empty once every document had been deleted. Only these ids are accepted; any other value is a
+`400 validation_error` that lists the allowed ids. If S3 cannot be read the answer is the standard error, not an empty list.
+Documents and the overview carry the display name too (`category_label`, `label`).
 
 `POST /api/documents/upload?category=invoices&filename=INV-004.pdf` takes the **file itself as the request body**
 (`Content-Type: application/pdf`). There is no multipart form. The limit is `UPLOAD_MAX_BYTES` (default 10 MB) and is
@@ -150,7 +161,7 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/api/documents/upload?
 
 Before anything is written the backend checks the name (no path, no control characters, `.pdf` only; other characters
 become `_`), the content (the first bytes are a PDF header, the end-of-file marker is present, and the PDF **structure** has no
-JavaScript, launch action, embedded file or attachment, RichMedia or XFA form; see below), the folder (it must exist) and duplicates (the name is free, and the MD5 of the content is
+JavaScript, launch action, embedded file or attachment, RichMedia or XFA form; see below), the category (it must be one of the ids above) and duplicates (the name is free, and the MD5 of the content is
 not the ETag of an existing document). The upload is conditional (`If-None-Match: *`) and carries a SHA-256 that S3
 verifies. The response is sent only after a `HeadObject` confirms the stored size and checksum:
 
@@ -218,15 +229,16 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/documents/$id/ingestion-status
 | `INGESTION_IN_PROGRESS` | A job that can include the document is running, or it completed and the document is still being indexed (`reason: waiting_for_index`). |
 | `INGESTION_COMPLETED` | **Only** when `ListKnowledgeBaseDocuments` lists this document (matched by its S3 URI) as `INDEXED`. A started or completed job is not enough. |
 | `CONTEXT_PROCESSING` | `GET` only. Indexed, but no Document node for this S3 URI is in AWS Context yet (`reason: waiting_for_context`, poll after 10 s), or Context could not be checked just now (`reason: context_check_unavailable`, poll after 30 s). |
-| `GRAPH_UPDATED` | `GET` only. `SearchAgentContext`, filtered by node type `AWS::BEDROCK_KNOWLEDGE_BASE::DOCUMENT`, returned a node whose `properties.bedrockDocument` equals `<knowledge base id>:<data source id>:s3://<bucket>/<key>` exactly. `context_node_id` is that node. |
-| `FAILED` | `reason` is `ingestion_failed`, `ingestion_stopped`, `ingestion_timeout`, `document_not_indexed` or `document_failed`; once indexed also `context_not_updated` (no matching node within the wait) or `context_check_failed` (Context could not be checked for the whole wait). `failure_reasons` carries what AWS said. `POST .../ingest` again retries. |
+| `CONTEXT_EXTRACTING` | `GET` only. The Document node is in the graph, but no entity or relationship is connected to it yet, or a change set is still being processed (`reason: extracting_entities`, poll after 10 s; `extraction_check_unavailable` after a temporary AWS error). |
+| `GRAPH_UPDATED` | `GET` only. `SearchAgentContext`, filtered by node type `AWS::BEDROCK_KNOWLEDGE_BASE::DOCUMENT`, returned a node whose `properties.bedrockDocument` equals `<knowledge base id>:<data source id>:s3://<bucket>/<key>` exactly (`context_node_id`), and `TraverseAgentContext` shows what was extracted from it: `entities_extracted` and `relationships_extracted`. Both 0 (`reason: no_entities_extracted`) means nothing was extracted and nothing is still being processed. |
+| `FAILED` | `reason` is `ingestion_failed`, `ingestion_stopped`, `ingestion_timeout`, `document_not_indexed` or `document_failed`; once indexed also `context_not_ready` (the Agent Context does not exist, is not ACTIVE, is in another region or has no ACTIVE connection: `message` says which and what to do; reported at once, not after the wait), `context_not_updated` (no matching node within the wait) or `context_check_failed` (Context could not be checked for the whole wait). `failure_reasons` carries what AWS said. `POST .../ingest` again retries. |
 
 Extra fields: `document_id`; `ingestion_status` (the Knowledge Base part: equal to `status` until the document is indexed, then
-`INGESTION_COMPLETED`); `context_status` (`null` before indexing, then `PROCESSING`, `COMPLETED` or `FAILED`); `error_code`
+`INGESTION_COMPLETED`); `context_status` (`null` before indexing, then `PROCESSING`, `EXTRACTING`, `COMPLETED` or `FAILED`); `error_code`
 and `error_message` (set only when `status` is `FAILED`, equal to `reason` and `message`); `context_node_id`.
 
 Context check: it runs only on `GET`, after the document is `INDEXED`. The wait is `CONTEXT_VERIFICATION_TIMEOUT_SECONDS`
-(default 600, 30 to 3600), measured with a monotonic clock from the first time this backend saw the document indexed, so a
+(default 600, 30 to 3600; AWS Context once took 13 minutes, so 1800 is safer), measured with a monotonic clock from the first time this backend saw the document indexed, so a
 backend restart restarts the wait. A throttled, timed-out or 5xx answer is never read as "node missing": the status stays
 `CONTEXT_PROCESSING` until the wait ends, then `FAILED` / `context_check_failed`. A `ValidationException`, access, credential
 or not-found error is returned as the standard error. A node that appears after a timeout still turns the status to
@@ -245,6 +257,20 @@ longer than `INGESTION_TIMEOUT_SECONDS` (default 900) is reported `FAILED` / `in
 stopped. After a job completes the document gets `INDEXING_GRACE_SECONDS` (default 120) to appear as `INDEXED`, then it is
 `FAILED` / `document_not_indexed`. `POST .../ingest` for an indexed document still answers `INGESTION_COMPLETED` (it does not check Context). Errors use the standard envelope: `400` (bad document or job id), `404` (document or job
 not found), `403` (names the IAM action), `429`, `502`, `503` (expired credentials: `aws sso login`, restart the backend).
+### Document deletion: `/api/documents/deletion-options`, `/api/documents/{document_id}/deletions`, `/api/documents/deletions/{operation_id}`
+Off unless the backend runs with `DOCUMENT_DELETION_ENABLED=true`; see `docs/03_AWS_Configuration.md`, "Document deletion".
+
+- `GET /api/documents/deletion-options` answers `{ "enabled": false, "s3_bucket": "...", "s3_prefix": "...", "confirmation": "..." }`.
+- `POST /api/documents/{document_id}/deletions` takes `{ "confirm_name": "<the file name>" }` and nothing else (an extra field such as a bucket or a key is a `422`).
+  The key comes from the document id, which must decode to a PDF inside the configured prefix; the bucket comes from the configuration.
+  `400` for an invalid id or a name that does not match, `404` when the object does not exist, `403 deletion_disabled`, `409` while a deletion of that document is running.
+  It answers `202` with the queued operation.
+- `GET /api/documents/deletions/{operation_id}` answers the operation: `status` (`pending`, `deleting_from_s3`, `s3_deleted`, `knowledge_base_syncing`,
+  `knowledge_base_updated`, `context_updating`, `completed`, `partially_completed`, `failed`), the three steps (`s3`, `knowledge_base`, `context`), `error`,
+  `can_retry`, `retry_step`, `retry_count`, `started_at`, `completed_at` and `history` (the audit trail). `context.status` is `verified` when the Document node
+  is gone from the graph and `pending_reconciliation` when it is still there; `context.orphan_candidates` lists entities for a person to review.
+- `POST /api/documents/deletions/{operation_id}/retry` runs the failed Knowledge Base or Context step again. `409` when S3 is not recorded as deleted, when
+  there is nothing to retry, or when the operation is running. It never calls S3.
 ### GET /api/documents/{document_id}
 
 Returns one document's metadata in the shape above (read with `HeadObject`). `400` for a malformed id or one that decodes
@@ -451,7 +477,7 @@ Query: `refresh=true` forces a new read (otherwise a complete result is cached f
 
 ```json
 {
-  "agent_context_id": "ac-5c811f15419b42808e8f92eae30061f0",
+  "agent_context_id": "ac-d318c6d551fd4834a2fc66c68cea1c24",
   "nodes": [
     {
       "id": "supplier:b1933abab5f318e3",

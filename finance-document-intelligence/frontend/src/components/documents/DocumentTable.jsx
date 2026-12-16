@@ -1,5 +1,6 @@
-import { Eye } from 'lucide-react'
-import { DASH, formatBytes, formatDateTime, prettyLabel } from '../../lib/format.js'
+import { Eye, Trash2 } from 'lucide-react'
+import { categoryNameOf } from '../../lib/documents.js'
+import { DASH, formatBytes, formatDateTime } from '../../lib/format.js'
 
 /**
  * Table of documents, shared by the Overview (recent documents) and the Documents screen.
@@ -9,7 +10,7 @@ import { DASH, formatBytes, formatDateTime, prettyLabel } from '../../lib/format
  * each cell carries a data-label. On the Documents screen, the columns that the details panel shows
  * again are hidden while the panel is open (see documents.css).
  */
-export default function DocumentTable({ documents, selectedId, onOpen, onView, label = 'Documents' }) {
+export default function DocumentTable({ documents, selectedId, onOpen, onView, onDelete, deleteEnabled = false, label = 'Documents' }) {
   return (
     <div className="table-wrap">
       <table className="table table-stack">
@@ -50,7 +51,7 @@ export default function DocumentTable({ documents, selectedId, onOpen, onView, l
                   <span className="badge badge-muted">{doc.file_type ? doc.file_type.toUpperCase() : DASH}</span>
                 </td>
                 <td className="col-category" data-label="Category">
-                  {prettyLabel(doc.category)}
+                  {categoryNameOf(doc)}
                 </td>
                 <td className="col-modified" data-label="Last modified">
                   {formatDateTime(doc.last_modified)}
@@ -63,6 +64,18 @@ export default function DocumentTable({ documents, selectedId, onOpen, onView, l
                     <button type="button" className="btn btn-sm" onClick={() => onView(doc)} aria-label={`View PDF: ${doc.name}`} title="View PDF">
                       <Eye size={15} aria-hidden="true" /> <span className="btn-label">View PDF</span>
                     </button>
+                    {onDelete && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-danger-outline"
+                        onClick={() => onDelete(doc)}
+                        disabled={!deleteEnabled}
+                        aria-label={`Delete document: ${doc.name}`}
+                        title={deleteEnabled ? 'Delete this document permanently' : 'Deleting documents is switched off (DOCUMENT_DELETION_ENABLED)'}
+                      >
+                        <Trash2 size={15} aria-hidden="true" /> <span className="btn-label">Delete</span>
+                      </button>
+                    )}
                   </td>
                 )}
               </tr>

@@ -24,6 +24,7 @@ class Metric(BaseModel):
 
 class CategoryCount(BaseModel):
     category: str
+    label: str | None = None
     count: int
 
 
